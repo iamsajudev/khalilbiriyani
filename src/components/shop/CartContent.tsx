@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { formatPrice } from "./products";
 import { useShop } from "./ShopProvider";
+import mockData from "@/data/mock-data.json";
 
 export default function CartContent() {
   const { cartItems, cartSubtotal, updateCartQuantity, removeFromCart } = useShop();
@@ -47,7 +48,7 @@ export default function CartContent() {
                           >
                             <i className="fas fa-times" />
                           </button>
-                          <img className="w-100" src={product.image} alt="product" />
+                          <img className="w-100" src={product.image} alt={product.name} />
                           <span className="head text-nowrap">{product.name}</span>
                         </div>
                       </td>
@@ -117,13 +118,9 @@ export default function CartContent() {
                   Apply
                 </button>
               </form>
-              <button
-                type="button"
-                className="theme-btn alt-color radius-xs"
-                onClick={() => setMessage("Cart updated.")}
-              >
-                Update Cart
-              </button>
+              <p className="mb-0">
+                Demo cart only; orders are not sent from this site.
+              </p>
             </div>
             {message && <p role="status">{message}</p>}
           </div>
@@ -141,9 +138,26 @@ export default function CartContent() {
                 Total <span className="price">{formatPrice(cartSubtotal)}</span>
               </li>
             </ul>
-            <Link href="/checkout" className="theme-btn">
-              Proceed to Checkout
-            </Link>
+            {cartItems.length > 0 ? (
+              <Link href="/checkout" className="theme-btn">
+                View demo checkout
+              </Link>
+            ) : (
+              <Link href="/shop" className="theme-btn">
+                Browse the menu
+              </Link>
+            )}
+            <p className="mt-3">
+              To place a real order, visit{" "}
+              <a
+                href={mockData.company.orderUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                the official ordering page
+              </a>
+              .
+            </p>
           </div>
         </div>
       </div>

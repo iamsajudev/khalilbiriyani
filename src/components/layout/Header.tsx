@@ -152,7 +152,7 @@ export default function Header() {
           <div className="head-line" />
           <div className="header-middle-wrap">
             <Link href="/" className="main-logo">
-              <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+              <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
             </Link>
             <div className="header-middle-items">
               <div className="middle-list-items">
@@ -229,7 +229,7 @@ export default function Header() {
             <div className="mega-menu-wrapper">
               <div className="header-main">
                 <Link href="/" className="logo-1">
-                  <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                  <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                 </Link>
                 <div className="logo-itemsss">
                   <div className="logo-hides" />

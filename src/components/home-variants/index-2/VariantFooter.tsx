@@ -77,7 +77,7 @@ export default function VariantFooter() {
                                             <div className="footer-content">
                                                 <div className="footer-logo">
                                                     <Link href="/">
-                                                        <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                                        <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                                     </Link>
                                                 </div>
                                                 <p className="text">

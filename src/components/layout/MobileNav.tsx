@@ -10,7 +10,23 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
+  {
+    label: "Home",
+    children: [
+      { label: "Home 4 (Default)", href: "/" },
+      { label: "Home 1 · Fast Food", href: "/foodies/index.html" },
+      { label: "Home 2 · Pizza Restaurant", href: "/foodies/index-2.html" },
+      { label: "Home 3 · Food Delivery", href: "/foodies/index-3.html" },
+      { label: "Home 4 · Burger Restaurant", href: "/foodies/index-4.html" },
+      { label: "Home 5 · Ice Cream", href: "/foodies/index-5.html" },
+      { label: "Home 6 · Ice Cream Shop", href: "/foodies/index-6.html" },
+      { label: "Home 7 · Daily Specials", href: "/foodies/index-7.html" },
+      { label: "Home 8 · Coffee & Tea", href: "/foodies/index-8.html" },
+      { label: "Home 9 · Food Delivery", href: "/foodies/index-9.html" },
+      { label: "Home 10 · Healthy Food", href: "/foodies/index-10.html" },
+      { label: "Home 11 · Drinks & Nights", href: "/foodies/index-11.html" },
+    ],
+  },
   { label: "Menu", href: "/menu" },
   {
     label: "Pages",

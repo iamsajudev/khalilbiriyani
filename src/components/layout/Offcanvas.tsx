@@ -39,7 +39,7 @@ export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
             <div className="offcanvas__top d-flex justify-content-between align-items-center">
               <div className="offcanvas__logo">
                 <Link href="/">
-                  <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                  <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                 </Link>
               </div>
               <div className="offcanvas__close">
@@ -62,7 +62,7 @@ export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
                 <span>{cartCount}</span>
               </Link>
             </div>
-            <form action="#">
+            <form action="#" onSubmit={(event) => event.preventDefault()}>
               <input type="text" placeholder="What are you looking for?" />
               <button type="submit" aria-label="Search">
                 <i className="fa-regular fa-magnifying-glass" />

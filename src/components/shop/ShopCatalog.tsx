@@ -1,41 +1,37 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import NiceSelect, { type NiceSelectOption } from "@/components/inner-pages/NiceSelect";
 import ProductCard from "./ProductCard";
 import ShopFiltersSidebar from "./ShopFiltersSidebar";
-import { catalogProducts, listProducts, type CatalogProduct } from "./products";
+import mockData from "@/data/mock-data.json";
+import {
+  brands,
+  catalogProducts,
+  categories,
+  listProducts,
+  type CatalogProduct,
+} from "./products";
 
 const sortOptions: NiceSelectOption[] = [
-  { label: "Default Shorting", value: "default" },
-  { label: " Sort by popularity", value: "popularity" },
-  { label: "Sort by popularity", value: "popularity-2" },
-  { label: " Sort by latest", value: "latest" },
+  { label: "Default sorting", value: "default" },
+  { label: "Price: low to high", value: "price-low" },
+  { label: "Price: high to low", value: "price-high" },
+  { label: "Sort by latest", value: "latest" },
 ];
 
 type ShopCatalogProps = {
   initialView?: "grid" | "list";
   sidebar?: boolean;
+  initialCategory?: string;
 };
-
-function PageNavigation({ view }: { view: "grid" | "list" }) {
-  return (
-    <div className="page-nav-wrap text-center">
-      <ul>
-        <li><a className="page-numbers" href={`#${view}`} onClick={(event) => event.preventDefault()}>01</a></li>
-        <li><a className="page-numbers" href={`#${view}`} onClick={(event) => event.preventDefault()}>02</a></li>
-        <li><a className="page-numbers" href={`#${view}`} onClick={(event) => event.preventDefault()}>03</a></li>
-        <li className="active"><a className="page-numbers" href={`#${view}`} onClick={(event) => event.preventDefault()}>next</a></li>
-      </ul>
-    </div>
-  );
-}
 
 function matchesSearch(product: CatalogProduct, query: string) {
   const searchContent = [
     product.name,
     product.description,
     product.category,
+    brands.find((brand) => brand.id === product.brandId)?.name ?? "",
     ...product.tags,
   ]
     .join(" ")
@@ -50,6 +46,7 @@ function filterProducts(
     sort,
     categoryFilterApplied,
     selectedCategories,
+    selectedBrands,
     priceFilterApplied,
     priceMin,
     priceMax,
@@ -58,6 +55,7 @@ function filterProducts(
     sort: string;
     categoryFilterApplied: boolean;
     selectedCategories: string[];
+    selectedBrands: string[];
     priceFilterApplied: boolean;
     priceMin: number;
     priceMax: number;
@@ -67,88 +65,74 @@ function filterProducts(
     const matchesCategory =
       !categoryFilterApplied ||
       selectedCategories.length === 0 ||
-      selectedCategories.some(
-        (category) =>
-          product.category === category ||
-          product.tags.some(
-            (tag) => tag.toLowerCase() === category.toLowerCase(),
-          ),
-      );
+      selectedCategories.includes(product.categoryId);
+    const matchesBrand =
+      selectedBrands.length === 0 || selectedBrands.includes(product.brandId);
     const matchesPrice =
       !priceFilterApplied ||
       (product.price >= priceMin && product.price <= priceMax);
 
-    return matchesSearch(product, query) && matchesCategory && matchesPrice;
+    return (
+      matchesSearch(product, query) &&
+      matchesCategory &&
+      matchesBrand &&
+      matchesPrice
+    );
   });
 
+  if (sort === "price-low") return filtered.sort((a, b) => a.price - b.price);
+  if (sort === "price-high") return filtered.sort((a, b) => b.price - a.price);
   return sort === "latest" ? filtered.reverse() : filtered;
 }
 
 export default function ShopCatalog({
   initialView = "grid",
   sidebar = false,
+  initialCategory,
 }: ShopCatalogProps) {
   const [view, setView] = useState<"grid" | "list">(initialView);
   const [searchText, setSearchText] = useState("");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
-  const [selectedCategories, setSelectedCategories] = useState(["Burger"]);
-  const [categoryFilterApplied, setCategoryFilterApplied] = useState(false);
+  const [selectedCategories, setSelectedCategories] = useState(
+    initialCategory ? [initialCategory] : [],
+  );
+  const [categoryFilterApplied, setCategoryFilterApplied] =
+    useState(Boolean(initialCategory));
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [priceMin, setPriceMin] = useState(0);
   const [priceMax, setPriceMax] = useState(100);
   const [priceFilterApplied, setPriceFilterApplied] = useState(false);
 
-  const toggleCategory = (category: string) => {
+  const toggleCategory = (categoryId: string) => {
     setCategoryFilterApplied(true);
     setSelectedCategories((current) =>
-      current.includes(category)
-        ? current.filter((value) => value !== category)
-        : [...current, category],
+      current.includes(categoryId)
+        ? current.filter((value) => value !== categoryId)
+        : [...current, categoryId],
     );
   };
 
-  const gridProducts = useMemo(
-    () =>
-      filterProducts(catalogProducts, {
-        query,
-        sort,
-        categoryFilterApplied,
-        selectedCategories,
-        priceFilterApplied,
-        priceMin,
-        priceMax,
-      }),
-    [
-      query,
-      sort,
-      categoryFilterApplied,
-      selectedCategories,
-      priceFilterApplied,
-      priceMin,
-      priceMax,
-    ],
-  );
-  const matchingListProducts = useMemo(
-    () =>
-      filterProducts(listProducts, {
-        query,
-        sort,
-        categoryFilterApplied,
-        selectedCategories,
-        priceFilterApplied,
-        priceMin,
-        priceMax,
-      }),
-    [
-      query,
-      sort,
-      categoryFilterApplied,
-      selectedCategories,
-      priceFilterApplied,
-      priceMin,
-      priceMax,
-    ],
-  );
+  const toggleBrand = (brandId: string) => {
+    setSelectedBrands((current) =>
+      current.includes(brandId)
+        ? current.filter((value) => value !== brandId)
+        : [...current, brandId],
+    );
+  };
+
+  const filters = {
+    query,
+    sort,
+    categoryFilterApplied,
+    selectedCategories,
+    selectedBrands,
+    priceFilterApplied,
+    priceMin,
+    priceMax,
+  };
+  const gridProducts = filterProducts(catalogProducts, filters);
+  const matchingListProducts = filterProducts(listProducts, filters);
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -158,7 +142,10 @@ export default function ShopCatalog({
   const visibleCount =
     view === "grid" ? gridProducts.length : matchingListProducts.length;
   const hasActiveFilters =
-    Boolean(query) || categoryFilterApplied || priceFilterApplied;
+    Boolean(query) ||
+    categoryFilterApplied ||
+    selectedBrands.length > 0 ||
+    priceFilterApplied;
   const columnClass = sidebar
     ? "col-xxl-4 col-xl-6 col-lg-4 col-md-6 wow fadeInUp"
     : "col-xxl-3 col-xl-4 col-lg-4 col-md-6 wow fadeInUp";
@@ -166,14 +153,24 @@ export default function ShopCatalog({
   return (
     <section className="food-category-section-4 section-padding fix">
       <div className="container">
+        <p className="small text-center mb-4">
+          {mockData.dataNotice}{" "}
+          <a
+            href={mockData.company.orderUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open the official ordering page.
+          </a>
+        </p>
         <div className="shop-notices-wrapper">
           <form onSubmit={handleSearch}>
             <input
               type="text"
-              placeholder="Search..."
+              placeholder="Search the menu..."
               value={searchText}
               onChange={(event) => setSearchText(event.target.value)}
-              aria-label="Search products by name or tag"
+              aria-label="Search dishes by name or ingredient"
             />
             <button type="submit" aria-label="Search">
               <i className="fa-regular fa-magnifying-glass" />
@@ -182,15 +179,14 @@ export default function ShopCatalog({
           <div className="shop-showing">
             <p>
               {hasActiveFilters
-                ? `Showing 1–${visibleCount} of ${visibleCount} results`
-                : "Showing 1–12 of 13 results"}
+                ? `Showing ${visibleCount} of ${catalogProducts.length} dishes`
+                : `Showing all ${catalogProducts.length} dishes`}
             </p>
             <ul className="nav" role="tablist">
               <li className="nav-item">
                 <a
                   id="grid-tab"
                   href="#grid"
-                  data-bs-toggle="tab"
                   className={`nav-link${view === "grid" ? " active" : ""}`}
                   role="tab"
                   aria-controls="grid"
@@ -208,7 +204,6 @@ export default function ShopCatalog({
                 <a
                   id="list-tab"
                   href="#list"
-                  data-bs-toggle="tab"
                   className={`nav-link${view === "list" ? " active" : ""}`}
                   role="tab"
                   aria-controls="list"
@@ -241,6 +236,9 @@ export default function ShopCatalog({
               <ShopFiltersSidebar
                 selectedCategories={selectedCategories}
                 onCategoryToggle={toggleCategory}
+                selectedBrands={selectedBrands}
+                onBrandToggle={toggleBrand}
+                categories={categories}
                 priceMin={priceMin}
                 priceMax={priceMax}
                 onPriceMinChange={setPriceMin}
@@ -258,17 +256,20 @@ export default function ShopCatalog({
                 aria-labelledby="grid-tab"
               >
                 <div className="row">
-                  {gridProducts.map((product, index) => (
-                    <div
-                      className={columnClass}
-                      data-wow-delay={`.${((index % 4) + 1) * 2}s`}
-                      key={product.id}
-                    >
-                      <ProductCard product={product} />
-                    </div>
-                  ))}
+                  {gridProducts.length > 0 ? (
+                    gridProducts.map((product, index) => (
+                      <div
+                        className={columnClass}
+                        data-wow-delay={`.${((index % 4) + 1) * 2}s`}
+                        key={product.id}
+                      >
+                        <ProductCard product={product} />
+                      </div>
+                    ))
+                  ) : (
+                    <p className="col-12">No dishes match your filters.</p>
+                  )}
                 </div>
-                <PageNavigation view="grid" />
               </div>
               <div
                 id="list"
@@ -277,11 +278,14 @@ export default function ShopCatalog({
                 aria-labelledby="list-tab"
               >
                 <div className="shop-list-area">
-                  {matchingListProducts.map((product) => (
-                    <ProductCard product={product} list key={product.id} />
-                  ))}
+                  {matchingListProducts.length > 0 ? (
+                    matchingListProducts.map((product) => (
+                      <ProductCard product={product} list key={product.id} />
+                    ))
+                  ) : (
+                    <p>No dishes match your filters.</p>
+                  )}
                 </div>
-                <PageNavigation view="list" />
               </div>
             </div>
           </div>

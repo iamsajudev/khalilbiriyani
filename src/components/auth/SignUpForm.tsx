@@ -2,12 +2,22 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { useAuthStore } from "@/stores/auth-store";
 
 export default function SignUpForm() {
   const [submitted, setSubmitted] = useState(false);
+  const signUp = useAuthStore((state) => state.signUp);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = [
+      String(formData.get("firstName") ?? "").trim(),
+      String(formData.get("lastName") ?? "").trim(),
+    ]
+      .filter(Boolean)
+      .join(" ");
+    signUp(name, String(formData.get("email") ?? ""));
     setSubmitted(true);
   };
 
@@ -71,7 +81,12 @@ export default function SignUpForm() {
           Sign Up
         </button>
       </form>
-      {submitted && <p role="status">Account creation is not connected yet.</p>}
+      {submitted && (
+        <p role="status">
+          Demo account created in this browser. Live authentication is not
+          configured, and your password was not stored.
+        </p>
+      )}
     </>
   );
 }

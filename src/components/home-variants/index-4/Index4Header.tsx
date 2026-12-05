@@ -24,7 +24,7 @@ export default function Index4Header() {
                             <div className="offcanvas__top d-flex justify-content-between align-items-center">
                                 <div className="offcanvas__logo">
                                     <Link href="/">
-                                        <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                        <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                     </Link>
                                 </div>
                                 <div className="offcanvas__close">
@@ -106,7 +106,7 @@ export default function Index4Header() {
                     <div className="container">
                         <div className="middle-header-items-2">
                             <Link href="/" className="main-logo">
-                                <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                             </Link>
                             <form action="#">
                                 <input type="text" placeholder="What are you looking for?" />
@@ -149,7 +149,7 @@ export default function Index4Header() {
                         <div className="mega-menu-wrapper">
                             <div className="header-main">
                                 <Link href="/" className="logo-1">
-                                    <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                    <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                 </Link>
                                 <div className="category-wrapper">
                                     <button className="category-btn">

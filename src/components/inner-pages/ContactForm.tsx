@@ -1,13 +1,25 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useContactStore } from "@/stores/contact-store";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const submitContact = useContactStore((state) => state.submitContact);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    submitContact({
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      subject: String(formData.get("subject") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+    });
     setSubmitted(true);
+    form.reset();
   };
 
   return (
@@ -31,12 +43,7 @@ export default function ContactForm() {
           </div>
           <div className="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
             <div className="form-clt">
-              <input type="text" name="subject" placeholder="Select Subject" />
-            </div>
-          </div>
-          <div className="col-lg-12 wow fadeInUp" data-wow-delay=".6s">
-            <div className="form-clt">
-              <input type="text" name="subject-details" placeholder="Your subject" />
+              <input type="text" name="subject" placeholder="Subject (optional)" />
             </div>
           </div>
           <div className="col-lg-12 wow fadeInUp" data-wow-delay=".8s">
@@ -54,7 +61,10 @@ export default function ContactForm() {
         </div>
       </form>
       {submitted && (
-        <p role="status">The contact form is not connected to a mail service yet.</p>
+        <p role="status">
+          Demo message saved for this session only. It has not been sent to the
+          restaurant.
+        </p>
       )}
     </>
   );

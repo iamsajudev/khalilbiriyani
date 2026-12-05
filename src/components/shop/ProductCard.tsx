@@ -1,27 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import NiceSelect from "@/components/inner-pages/NiceSelect";
 import { useShop } from "./ShopProvider";
-import type { CatalogProduct } from "./products";
-
-const sizes = [
-  { label: "Large", value: "large" },
-  { label: "Medium", value: "medium" },
-  { label: "Small", value: "small" },
-];
-
-function ProductStars() {
-  return (
-    <div className="star">
-      <i className="fa-etch fa-solid fa-star" />
-      <i className="fa-etch fa-solid fa-star" />
-      <i className="fa-etch fa-solid fa-star" />
-      <i className="fa-etch fa-solid fa-star" />
-      <i className="fa-light fa-star" />
-    </div>
-  );
-}
+import { formatPrice, type CatalogProduct } from "./products";
 
 const cardShape = (
   <svg
@@ -82,24 +63,15 @@ export default function ProductCard({
           </svg>
         </div>
         <div className="thumb">
-          <img src={product.listImage} alt="img" />
+          <img src={product.listImage} alt={product.name} />
         </div>
         <div className="content">
-          <ProductStars />
           <h2 className="title">
-            <Link href="/shop-details">{product.name}</Link>
+            <Link href={`/shop-details?product=${product.id}`}>{product.name}</Link>
           </h2>
           <p className="text">{product.description}</p>
           <div className="pricing-item">
-            <div className="form-clt">
-              <div className="form">
-                <NiceSelect
-                  name={`${product.id}-list-size`}
-                  options={sizes}
-                />
-              </div>
-            </div>
-            <span className="price">$12.99</span>
+            <span className="price">{formatPrice(product.price)}</span>
           </div>
         </div>
       </article>
@@ -118,23 +90,15 @@ export default function ProductCard({
         </div>
       </div>
       <div className="thumb">
-        <img src={product.gridImage} alt="img" />
+        <img src={product.gridImage} alt={product.name} width="500" height="500" />
       </div>
       <div className="content">
-        <ProductStars />
         <h2 className="title">
-          <Link href="/shop-details">{product.name}</Link>
+          <Link href={`/shop-details?product=${product.id}`}>{product.name}</Link>
         </h2>
         <p>{product.description}</p>
         <div className="pricing-item">
-          <div className="form-clt">
-            <div className="form">
-              <NiceSelect name={`${product.id}-grid-size`} options={sizes} />
-            </div>
-          </div>
-          <span className="price">
-            ${product.price.toFixed(2).padStart(5, "0")}
-          </span>
+          <span className="price">{formatPrice(product.price)}</span>
         </div>
       </div>
     </article>

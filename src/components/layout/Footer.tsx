@@ -27,7 +27,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top-wrapper">
           <Link href="/" className="footer-logo">
-            <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+            <img src="/assets/img/logo/mainlogo.svg" className="w-30" alt="KhalilBiriyani" />
           </Link>
           <div className="content">
             <span>NEWSLETTER</span>

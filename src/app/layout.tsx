@@ -1,16 +1,40 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Header from "@/components/layout/Header";
+import Index3Header from "@/components/home-variants/index-3/Index3Header";
+import AuthHydrator from "@/components/auth/AuthHydrator";
 import { ShopProvider } from "@/components/shop/ShopProvider";
+import mockData from "@/data/mock-data.json";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KhalilBiriyani | Fresh, Flavorful Biryani",
-  description:
-    "Discover freshly prepared biryani and signature dishes at KhalilBiriyani.",
+  title: `${mockData.company.name} | ${mockData.company.tagline}`,
+  description: mockData.company.seoDescription,
+  keywords: [
+    "Khalil Biryani House",
+    "Bangladeshi cuisine",
+    "Biryani",
+    "Catering",
+  ],
+  openGraph: {
+    title: `${mockData.company.name} | ${mockData.company.tagline}`,
+    description: mockData.company.seoDescription,
+    type: "website",
+  },
   icons: {
     icon: "/assets/img/logo/favicon.svg",
   },
+};
+
+const restaurantStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: mockData.company.name,
+  url: mockData.company.website,
+  description: mockData.company.description,
+  telephone: mockData.company.phone,
+  servesCuisine: "Bangladeshi",
+  sameAs: mockData.company.socialLinks.map((socialLink) => socialLink.url),
+  hasMenu: mockData.company.menuUrl,
 };
 
 const stylesheets = [
@@ -39,9 +63,19 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body suppressHydrationWarning>
         <ShopProvider>
           <div className="page-wrapper">
-            <Header />
+            <AuthHydrator />
+            <Index3Header />
             {children}
           </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(restaurantStructuredData).replace(
+                /</g,
+                "\\u003c",
+              ),
+            }}
+          />
         </ShopProvider>
       </body>
     </html>

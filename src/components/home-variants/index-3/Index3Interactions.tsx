@@ -2,62 +2,27 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
-import type { SwiperOptions } from "@/components/home/HomeInteractions";
 
 export default function Index3Interactions() {
   const [gsapReady, setGsapReady] = useState(false);
   const [scrollTriggerReady, setScrollTriggerReady] = useState(false);
   const [scrollSmootherReady, setScrollSmootherReady] = useState(false);
   const animationCleanup = useRef<(() => void) | null>(null);
-
-  const initializeSliders = useCallback(() => {
-    const Swiper = window.Swiper;
-    if (!Swiper) return;
-
-    const initialize = (selector: string, options: SwiperOptions) => {
-      const element = document.querySelector<HTMLElement>(selector);
-      if (!element || element.dataset.swiperReady) return;
-
-      new Swiper(selector, options);
-      element.dataset.swiperReady = "true";
-    };
-
-    initialize(".testimonial-slider-3", {
-      spaceBetween: 30,
-      speed: 1300,
-      loop: true,
-      autoplay: { delay: 2000, disableOnInteraction: false },
-      navigation: { nextEl: ".array-prev", prevEl: ".array-next" },
-      breakpoints: {
-        1199: { slidesPerView: 2 },
-        991: { slidesPerView: 1 },
-        767: { slidesPerView: 1 },
-        575: { slidesPerView: 1 },
-        0: { slidesPerView: 1 },
-      },
-    });
-
-    initialize(".brand-slider-5", {
-      spaceBetween: 24,
-      speed: 1300,
-      loop: true,
-      autoplay: { delay: 2000, disableOnInteraction: false },
-      breakpoints: {
-        1199: { slidesPerView: 6 },
-        991: { slidesPerView: 5 },
-        767: { slidesPerView: 4 },
-        575: { slidesPerView: 3 },
-        400: { slidesPerView: 2 },
-        0: { slidesPerView: 1 },
-      },
-    });
-  }, []);
+  const animationsInitialized = useRef(false);
 
   const initializeAnimations = useCallback(() => {
     const { gsap, ScrollTrigger, ScrollSmoother, SplitText } = window;
-    if (!gsap || !ScrollTrigger || !ScrollSmoother || !SplitText) return;
+    if (
+      !gsap ||
+      !ScrollTrigger ||
+      !ScrollSmoother ||
+      !SplitText ||
+      animationsInitialized.current
+    ) {
+      return;
+    }
 
-    animationCleanup.current?.();
+    animationsInitialized.current = true;
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
     gsap.config({ nullTargetWarn: false });
 
@@ -73,6 +38,8 @@ export default function Index3Interactions() {
     const splits: Array<{ revert: () => void }> = [];
 
     document.querySelectorAll<HTMLElement>(".tz-sub-tilte, .tz-itm-title").forEach((element) => {
+      if (element.children.length > 0 || !element.textContent?.trim()) return;
+
       const split = new SplitText(element, {
         type: "lines,words,chars",
         linesClass: "split-line",
@@ -149,50 +116,13 @@ export default function Index3Interactions() {
     }, 350);
 
     const forms = document.querySelectorAll<HTMLFormElement>(
-      ".header-3 form, .offcanvas__info form, .contact-form-box, .footer-section.style-3 form",
+      ".contact-form-box, .footer-section.style-3 form",
     );
     const onFormSubmit = (event: Event) => event.preventDefault();
     forms.forEach((form) => form.addEventListener("submit", onFormSubmit));
 
-    const offcanvas = document.querySelector<HTMLElement>(".offcanvas__info");
-    const overlay = document.querySelector<HTMLElement>(".offcanvas__overlay");
-    const mobileMenu = document.querySelector<HTMLElement>(".offcanvas__content .mobile-menu");
-    const desktopMenu = document.querySelector<HTMLUListElement>("#mobile-menu > ul");
-    if (mobileMenu && desktopMenu && !mobileMenu.firstElementChild) {
-      const mobileMenuList = desktopMenu.cloneNode(true) as HTMLUListElement;
-      mobileMenuList.querySelector(".menu-thumb")?.remove();
-      mobileMenu.append(mobileMenuList);
-    }
-    const onMobileMenuClick = (event: Event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>("a");
-      const parent = link?.parentElement;
-      const submenu = parent?.querySelector<HTMLElement>(":scope > .submenu");
-      if (!link || !submenu || link.getAttribute("href") !== "#") return;
-      event.preventDefault();
-      submenu.style.display = submenu.style.display === "block" ? "none" : "block";
-    };
-    mobileMenu?.addEventListener("click", onMobileMenuClick);
-    const setOffcanvasOpen = (open: boolean) => {
-      offcanvas?.classList.toggle("info-open", open);
-      overlay?.classList.toggle("overlay-open", open);
-      document.querySelectorAll(".sidebar-sticky-item").forEach((item) => {
-        item.classList.toggle("active", !open);
-      });
-    };
-    const toggleButton = document.querySelector(".sidebar__toggle");
-    const closeButton = document.querySelector(".offcanvas__close");
-    const openOffcanvas = () => setOffcanvasOpen(true);
-    const closeOffcanvas = () => setOffcanvasOpen(false);
-    toggleButton?.addEventListener("click", openOffcanvas);
-    closeButton?.addEventListener("click", closeOffcanvas);
-    overlay?.addEventListener("click", closeOffcanvas);
-
     const backTop = document.getElementById("back-top");
     const updateScrollControls = () => {
-      const header = document.getElementById("header-sticky");
-      header?.classList.toggle("sticky", window.scrollY > 250);
       const documentHeight = document.documentElement.scrollHeight;
       backTop?.classList.toggle(
         "show",
@@ -319,10 +249,6 @@ export default function Index3Interactions() {
       animationCleanup.current?.();
       animationCleanup.current = null;
       forms.forEach((form) => form.removeEventListener("submit", onFormSubmit));
-      mobileMenu?.removeEventListener("click", onMobileMenuClick);
-      toggleButton?.removeEventListener("click", openOffcanvas);
-      closeButton?.removeEventListener("click", closeOffcanvas);
-      overlay?.removeEventListener("click", closeOffcanvas);
       backTop?.removeEventListener("click", onBackTop);
       window.removeEventListener("scroll", updateScrollControls);
       window.removeEventListener("mousemove", onMouseMove);
@@ -364,11 +290,6 @@ export default function Index3Interactions() {
           onReady={initializeAnimations}
         />
       )}
-      <Script
-        src="/assets/js/swiper-bundle.min.js"
-        strategy="afterInteractive"
-        onReady={initializeSliders}
-      />
     </>
   );
 }

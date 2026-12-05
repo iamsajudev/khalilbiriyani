@@ -50,7 +50,7 @@ export default function ComboOfferSection() {
                                             <img src="/assets/img/home-2/shape17.png" alt="img" />
                                         </div>
                                         <div className="logo">
-                                            <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                            <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                         </div>
                                         <h2 className="title">
                                             booking table

@@ -1,11 +1,14 @@
+import mockData from "@/data/mock-data.json";
+import { catalogProducts } from "@/components/shop/products";
+
+const heroDish = catalogProducts[0];
+
 export default function Index3Hero() {
   return (
-    <section className={"hero-section-2 hero-3 image-moving fix bg-cover"} style={{"backgroundImage": "url(/assets/img/home-3/hero-bg.jpg)"}}>
-      <div className={"right-shape"}>
-        <img src={"/assets/img/home-3/right-shape.png"} alt={"img"} />
-      </div>
+    <section className={"hero-section-2 hero-3 image-moving fix bg-cover"} style={{ "backgroundImage": "url(/assets/img/home-3/hero-bg.webp)" }}>
+
       <div className={"left-shape float-bob-y"}>
-        <img src={"/assets/img/home-3/hero-shape-1.png"} alt={"img"} />
+        <img src={"/assets/img/home-3/biriyani-gif-1.png"} alt={"img"} />
       </div>
       <div className={"bottom-shape"}>
         <img src={"/assets/img/home-3/overlay.png"} alt={"img"} />
@@ -38,24 +41,24 @@ export default function Index3Hero() {
         <div className={"row g-4 align-items-center"}>
           <div className={"col-lg-6"}>
             <div className={"hero-content"}>
-              <span className={"split-title"}>
-                Special Offer
+              <span className={"split-title text-sm"}>
+                {mockData.company.tagline}
               </span>
               <h1 className={"wow fadeInUp"} data-wow-delay={".3s"}>
-                Delicious!
+                {heroDish.name}
               </h1>
-              <p className={"wow fadeInUp"} data-wow-delay={".5s"}>
-                Hot and Special
+              <p className={"wow fadeInUp text-white spacing"} data-wow-delay={".5s"}>
+                {mockData.company.description.slice(0, 50)}...
               </p>
               <div className={"icon-item wow fadeInUp"} data-wow-delay={".7s"}>
-                <img src={"/assets/img/home-3/icon/01.svg"} alt={"img"} />
+                {/* <img src={"/assets/img/home-3/icon/01.svg"} alt={"img"} /> */}
                 <div className={"content"}>
                   <span>
-                    Call for Order
+                    Call for Catering
                   </span>
                   <h2>
-                    <a href={"tel:+17189044450"}>
-                      +1 718 904 4450
+                    <a href={`tel:${mockData.company.phone}`}>
+                      {mockData.company.phoneDisplay}
                     </a>
                   </h2>
                 </div>
@@ -64,7 +67,7 @@ export default function Index3Hero() {
           </div>
           <div className={"col-lg-6"}>
             <div className={"hero-image"}>
-              <img src={"/assets/img/home-3/hero-1.png"} alt={"img"} className={"tilt_scale"} />
+              <img src={heroDish.image} alt={heroDish.name} className={"tilt_scale"} />
             </div>
           </div>
         </div>

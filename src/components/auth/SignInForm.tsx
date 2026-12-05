@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import PasswordField from "./PasswordField";
+import { useAuthStore } from "@/stores/auth-store";
 
 export default function SignInForm() {
   const [submitted, setSubmitted] = useState(false);
+  const signIn = useAuthStore((state) => state.signIn);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    signIn(String(formData.get("email") ?? ""));
     setSubmitted(true);
   };
 
@@ -45,7 +49,12 @@ export default function SignInForm() {
           Sign In
         </button>
       </form>
-      {submitted && <p role="status">Sign-in is not connected yet.</p>}
+      {submitted && (
+        <p role="status">
+          Demo sign-in active. This prototype does not verify credentials or
+          connect to a server.
+        </p>
+      )}
     </>
   );
 }

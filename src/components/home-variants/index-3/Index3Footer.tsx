@@ -1,223 +1,165 @@
 import Link from "next/link";
+import mockData from "@/data/mock-data.json";
+import { catalogProducts } from "@/components/shop/products";
+
+const socialIcons: Record<string, string> = {
+  Facebook: "fa-brands fa-facebook-f",
+  TikTok: "fa-brands fa-tiktok",
+  Instagram: "fa-brands fa-instagram",
+};
+
+function FooterHeading({ children }: { children: string }) {
+  return (
+    <div className="widget-head">
+      <span className="widget-title">{children}</span>
+      <div className="dashed" />
+    </div>
+  );
+}
 
 export default function Index3Footer() {
   return (
-    <footer className={"footer-section style-3 p-relative z-index-1 pb-0 footer-fix-padding-3"}>
-      <div className={"ripple-image ripples position-absolute w-100 h-100 top-0 start-0 z-0"}>
-        <img src={"/assets/img/home-3/footer-bg.jpg"} alt={"shape"} />
+    <footer className="footer-section style-3 p-relative z-index-1 pb-0 footer-fix-padding-3">
+      <div className="ripple-image ripples position-absolute w-100 h-100 top-0 start-0 z-0">
+        <img src="/assets/img/home-3/footer-bg.jpg" alt="" />
       </div>
-      <div className={"top-shape"}>
-        <img src={"/assets/img/home-3/footer-shape-5.png"} alt={"img"} />
+      <div className="top-shape">
+        <img src="/assets/img/home-3/footer-shape-5.png" alt="" />
       </div>
-      <div className={"chili-shape float-bob-y"}>
-        <img src={"/assets/img/home-3/chili-4.png"} alt={"img"} />
+      <div className="chili-shape float-bob-y">
+        <img src="/assets/img/home-3/chili-4.png" alt="" />
       </div>
-      <div className={"tomato-shape float-bob-y"}>
-        <img src={"/assets/img/home-3/tomato-4.png"} alt={"img"} />
+      <div className="tomato-shape float-bob-y">
+        <img src="/assets/img/home-3/tomato-4.png" alt="" />
       </div>
-      <div className={"bottom-shape float-bob-y"}>
-        <img src={"/assets/img/home-3/footer-shape-4.png"} alt={"img"} />
+      <div className="bottom-shape float-bob-y">
+        <img src="/assets/img/home-3/footer-shape-4.png" alt="" />
       </div>
-      <div className={"left-shape"}>
-        <img src={"/assets/img/home-3/footer-shape-1.png"} alt={"img"} />
+      <div className="left-shape">
+        <img src="/assets/img/home-3/footer-shape-1.png" alt="" />
       </div>
-      <div className={"right-shape"}>
-        <img src={"/assets/img/home-3/footer-shape-3.png"} alt={"img"} />
+      <div className="right-shape">
+        <img src="/assets/img/home-3/footer-shape-3.png" alt="" />
       </div>
-      <div className={"leaf-shape float-bob-x"}>
-        <img src={"/assets/img/home-3/leaf-9.png"} alt={"img"} />
+      <div className="leaf-shape float-bob-x">
+        <img src="/assets/img/home-3/leaf-9.png" alt="" />
       </div>
-      <div className={"container"}>
-        <div className={"footer-top-items-3"}>
-          <div className={"footer-left wow fadeInUp animated"} data-wow-delay={".3s"}>
-            <div className={"footer-logo"}>
-              <Link href={"/"}>
-                <img src={"/assets/img/logo/khalilbiriyani.svg"} alt={"KhalilBiriyani"} />
+      <div className="container">
+        <div className="footer-top-items-3">
+          <div className="footer-left">
+            <div className="footer-logo">
+              <Link href="/" aria-label={mockData.company.name}>
+                <img className="w-30"
+                  src="/assets/img/logo/mainlogo.svg"
+                  alt={mockData.company.name}
+                />
               </Link>
             </div>
-            <div className={"footer-contentt"}>
+            <div className="footer-contentt">
               <h2>
-                 Subscribe to get exclusive offers, 
-                <br />
-                 discounts, tips &amp; updates. 
+                Share authentic Bangladeshi flavors at your next gathering.
               </h2>
-              <form action={"#"}>
-                <div className={"form-clt"}>
-                  <input type={"text"} name={"email"} id={"email"} placeholder={"Enter email"} />
-                  <button type={"submit"} className={"theme-btn"}>
-                     Subscribe 
-                  </button>
-                </div>
-              </form>
+              <a
+                href={mockData.company.cateringUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="theme-btn"
+              >
+                Catering information
+                <i className="fa-regular fa-arrow-right" />
+              </a>
             </div>
           </div>
-          <div className={"footer-right wow fadeInUp animated"} data-wow-delay={".5s"}>
-            <h2>
-              Download our app
-            </h2>
+          <div className="footer-right">
+            <h2>Order online</h2>
             <p>
-              Download and discount 10% of first your first order
+              View current ordering options on the official Khalil Biryani
+              House website.
             </p>
-            <div className={"app-item"}>
-              <img src={"/assets/img/home-3/apple.png"} alt={"img"} />
-              <img src={"/assets/img/home-3/pay.png"} alt={"img"} />
-            </div>
+            <a
+              href={mockData.company.orderUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="theme-btn small-btn"
+            >
+              Open official ordering
+              <i className="fa-regular fa-arrow-right" />
+            </a>
           </div>
         </div>
-        <div className={"footer-widget-wrapper"}>
-          <div className={"row"}>
-            <div className={"col-xl-3 col-lg-4 col-md-6 col-sm-6 wow fadeInUp"} data-wow-delay={".2s"}>
-              <div className={"footer-widget-items"}>
-                <div className={"widget-head"}>
-                  <span className={"widget-title"}>
-                    Opening Hours
-                  </span>
-                  <div className={"dashed"} />
-                </div>
-                <ul className={"opening-hours-list"}>
+        <div className="footer-widget-wrapper">
+          <div className="row">
+            <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+              <div className="footer-widget-items">
+                <FooterHeading>Call &amp; order</FooterHeading>
+                <ul className="opening-hours-list">
                   <li>
-                     Monday : 10.00am - 05.00pm 
+                    <a href={`tel:${mockData.company.phone}`}>
+                      {mockData.company.phoneDisplay}
+                    </a>
                   </li>
                   <li>
-                     Tuesday : 10.20am - 05.30pm 
+                    <a
+                      href={mockData.company.orderUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Official online ordering
+                    </a>
                   </li>
-                  <li>
-                     Wednesday : 10.30am - 05.50pm 
-                  </li>
-                  <li>
-                     Thursday : 11.00am - 07.10pm 
-                  </li>
-                  <li>
-                     Friday : 
-                    <span>
-                      Closed
-                    </span>
-                  </li>
+                  <li>Call to confirm current availability.</li>
                 </ul>
               </div>
             </div>
-            <div className={"col-xl-3 col-lg-4 ps-xl-5 col-md-6 col-sm-6 wow fadeInUp"} data-wow-delay={".4s"}>
-              <div className={"footer-widget-items"}>
-                <div className={"widget-head"}>
-                  <span className={"widget-title"}>
-                    Our Products
-                  </span>
-                  <div className={"dashed"} />
-                </div>
-                <ul className={"list-items"}>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       BBQ Pizza TinTin 
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       Burger Kingo 
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       Chicken Sandwich 
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       Chocolate Donuts 
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       BBQ Pizza TinTin 
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={"/shop"}>
-                      <i className={"fa-solid fa-chevron-right"} />
-                       French Fries 
-                    </Link>
-                  </li>
+            <div className="col-xl-3 col-lg-4 ps-xl-5 col-md-6 col-sm-6">
+              <div className="footer-widget-items">
+                <FooterHeading>Menu highlights</FooterHeading>
+                <ul className="list-items">
+                  {catalogProducts.slice(0, 5).map((product) => (
+                    <li key={product.id}>
+                      <Link href={`/shop-details?product=${product.id}`}>
+                        <i className="fa-solid fa-chevron-right" />
+                        {product.name}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
-            <div className={"col-xl-3 col-lg-4 col-md-6 col-sm-6 wow fadeInUp"} data-wow-delay={".6s"}>
-              <div className={"footer-widget-items"}>
-                <div className={"widget-head"}>
-                  <span className={"widget-title"}>
-                    Recent Posts
-                  </span>
-                  <div className={"dashed"} />
-                </div>
-                <ul className={"recent-items"}>
-                  <li>
-                    <div className={"thumb"}>
-                      <img src={"/assets/img/home-3/footer-1.jpg"} alt={"img"} />
-                    </div>
-                    <div className={"content"}>
-                      <span>
-                        12 June, 2026
-                      </span>
-                      <Link href={"/news-details"} className={"recent-title"}>
-                        Top Fast Food Items Everyone Loves to Eat
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className={"thumb"}>
-                      <img src={"/assets/img/home-3/footer-2.jpg"} alt={"img"} />
-                    </div>
-                    <div className={"content"}>
-                      <span>
-                        12 June, 2026
-                      </span>
-                      <Link href={"/news-details"} className={"recent-title"}>
-                        Best Street Should Try This Weekend
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className={"thumb"}>
-                      <img src={"/assets/img/home-3/footer-3.jpg"} alt={"img"} />
-                    </div>
-                    <div className={"content"}>
-                      <span>
-                        12 June, 2026
-                      </span>
-                      <Link href={"/news-details"} className={"recent-title"}>
-                        Why Fast Food Is Around the World
-                      </Link>
-                    </div>
-                  </li>
+            <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+              <div className="footer-widget-items">
+                <FooterHeading>Explore</FooterHeading>
+                <ul className="list-items">
+                  <li><Link href="/about">About us</Link></li>
+                  <li><Link href="/menu">Our menu</Link></li>
+                  <li><Link href="/contact">Contact us</Link></li>
+                  <li><Link href="/shop-cart">Your cart</Link></li>
                 </ul>
               </div>
             </div>
-            <div className={"col-xl-3 col-lg-4 ps-xl-5 col-md-6 col-sm-6 wow fadeInUp"} data-wow-delay={".8s"}>
-              <div className={"footer-widget-items"}>
-                <div className={"widget-head"}>
-                  <span className={"widget-title"}>
-                    Contact Us
-                  </span>
-                  <div className={"dashed"} />
-                </div>
-                <div className={"footer-content"}>
-                  <p className={"text"}>
-                     At KhalilBiriyani, we serve freshly prepared meals with care. Contact us for your order.
-                  </p>
-                  <div className={"contact-items"}>
-                    <a href={"mailto:yordomain@gmial.com"}>
-                      <i className={"fa-regular fa-envelope"} />
-                       yordomain@gmial.com
+            <div className="col-xl-3 col-lg-4 ps-xl-5 col-md-6 col-sm-6">
+              <div className="footer-widget-items">
+                <FooterHeading>Contact us</FooterHeading>
+                <div className="footer-content">
+                  <p className="text">{mockData.company.description}</p>
+                  <div className="contact-items">
+                    <a href={`tel:${mockData.company.phone}`}>
+                      <i className="fa-regular fa-phone" />
+                      {mockData.company.phoneDisplay}
                     </a>
                   </div>
-                  <div className={"contact-items"}>
-                    <p>
-                      <i className={"fa-sharp fa-regular fa-location-dot"} />
-                       2702 Memory Lane Chicago, IL 60605 New York, USA 
-                    </p>
+                  <div className="social-icon d-flex align-items-center mt-3">
+                    {mockData.company.socialLinks.map((socialLink) => (
+                      <a
+                        key={socialLink.name}
+                        href={socialLink.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={socialLink.name}
+                      >
+                        <i className={socialIcons[socialLink.name]} />
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -225,15 +167,12 @@ export default function Index3Footer() {
           </div>
         </div>
       </div>
-      <div className={"footer-bottom style-3"}>
-        <div className={"container"}>
-          <div className={"footer-bottom-wrapper"}>
+      <div className="footer-bottom style-3">
+        <div className="container">
+          <div className="footer-bottom-wrapper">
             <p>
-               Copyright © 2026 All Rights Reserved. 
+              Copyright &copy; {mockData.company.name}. All rights reserved.
             </p>
-            <div className={"app-image"}>
-              <img src={"/assets/img/home-3/app.png"} alt={"img"} />
-            </div>
           </div>
         </div>
       </div>

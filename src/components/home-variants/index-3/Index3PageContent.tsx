@@ -1,4 +1,3 @@
-import Index3Header from "@/components/home-variants/index-3/Index3Header";
 import Index3Interactions from "@/components/home-variants/index-3/Index3Interactions";
 import Index3Hero from "@/components/home-variants/index-3/Index3Hero";
 import Index3Features from "@/components/home-variants/index-3/Index3Features";
@@ -11,13 +10,19 @@ import Index3BestSellers from "@/components/home-variants/index-3/Index3BestSell
 import Index3Testimonials from "@/components/home-variants/index-3/Index3Testimonials";
 import Index3BestDelivery from "@/components/home-variants/index-3/Index3BestDelivery";
 import Index3Booking from "@/components/home-variants/index-3/Index3Booking";
-import Index3News from "@/components/home-variants/index-3/Index3News";
 import Index3Footer from "@/components/home-variants/index-3/Index3Footer";
 
 export default function Index3PageContent() {
   return (
-    <div className="bg-white">
-      <Index3Header />
+    <div className="bg-white home-3-page">
+      <div className="preloader">
+        <div className="loader" />
+      </div>
+      <button id="back-top" className="back-to-top">
+        <i className="fa-regular fa-arrow-up" />
+      </button>
+      <div className="mouseCursor cursor-outer" />
+      <div className="mouseCursor cursor-inner" />
       <Index3Interactions />
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -32,7 +37,6 @@ export default function Index3PageContent() {
           <Index3Testimonials />
           <Index3BestDelivery />
           <Index3Booking />
-          <Index3News />
           <Index3Footer />
         </div>
       </div>

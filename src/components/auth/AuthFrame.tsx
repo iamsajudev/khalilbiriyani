@@ -20,7 +20,7 @@ export default function AuthFrame({
             <div className="col-lg-6">
               <div className="sign-in-form">
                 <Link href="/" className="logo">
-                  <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                  <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                 </Link>
                 <Link href="/contact" className="back-in">
                   <i className="fa-solid fa-arrow-left" /> Back Now

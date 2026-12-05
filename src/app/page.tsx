@@ -1,5 +1,5 @@
-import Index3PageContent from "@/components/home-variants/index-3/Index3PageContent";
+import Index4PageContent from "@/components/home-variants/index-4/Index4PageContent";
 
 export default function Home() {
-  return <Index3PageContent />;
+  return <Index4PageContent />;
 }

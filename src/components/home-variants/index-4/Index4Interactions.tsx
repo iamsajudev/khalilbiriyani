@@ -35,11 +35,6 @@ type ScrollSmootherApi = {
 
 declare global {
   type JQuerySelection = {
-    meanmenu?: (options: {
-      meanMenuContainer: string;
-      meanScreenWidth: string;
-      meanExpand: string[];
-    }) => void;
     niceSelect?: () => void;
   };
 
@@ -110,20 +105,6 @@ export default function Index4Interactions() {
         0: { slidesPerView: 1 },
       },
     });
-  }, []);
-
-  const initializeMeanMenu = useCallback(() => {
-    const menu = document.querySelector<HTMLElement>("#mobile-menu");
-    if (!menu || menu.dataset.meanmenuReady || !window.jQuery) return;
-
-    window
-      .jQuery("#mobile-menu")
-      .meanmenu?.({
-        meanMenuContainer: ".mobile-menu",
-        meanScreenWidth: "1199",
-        meanExpand: ['<i class="far fa-plus"></i>'],
-      });
-    menu.dataset.meanmenuReady = "true";
   }, []);
 
   const initializeNiceSelect = useCallback(() => {
@@ -303,18 +284,11 @@ export default function Index4Interactions() {
         onReady={() => setJqueryReady(true)}
       />
       {jqueryReady && (
-        <>
-          <Script
-            src="/assets/js/jquery.meanmenu.min.js"
-            strategy="afterInteractive"
-            onReady={initializeMeanMenu}
-          />
-          <Script
-            src="/assets/js/jquery.nice-select.min.js"
-            strategy="afterInteractive"
-            onReady={initializeNiceSelect}
-          />
-        </>
+        <Script
+          src="/assets/js/jquery.nice-select.min.js"
+          strategy="afterInteractive"
+          onReady={initializeNiceSelect}
+        />
       )}
       <Script
         src="/assets/js/gsap.min.js"

@@ -29,7 +29,6 @@ type ShopContextValue = {
 };
 
 const ShopContext = createContext<ShopContextValue | null>(null);
-const sourceWishlistBadgeCount = 5;
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartLine[]>(cartSeed);
@@ -88,8 +87,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       cartItems,
       wishlistItems,
       cartCount: cartItems.reduce((count, item) => count + item.quantity, 0),
-      wishlistCount:
-        sourceWishlistBadgeCount + wishlistItems.length - wishlistSeed.length,
+      wishlistCount: wishlistItems.length,
       cartSubtotal: cartItems.reduce(
         (total, item) => total + item.product.price * item.quantity,
         0,

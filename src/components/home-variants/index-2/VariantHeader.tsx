@@ -26,7 +26,7 @@ export default function VariantHeader() {
                             <div className="offcanvas__top d-flex justify-content-between align-items-center">
                                 <div className="offcanvas__logo">
                                     <Link href="/">
-                                        <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                        <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                     </Link>
                                 </div>
                                 <div className="offcanvas__close">
@@ -150,7 +150,7 @@ export default function VariantHeader() {
                     <div className="container">
                         <div className="middle-header-items">
                             <Link href="/" className="main-logo">
-                                <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                             </Link>
                             <div className="form-clt">
                                 <p>Your Location</p>
@@ -180,7 +180,7 @@ export default function VariantHeader() {
                         <div className="mega-menu-wrapper">
                             <div className="header-main">
                                 <Link href="/" className="logo-1">
-                                    <img src="/assets/img/logo/khalilbiriyani.svg" alt="KhalilBiriyani" />
+                                    <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
                                 </Link>
                                 <div className="category-wrapper">
                                     <button className="category-btn">

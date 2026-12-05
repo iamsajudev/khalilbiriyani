@@ -1,17 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import mockData from "@/data/mock-data.json";
 
 const tabs = [
-  { id: "private-policy-tab1", label: "Eligibility" },
-  { id: "private-policy-tab2", label: "Refund Process" },
-  { id: "private-policy-tab3", label: "Return Timeline" },
-  { id: "private-policy-tab4", label: "Non-Refundable Items" },
-  { id: "private-policy-tab5", label: "Payment Refunds" },
+  {
+    id: "demo-data",
+    label: "Demo data",
+    title: "Prototype data notice",
+    text: "This website currently uses bundled mock menu data. Cart and wishlist state live in the current browser session. Contact messages are held in memory only and are not emailed or sent to Khalil Biryani House.",
+  },
+  {
+    id: "contact-form",
+    label: "Contact form",
+    title: "Contact form behavior",
+    text: "Submitting the contact form only records a temporary demo submission in this page session. Do not enter sensitive personal information until a secure server-side contact service is connected.",
+  },
+  {
+    id: "accounts",
+    label: "Demo accounts",
+    title: "Mock sign-in and sign-up",
+    text: "The mock account store keeps a display name and email address in this browser to demonstrate a signed-in state. Passwords are not stored and credentials are not verified by a server.",
+  },
+  {
+    id: "orders",
+    label: "Orders & payments",
+    title: "No payment processing",
+    text: "This storefront does not place orders or collect payment details. Use the official ordering page for real orders and ask the restaurant about current order, refund, and catering policies.",
+  },
 ];
-
-const policyCopy =
-  "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.";
 
 export default function PrivacyPolicyTabs() {
   const [activeTab, setActiveTab] = useState(tabs[0].id);
@@ -20,7 +37,11 @@ export default function PrivacyPolicyTabs() {
     <section className="policy-section fix section-padding">
       <div className="container">
         <div className="policy-wrapper">
-          <div className="policy-sidebar" role="tablist" aria-label="Policy sections">
+          <div
+            className="policy-sidebar"
+            role="tablist"
+            aria-label="Prototype information"
+          >
             {tabs.map((tab) => (
               <button
                 className={`private-policy-tab-btn${activeTab === tab.id ? " active" : ""}`}
@@ -37,82 +58,29 @@ export default function PrivacyPolicyTabs() {
             ))}
           </div>
           <div className="policy-content">
-            <div
-              className={`private-policy-tab-content${activeTab === tabs[0].id ? " active" : ""}`}
-              id={tabs[0].id}
-              role="tabpanel"
-              aria-labelledby={`${tabs[0].id}-button`}
-              hidden={activeTab !== tabs[0].id}
-            >
-              <h2>Purpose of This Policy</h2>
-              <p>{policyCopy} </p>
-              <h3>Your Agreement to Our Terms</h3>
-              <p>{policyCopy}</p>
-              <h4>Scope of the Privacy Policy</h4>
-              <p>{policyCopy}</p>
-              <h5>Changes to This Policy</h5>
-              <p>{policyCopy} </p>
-              <h6>Contact Information</h6>
-              <p>
-                If you have any questions about this Privacy Policy, how your
-                data is handled, or if you want to exercise your privacy rights,
-                please contact us at:
-              </p>
-              <ul>
-                <li>Email : support@demo.com</li>
-                <li>Address : 1901 Demo Street, USA</li>
-                <li>Phone : +880 123456789</li>
-              </ul>
-            </div>
-            <div
-              className={`private-policy-tab-content${activeTab === tabs[1].id ? " active" : ""}`}
-              id={tabs[1].id}
-              role="tabpanel"
-              aria-labelledby={`${tabs[1].id}-button`}
-              hidden={activeTab !== tabs[1].id}
-            >
-              <h2>Refund Process</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem
-                ipsum dolor sit amet consectetur adipisicing elit...
-              </p>
-            </div>
-            <div
-              className={`private-policy-tab-content${activeTab === tabs[2].id ? " active" : ""}`}
-              id={tabs[2].id}
-              role="tabpanel"
-              aria-labelledby={`${tabs[2].id}-button`}
-              hidden={activeTab !== tabs[2].id}
-            >
-              <h2>Return Timeline</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit...
-              </p>
-            </div>
-            <div
-              className={`private-policy-tab-content${activeTab === tabs[3].id ? " active" : ""}`}
-              id={tabs[3].id}
-              role="tabpanel"
-              aria-labelledby={`${tabs[3].id}-button`}
-              hidden={activeTab !== tabs[3].id}
-            >
-              <h2>Non Refundable Items</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit...
-              </p>
-            </div>
-            <div
-              className={`private-policy-tab-content${activeTab === tabs[4].id ? " active" : ""}`}
-              id={tabs[4].id}
-              role="tabpanel"
-              aria-labelledby={`${tabs[4].id}-button`}
-              hidden={activeTab !== tabs[4].id}
-            >
-              <h2>Payment Refunds</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit...
-              </p>
-            </div>
+            {tabs.map((tab) => (
+              <div
+                className={`private-policy-tab-content${activeTab === tab.id ? " active" : ""}`}
+                id={tab.id}
+                role="tabpanel"
+                aria-labelledby={`${tab.id}-button`}
+                hidden={activeTab !== tab.id}
+                key={tab.id}
+              >
+                <h2>{tab.title}</h2>
+                <p>{tab.text}</p>
+                {tab.id === "demo-data" && <p>{mockData.dataNotice}</p>}
+                <h3>Business contact</h3>
+                <p>
+                  For current business information, contact {mockData.company.name}:
+                </p>
+                <p>
+                  <a href={`tel:${mockData.company.phone}`}>
+                    {mockData.company.phoneDisplay}
+                  </a>
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,0 +1,190 @@
+{
+  "company": {
+    "name": "Khalil Biryani House",
+    "shortName": "KhalilBiriyani",
+    "tagline": "Authentic Bangladeshi Cuisine",
+    "description": "Discover Bangladeshi cuisine shaped by traditional recipes, fragrant spices, quality ingredients, and genuine hospitality.",
+    "seoDescription": "Explore authentic Bangladeshi biryani and traditional favorites from Khalil Biryani House. View the menu, order online, or ask about catering.",
+    "website": "https://khalilbiryanihouse.com/",
+    "phone": "+17185320000",
+    "phoneDisplay": "+1 718-532-0000",
+    "orderUrl": "https://khalilbiryanihouse.com/order-online/",
+    "menuUrl": "https://khalilbiryanihouse.com/menu-two/",
+    "cateringUrl": "https://khalilbiryanihouse.com/catering/",
+    "socialLinks": [
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/Khalilbiryanibrooklyn/"
+      },
+      {
+        "name": "TikTok",
+        "url": "https://www.tiktok.com/khalilbiryanibrooklyn/"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/khalilbiryanibrooklyn/"
+      }
+    ]
+  },
+  "dataNotice": "This project uses bundled mock data. The menu details and prices are adapted from the official website; cart, contact, and account actions do not submit to the business.",
+  "categories": [
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "description": "Small bites and traditional starters."
+    },
+    {
+      "id": "biryanis",
+      "name": "Biryani & Rice",
+      "description": "Fragrant rice dishes prepared with traditional spices."
+    },
+    {
+      "id": "curry",
+      "name": "Curry",
+      "description": "Traditional curries with aromatic herbs and spices."
+    },
+    {
+      "id": "tandoori-special",
+      "name": "Tandoori Special",
+      "description": "Marinated favorites cooked in a tandoor."
+    }
+  ],
+  "brands": [
+    {
+      "id": "khalil-biryani-house",
+      "name": "Khalil Biryani House"
+    }
+  ],
+  "products": [
+    {
+      "id": "kacchi-biryani",
+      "name": "Kacchi Biryani",
+      "price": 18.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Kacchi-Biryani.png",
+      "description": "Slow-cooked baby goat paired with basmati rice and fragrant spices.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": ["biryani", "goat", "signature"],
+      "sku": "KBBH-026-kacchi-biryani",
+      "officialUrl": "https://khalilbiryanihouse.com/product/kacchi-biryani/",
+      "featured": true
+    },
+    {
+      "id": "beef-tehari",
+      "name": "Beef Tehari",
+      "price": 10.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Beef_Tehari-1.png",
+      "description": "Tender beef and basmati rice seasoned with a fragrant blend of herbs and spices.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": ["biryani", "beef", "tehari"],
+      "sku": "KBBH-023-beef-tehari",
+      "officialUrl": "https://khalilbiryanihouse.com/product/beef-tehari/",
+      "featured": true
+    },
+    {
+      "id": "goat-biryani",
+      "name": "Goat Biryani",
+      "price": 12.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Mutton-Biriyani-1.png",
+      "description": "Goat and basmati rice brought together with fragrant herbs and spices.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": ["biryani", "goat", "mutton"],
+      "sku": "KBBH-024-goat-biryani",
+      "officialUrl": "https://khalilbiryanihouse.com/product/goat-biryani/",
+      "featured": true
+    },
+    {
+      "id": "chicken-biryani",
+      "name": "Chicken Biryani",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Biriyani.png",
+      "description": "Chicken with basmati rice, aromatic seasoning, and herbs.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": ["biryani", "chicken", "rice"],
+      "sku": "KBBH-021-chicken-biryani",
+      "officialUrl": "https://khalilbiryanihouse.com/product/chicken-biryani/",
+      "featured": true
+    },
+    {
+      "id": "roast-polao",
+      "name": "Roast Polao",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Roast-Polau.png",
+      "description": "Fragrant polao rice served with roast chicken and savory sauce.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": ["polao", "chicken", "rice"],
+      "sku": "KBBH-020-roast-polao",
+      "officialUrl": "https://khalilbiryanihouse.com/product/roast-polao/",
+      "featured": false
+    },
+    {
+      "id": "beef-curry",
+      "name": "Beef Curry",
+      "price": 11.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Beef-Curry-1.png",
+      "description": "Beef simmered with onion, garam masala, and warming spices.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": ["curry", "beef"],
+      "sku": "KBBH-039-beef-curry",
+      "officialUrl": "https://khalilbiryanihouse.com/product/beef-curry/",
+      "featured": false
+    },
+    {
+      "id": "chicken-curry",
+      "name": "Chicken Curry",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Curry-1.png",
+      "description": "Chicken simmered with onion, garam masala, and warming spices.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": ["curry", "chicken"],
+      "sku": "KBBH-040-chicken-curry",
+      "officialUrl": "https://khalilbiryanihouse.com/product/chicken-curry/",
+      "featured": false
+    },
+    {
+      "id": "roi-fish-curry",
+      "name": "Roi Fish Curry",
+      "price": 8.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Rui-Fish-1.png",
+      "description": "Rui fish in a spiced curry with tomatoes and herbs.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": ["curry", "fish"],
+      "sku": "KBBH-045-roi-fish-curry",
+      "officialUrl": "https://khalilbiryanihouse.com/product/roi-fish-curry/",
+      "featured": false
+    },
+    {
+      "id": "tandoori-chicken",
+      "name": "Tandoori Chicken (1 piece)",
+      "price": 3.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Tandoori-Chicke-1.png",
+      "description": "Yogurt-marinated chicken seasoned with spices and cooked tandoori-style.",
+      "categoryId": "tandoori-special",
+      "brandId": "khalil-biryani-house",
+      "tags": ["tandoori", "chicken"],
+      "sku": "KBBH-033-tandoori-chicken-1-piece",
+      "officialUrl": "https://khalilbiryanihouse.com/product/tandoori-chicken-1-piece/",
+      "featured": false
+    },
+    {
+      "id": "special-chicken-biriyani",
+      "name": "Special Chicken Biriyani",
+      "price": 2.99,
+      "image": "/assets/img/home-3/biriyani-gif-1.png",
+      "description": "A traditional appetizer from the menu. This is a sample description for the Special Chicken Biriyani.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": ["appetizer", "daal", "puri"],
+      "sku": "",
+      "officialUrl": "https://khalilbiryanihouse.com/product/daal-puri/",
+      "featured": false
+    }
+  ]
+}
