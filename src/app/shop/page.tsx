@@ -9,8 +9,8 @@ export default function ShopPage() {
     <>
       <InnerPageInteractions />
       <main>
-        <PageBreadcrumb title="SHOP GRID" />
-        <ShopCatalog />
+        <PageBreadcrumb title="SHOP" />
+        <ShopCatalog initialView="grid" sidebar />
         <InstagramStrip />
       </main>
       <InnerPageFooter />

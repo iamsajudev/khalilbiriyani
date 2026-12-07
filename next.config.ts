@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         destination: "/new-password",
         permanent: false,
       },
+      {
+        source: "/shop-grid-sidebar",
+        destination: "/shop",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

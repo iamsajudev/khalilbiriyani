@@ -26,7 +26,7 @@
       }
     ]
   },
-  "dataNotice": "This project uses bundled mock data. The menu details and prices are adapted from the official website; cart, contact, and account actions do not submit to the business.",
+  "dataNotice": "This project uses bundled mock data. The menu details and prices are adapted from the official website; testimonial cards contain sample text only; cart, contact, and account actions do not submit to the business.",
   "categories": [
     {
       "id": "appetizers",
@@ -47,6 +47,26 @@
       "id": "tandoori-special",
       "name": "Tandoori Special",
       "description": "Marinated favorites cooked in a tandoor."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "kacchi-feedback",
+      "quote": "I love the fragrant spices and traditional recipes behind the signature Kacchi Biryani.",
+      "name": "Sample Guest 1",
+      "role": "Illustrative mock review"
+    },
+    {
+      "id": "polao-feedback",
+      "quote": "Roast Polao and curry make a comforting combination for a family meal.",
+      "name": "Sample Guest 2",
+      "role": "Illustrative mock review"
+    },
+    {
+      "id": "catering-feedback",
+      "quote": "The catering menu brings authentic Bangladeshi flavors to family celebrations.",
+      "name": "Sample Guest 3",
+      "role": "Illustrative mock review"
     }
   ],
   "brands": [

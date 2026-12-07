@@ -12,7 +12,7 @@ import BestDeliverySection from "@/components/home/BestDeliverySection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import NewsSection from "@/components/home/NewsSection";
 import ContactSection from "@/components/home/ContactSection";
-import Footer from "@/components/layout/Footer";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 export default function Home1PageContent() {
   return (
@@ -41,7 +41,7 @@ export default function Home1PageContent() {
           <TestimonialsSection />
           <NewsSection />
           <ContactSection />
-          <Footer />
+          <SiteFooter />
         </div>
       </div>
     </div>

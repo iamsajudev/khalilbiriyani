@@ -1,5 +1,5 @@
-import Index4PageContent from "@/components/home-variants/index-4/Index4PageContent";
+import OriginalHomePage from "@/components/home-variants/OriginalHomePage";
 
-export default function Home() {
-  return <Index4PageContent />;
+export default function HomePage() {
+  return <OriginalHomePage variant={9} />;
 }

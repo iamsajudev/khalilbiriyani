@@ -12,7 +12,7 @@ import Index4Gallery from "@/components/home-variants/index-4/Index4Gallery";
 import Index4News from "@/components/home-variants/index-4/Index4News";
 import Index4Instagram from "@/components/home-variants/index-4/Index4Instagram";
 import Index4Brands from "@/components/home-variants/index-4/Index4Brands";
-import Index4Footer from "@/components/home-variants/index-4/Index4Footer";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 export default function Index4PageContent() {
   return (
@@ -41,7 +41,7 @@ export default function Index4PageContent() {
           <Index4News />
           <Index4Instagram />
           <Index4Brands />
-          <Index4Footer />
+          <SiteFooter />
         </div>
       </div>
     </div>

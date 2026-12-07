@@ -25,7 +25,7 @@ export default function Index4News() {
                                     <div className="col-xl-6 col-lg-7">
                                         <div className="news-mini-card wow fadeInUp" data-wow-delay=".3s">
                                             <div className="news-image">
-                                                <img src="/assets/img/home-4/news-1.jpg" alt="img" />
+                                                <img src="/assets/img/home-3/picture-mutton-biryani.png" alt="Traditional biryani platter" loading="lazy" />
                                             </div>
                                             <div className="news-content">
                                                 <ul>
@@ -39,7 +39,7 @@ export default function Index4News() {
                                                     </li>
                                                 </ul>
                                                 <h3 className="title">
-                                                    <Link href="/news-details">Top 10 Fast Food Items You Must <br /> Try at Least Once</Link>
+                                                    <Link href="/news-details">Biryani: A Taste of Bangladeshi Tradition</Link>
                                                 </h3>
                                                 <Link href="/news-details" className="link-btn">
                                                     <span className="text">
@@ -51,7 +51,7 @@ export default function Index4News() {
                                         </div>
                                         <div className="news-mini-card style-2 wow fadeInUp" data-wow-delay=".5s">
                                             <div className="news-image">
-                                                <img src="/assets/img/home-4/news-2.jpg" alt="img" />
+                                                <img src="/assets/img/home-3/tasty-chicken-biryani-image-with-garnish-and-spice-layers-free-photo.jpg" alt="Chicken biryani with herbs and spices" loading="lazy" />
                                             </div>
                                             <div className="news-content">
                                                 <ul>
@@ -65,7 +65,7 @@ export default function Index4News() {
                                                     </li>
                                                 </ul>
                                                 <h3 className="title">
-                                                    <Link href="/news-details">The Ultimate Guide to Popular Fast <br /> Foods Around the World</Link>
+                                                    <Link href="/news-details">How Fragrant Spices Shape Our Favorite Dishes</Link>
                                                 </h3>
                                                 <Link href="/news-details" className="link-btn">
                                                     <span className="text">
@@ -91,7 +91,7 @@ export default function Index4News() {
                                                     </li>
                                                 </ul>
                                                  <h3 className="title">
-                                                    <Link href="/news-details">Best Fast Food Recipes You Can <br /> Easily Make at Home</Link>
+                                                     <Link href="/news-details">Planning a Family Gathering? Ask About Catering</Link>
                                                 </h3>
                                                 <Link href="/news-details" className="link-btn">
                                                     <span className="text">
@@ -105,7 +105,7 @@ export default function Index4News() {
                                     <div className="col-xl-6 col-lg-5 wow fadeInUp" data-wow-delay=".3s">
                                         <div className="news-card-item-3">
                                             <div className="news-image">
-                                                <img src="/assets/img/home-4/news-4.jpg" alt="img" />
+                                                <img src="/assets/img/home-3/authentic-indian-biryani-served-traditional-clay.png" alt="Chicken biryani served in a clay pot" loading="lazy" />
                                             </div>
                                             <div className="news-content">
                                                 <ul>
@@ -119,7 +119,7 @@ export default function Index4News() {
                                                     </li>
                                                 </ul>
                                                 <h3>
-                                                    <Link href="/news-details">Fast Food Trends That Are Changing the Way We Eat</Link>
+                                                    <Link href="/news-details">Good Food, Shared Around the Table</Link>
                                                 </h3>
                                             </div>
                                         </div>

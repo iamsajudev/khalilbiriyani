@@ -1716,15 +1716,16 @@
     =============================================*/
     function initRipples() {
 
-        $(".ripple-image").each(function () {
+        $(".ripple-image, .hero-section-9.image-distortion").each(function () {
 
             var $container = $(this);
             var $img = $container.find("img").first();
+            var backgroundUrl = $container.attr("data-background");
 
-            if (!$img.length) return;
+            if (!backgroundUrl && !$img.length) return;
 
             var img = new Image();
-            img.src = $img.attr("src");
+            img.src = backgroundUrl || $img.attr("src");
 
             img.onload = function () {
 
@@ -1742,9 +1743,16 @@
                         perturbance: 0.03,
                         imageUrl: imgURL
                     });
+
+                    if ($container.is(".hero-section-9")) {
+                        $container.find("canvas").last().css({
+                            "z-index": 0,
+                            "pointer-events": "none"
+                        });
+                    }
                 }
 
-                $img.hide();
+                if (!backgroundUrl) $img.hide();
             };
 
         });

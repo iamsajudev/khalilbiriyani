@@ -10,7 +10,7 @@ import Index3BestSellers from "@/components/home-variants/index-3/Index3BestSell
 import Index3Testimonials from "@/components/home-variants/index-3/Index3Testimonials";
 import Index3BestDelivery from "@/components/home-variants/index-3/Index3BestDelivery";
 import Index3Booking from "@/components/home-variants/index-3/Index3Booking";
-import Index3Footer from "@/components/home-variants/index-3/Index3Footer";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 export default function Index3PageContent() {
   return (
@@ -37,7 +37,7 @@ export default function Index3PageContent() {
           <Index3Testimonials />
           <Index3BestDelivery />
           <Index3Booking />
-          <Index3Footer />
+          <SiteFooter />
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@ import GallerySection from "@/components/home-variants/index-2/GallerySection";
 import NewsSection from "@/components/home-variants/index-2/NewsSection";
 import InstagramSection from "@/components/home-variants/index-2/InstagramSection";
 import NewsletterSection from "@/components/home-variants/index-2/NewsletterSection";
-import VariantFooter from "@/components/home-variants/index-2/VariantFooter";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 export default function Index2PageContent() {
   return (
@@ -47,7 +47,7 @@ export default function Index2PageContent() {
           <NewsSection />
           <InstagramSection />
           <NewsletterSection />
-          <VariantFooter />
+          <SiteFooter />
         </div>
       </div>
     </div>

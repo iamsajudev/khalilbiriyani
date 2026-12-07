@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Index3Header from "@/components/home-variants/index-3/Index3Header";
+import SiteHeader from "@/components/layout/SiteHeader";
 import AuthHydrator from "@/components/auth/AuthHydrator";
 import { ShopProvider } from "@/components/shop/ShopProvider";
 import mockData from "@/data/mock-data.json";
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <ShopProvider>
           <div className="page-wrapper">
             <AuthHydrator />
-            <Index3Header />
+            <SiteHeader />
             {children}
           </div>
           <script

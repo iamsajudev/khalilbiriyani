@@ -23,11 +23,10 @@ const homeVariants = [
   "Drinks & Nights",
 ].map((title, index) => {
   const number = index + 1;
-  const filename = number === 1 ? "index.html" : `index-${number}.html`;
 
   return {
     title: `Home ${number} · ${title}`,
-    href: `/foodies/${filename}`,
+    href: `/index-${number}`,
     preview: `/foodies/assets/img/header/home-${number}.jpg`,
   };
 });

@@ -481,7 +481,13 @@
 		},
 		
 		mousemove: function(e) {
-			this.dropAtMouse(e, 0.03, 0.01);
+			var rect = this.$el[0].getBoundingClientRect();
+			this.dropAtMouse({
+				offsetX: e.clientX - rect.left,
+				offsetY: e.clientY - rect.top,
+				pageX: e.pageX,
+				pageY: e.pageY
+			}, 0.03, 0.01);
 		},
 		
 		mousedown: function(e) {
