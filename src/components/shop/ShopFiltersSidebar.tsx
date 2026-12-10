@@ -160,7 +160,7 @@ export default function ShopFiltersSidebar({
           </div>
         </div>
       </div>
-      <div
+      {/* <div
         className={`shop-sidebar-item${openSections.bestSellers ? " active" : ""}`}
       >
         {renderSectionHeader("bestSellers", "Featured dishes")}
@@ -191,7 +191,7 @@ export default function ShopFiltersSidebar({
             </ul>
           </div>
         </div>
-      </div>
+      </div> */}
       <div
         className="shop-sidebar-inner-banner bg-cover"
         style={{ backgroundImage: "url('/assets/img/inner/banner-bg.jpg')" }}

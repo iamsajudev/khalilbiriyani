@@ -4,7 +4,7 @@ export default function PremiumFeaturesSection() {
   return (
     <section
       className="premium-section-9 section-padding fix bg-cover"
-      style={{ backgroundImage: "url('/assets/img/home-9/prmuim-bg.jpg')" }}
+      style={{ backgroundImage: "url('/premium-cta.jpeg')" }}
     >
       <div className="top-shape">
         <img src="/assets/img/home-9/t1.png" alt="" />
@@ -18,23 +18,23 @@ export default function PremiumFeaturesSection() {
             <div className="premium-left-content-9">
               <div className="section-title mb-0 style-9">
                 <span className="sub-title text-white style-9 tz-sub-tilte tz-sub-anim tx-subTitle">
-                  <span>{"Fresh Premium Burgers,"}</span>
+                  <span>{"Authentic Flavors,"}</span>
                   {"Delivered Fast"}
                 </span>
                 <h2 className="tx-title text-white sec_title tz-itm-title tz-itm-anim">
-                  {"Fresh, Juicy & Made To Order"}
+                  {"Rich, Aromatic & Cooked To Perfection"}
                 </h2>
               </div>
               <p className="premium-text wow fadeInUp" data-wow-delay=".3s">
-                {"Explore our delicious selection of handcrafted burgers made with premium ingredients, fresh vegetables."}
+                {"Experience the true taste of traditional Bangladeshi cuisine. Made with premium spices, tender meat, and authentic recipes passed down through generations."}
               </p>
               <div className="btn-area wow fadeInUp" data-wow-delay=".5s">
                 <Link href="/shop" className="theme-btn">
-                  {"Instant Order Now"}
+                  {"Order Now"}
                   <i className="fa-light fa-arrow-up-right" />
                 </Link>{" "}
                 <Link href="/shop" className="theme-btn style-2">
-                  {"Browsed Others Food’s"}
+                  {"Explore Menu"}
                   <i className="fa-light fa-arrow-up-right" />
                 </Link>
               </div>
@@ -44,7 +44,7 @@ export default function PremiumFeaturesSection() {
                     <img src="/assets/img/home-9/prmuim-icon-1.png" alt="" />
                   </div>
                   <div className="content">
-                    <h3 className="title">{"6.5K "}<span>{"+"}</span></h3>
+                    <h3 className="title">{"10K "}<span>{"+"}</span></h3>
                     <p>{"Total Orders"}</p>
                   </div>
                 </div>
@@ -54,8 +54,8 @@ export default function PremiumFeaturesSection() {
                     <img src="/assets/img/home-9/prmuim-icon-2.png" alt="" />
                   </div>
                   <div className="content">
-                    <h3 className="title">{"25K "}<span>{"+"}</span></h3>
-                    <p>{"Customer Trust Us"}</p>
+                    <h3 className="title">{"50K "}<span>{"+"}</span></h3>
+                    <p>{"Happy Customers"}</p>
                   </div>
                 </div>
                 <div className="line" />
@@ -64,7 +64,7 @@ export default function PremiumFeaturesSection() {
                     <img src="/assets/img/home-9/prmuim-icon-3.png" alt="" />
                   </div>
                   <div className="content">
-                    <h3 className="title">{"4.5/5"}</h3>
+                    <h3 className="title">{"4.8/5"}</h3>
                     <p>{"10.5K Reviews"}</p>
                   </div>
                 </div>

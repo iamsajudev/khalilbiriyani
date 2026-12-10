@@ -2,476 +2,161 @@ import Link from "next/link";
 
 export default function SushiBarTab() {
   return (
-    <div id={"4"} className={"tab-pane fade"}>
-      <div className={"row g-4"}>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/07.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Signature Rolls"}
-                </h3>
-                <p>
-                  {"We have options for every palate and budget. Taste quality."}
-                </p>
+    <div id="4" className="tab-pane fade">
+      <div className="row g-4">
+
+        {/* 1. Classic Tehari */}
+        <div className="col-xl-4 col-lg-6 col-md-6">
+          <div className="menu-highlight-box-items-9">
+            <div className="menu-items">
+              <img src="/assets/img/home-9/icon/07.svg" alt="Beef Tehari" />
+              <div className="cont">
+                <h3>Classic Beef Tehari</h3>
+                <p>Spicy and flavorful beef tehari, slow-cooked to perfection.</p>
               </div>
             </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Dragon Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Beef Tehari (Regular) <span className="menu-line" /> <span>$9.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Rainbow Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Beef Tehari (Large) <span className="menu-line" /> <span>$13.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Volcano Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Special Beef Tehari <span className="menu-line" /> <span>$15.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"California Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Tehari with Borhani <span className="menu-line" /> <span>$12.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Spicy Tuna Rol "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Family Tehari Platter <span className="menu-line" /> <span>$26.99</span></li>
             </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
+            <Link href="/shop" className="link-btn">
+              <span className="text">
+                <span className="text-default">
+                  Order Now <i className="fa-regular fa-arrow-right" />
+                </span>{" "}
+                <span className="text-hover">
+                  Order Now <i className="fa-regular fa-arrow-right" />
                 </span>
               </span>
             </Link>
           </div>
         </div>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/08.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Nigiri & Sashimi"}
-                </h3>
-                <p>
-                  {"We have options for every palate and budget. Taste quality."}
-                </p>
+
+        {/* 2. Premium Tehari Cuts */}
+        <div className="col-xl-4 col-lg-6 col-md-6">
+          <div className="menu-highlight-box-items-9">
+            <div className="menu-items">
+              <img src="/assets/img/home-9/icon/08.svg" alt="Premium Tehari" />
+              <div className="cont">
+                <h3>Premium Tehari Cuts</h3>
+                <p>Select cuts of beef cooked with aromatic spices and ghee.</p>
               </div>
             </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Tuna Nigiri "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Beef Nalli Tehari <span className="menu-line" /> <span>$16.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Salmon Nigiri "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Beef Sirloin Tehari <span className="menu-line" /> <span>$18.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Eel Nigiri "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Beef Tongue Tehari <span className="menu-line" /> <span>$17.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Octopus Sashimi "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Beef Bone Marrow Tehari <span className="menu-line" /> <span>$19.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Yellowtail Nigiri "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Premium Mixed Tehari <span className="menu-line" /> <span>$22.99</span></li>
             </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
+            <Link href="/shop" className="link-btn">
+              <span className="text">
+                <span className="text-default">
+                  Order Now <i className="fa-regular fa-arrow-right" />
+                </span>{" "}
+                <span className="text-hover">
+                  Order Now <i className="fa-regular fa-arrow-right" />
                 </span>
               </span>
             </Link>
           </div>
         </div>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/09.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Chef’s Special Rolls"}
-                </h3>
-                <p>
-                  {"We have options for every palate and budget. Taste quality."}
-                </p>
+
+        {/* 3. Tehari Combos */}
+        <div className="col-xl-4 col-lg-6 col-md-6">
+          <div className="menu-highlight-box-items-9">
+            <div className="menu-items">
+              <img src="/assets/img/home-9/icon/09.svg" alt="Tehari Combos" />
+              <div className="cont">
+                <h3>Tehari Combos</h3>
+                <p>Perfect meal combinations to satisfy your cravings.</p>
               </div>
             </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Samurai Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Tehari + Borhani + Salad <span className="menu-line" /> <span>$14.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Zen Garden Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Tehari + Kebab + Borhani <span className="menu-line" /> <span>$18.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Firecracker Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Tehari + Firni + Drinks <span className="menu-line" /> <span>$16.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Ocean Breeze Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Double Meat Tehari Combo <span className="menu-line" /> <span>$21.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"King’s Feast Roll "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Family Tehari Feast <span className="menu-line" /> <span>$45.99</span></li>
             </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
+            <Link href="/shop" className="link-btn">
+              <span className="text">
+                <span className="text-default">
+                  Order Now <i className="fa-regular fa-arrow-right" />
+                </span>{" "}
+                <span className="text-hover">
+                  Order Now <i className="fa-regular fa-arrow-right" />
                 </span>
               </span>
             </Link>
           </div>
         </div>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/10.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Appetizers"}
-                </h3>
-                <p>
-                  {"Start your meal with bold Thai flavors in bite-sized delights."}
-                </p>
+
+        {/* 4. Sides & Extras */}
+        <div className="col-xl-4 col-lg-6 col-md-6">
+          <div className="menu-highlight-box-items-9">
+            <div className="menu-items">
+              <img src="/assets/img/home-9/icon/10.svg" alt="Sides" />
+              <div className="cont">
+                <h3>Sides & Extras</h3>
+                <p>Add-ons to make your tehari experience even better.</p>
               </div>
             </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Spring Rolls "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Extra Beef Curry <span className="menu-line" /> <span>$5.99</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Chicken Satay "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Extra Borhani <span className="menu-line" /> <span>$2.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Crispy Shrimp Wontons "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Raita <span className="menu-line" /> <span>$2.50</span></li>
             </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Papaya Salad "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box">
+              <li>Green Salad <span className="menu-line" /> <span>$1.99</span></li>
             </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Fried Tofu Bites "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
+            <ul className="menu-box bg-box">
+              <li>Pickle (Achar) <span className="menu-line" /> <span>$1.50</span></li>
             </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
+            <Link href="/shop" className="link-btn">
+              <span className="text">
+                <span className="text-default">
+                  Order Now <i className="fa-regular fa-arrow-right" />
+                </span>{" "}
+                <span className="text-hover">
+                  Order Now <i className="fa-regular fa-arrow-right" />
                 </span>
               </span>
             </Link>
           </div>
         </div>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/11.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Curries & Soups"}
-                </h3>
-                <p>
-                  {"A perfect harmony of spice, sweetness, and savory goodness."}
-                </p>
-              </div>
-            </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Tom Yum Goong "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Green Curry "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Massaman Curry "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Panang Curry "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Tom Kha Gai "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
-            </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-              </span>
-            </Link>
-          </div>
-        </div>
-        <div className={"col-xl-4 col-lg-6 col-md-6"}>
-          <div className={"menu-highlight-box-items-9"}>
-            <div className={"menu-items"}>
-              <img src={"/assets/img/home-9/icon/12.svg"} alt={"img"} />
-              <div className={"cont"}>
-                <h3>
-                  {"Noodles & Stir-fried"}
-                </h3>
-                <p>
-                  {"Satisfy your cravings with expertly crafted Thai classics."}
-                </p>
-              </div>
-            </div>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Pad Thai "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$30.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Drunken Noodles "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$40.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Thai Basil Chicken "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$35.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box"}>
-              <li>
-                {"Pad See Ew "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
-            </ul>
-            <ul className={"menu-box bg-box"}>
-              <li>
-                {"Thai Fried Rice "}
-                <span className={"menu-line"} />
-                {" "}
-                <span>
-                  {"$25.00"}
-                </span>
-              </li>
-            </ul>
-            <Link href={"/shop-details"} className={"link-btn"}>
-              <span className={"text"}>
-                <span className={"text-default"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-                {" "}
-                <span className={"text-hover"}>
-                  {"Book Now  "}
-                  <i className={"fa-regular fa-arrow-right"} />
-                </span>
-              </span>
-            </Link>
-          </div>
-        </div>
+
       </div>
     </div>
   );

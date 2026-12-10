@@ -310,11 +310,11 @@
 }
 
 .site-header .site-header-nav {
-  min-height: 78px;
+  min-height: 60px;
 }
 
 .site-header .site-header-nav .header-main {
-  min-height: 78px;
+  min-height: 60px;
 }
 
 .site-header-home .site-header-nav,

@@ -84,7 +84,11 @@
       "description": "Slow-cooked baby goat paired with basmati rice and fragrant spices.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
-      "tags": ["biryani", "goat", "signature"],
+      "tags": [
+        "biryani",
+        "goat",
+        "signature"
+      ],
       "sku": "KBBH-026-kacchi-biryani",
       "officialUrl": "https://khalilbiryanihouse.com/product/kacchi-biryani/",
       "featured": true
@@ -97,7 +101,11 @@
       "description": "Tender beef and basmati rice seasoned with a fragrant blend of herbs and spices.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
-      "tags": ["biryani", "beef", "tehari"],
+      "tags": [
+        "biryani",
+        "beef",
+        "tehari"
+      ],
       "sku": "KBBH-023-beef-tehari",
       "officialUrl": "https://khalilbiryanihouse.com/product/beef-tehari/",
       "featured": true
@@ -110,7 +118,11 @@
       "description": "Goat and basmati rice brought together with fragrant herbs and spices.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
-      "tags": ["biryani", "goat", "mutton"],
+      "tags": [
+        "biryani",
+        "goat",
+        "mutton"
+      ],
       "sku": "KBBH-024-goat-biryani",
       "officialUrl": "https://khalilbiryanihouse.com/product/goat-biryani/",
       "featured": true
@@ -123,7 +135,11 @@
       "description": "Chicken with basmati rice, aromatic seasoning, and herbs.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
-      "tags": ["biryani", "chicken", "rice"],
+      "tags": [
+        "biryani",
+        "chicken",
+        "rice"
+      ],
       "sku": "KBBH-021-chicken-biryani",
       "officialUrl": "https://khalilbiryanihouse.com/product/chicken-biryani/",
       "featured": true
@@ -136,7 +152,11 @@
       "description": "Fragrant polao rice served with roast chicken and savory sauce.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
-      "tags": ["polao", "chicken", "rice"],
+      "tags": [
+        "polao",
+        "chicken",
+        "rice"
+      ],
       "sku": "KBBH-020-roast-polao",
       "officialUrl": "https://khalilbiryanihouse.com/product/roast-polao/",
       "featured": false
@@ -149,7 +169,10 @@
       "description": "Beef simmered with onion, garam masala, and warming spices.",
       "categoryId": "curry",
       "brandId": "khalil-biryani-house",
-      "tags": ["curry", "beef"],
+      "tags": [
+        "curry",
+        "beef"
+      ],
       "sku": "KBBH-039-beef-curry",
       "officialUrl": "https://khalilbiryanihouse.com/product/beef-curry/",
       "featured": false
@@ -162,7 +185,10 @@
       "description": "Chicken simmered with onion, garam masala, and warming spices.",
       "categoryId": "curry",
       "brandId": "khalil-biryani-house",
-      "tags": ["curry", "chicken"],
+      "tags": [
+        "curry",
+        "chicken"
+      ],
       "sku": "KBBH-040-chicken-curry",
       "officialUrl": "https://khalilbiryanihouse.com/product/chicken-curry/",
       "featured": false
@@ -175,7 +201,10 @@
       "description": "Rui fish in a spiced curry with tomatoes and herbs.",
       "categoryId": "curry",
       "brandId": "khalil-biryani-house",
-      "tags": ["curry", "fish"],
+      "tags": [
+        "curry",
+        "fish"
+      ],
       "sku": "KBBH-045-roi-fish-curry",
       "officialUrl": "https://khalilbiryanihouse.com/product/roi-fish-curry/",
       "featured": false
@@ -188,7 +217,10 @@
       "description": "Yogurt-marinated chicken seasoned with spices and cooked tandoori-style.",
       "categoryId": "tandoori-special",
       "brandId": "khalil-biryani-house",
-      "tags": ["tandoori", "chicken"],
+      "tags": [
+        "tandoori",
+        "chicken"
+      ],
       "sku": "KBBH-033-tandoori-chicken-1-piece",
       "officialUrl": "https://khalilbiryanihouse.com/product/tandoori-chicken-1-piece/",
       "featured": false
@@ -201,7 +233,11 @@
       "description": "A traditional appetizer from the menu. This is a sample description for the Special Chicken Biriyani.",
       "categoryId": "appetizers",
       "brandId": "khalil-biryani-house",
-      "tags": ["appetizer", "daal", "puri"],
+      "tags": [
+        "appetizer",
+        "daal",
+        "puri"
+      ],
       "sku": "",
       "officialUrl": "https://khalilbiryanihouse.com/product/daal-puri/",
       "featured": false

@@ -13,14 +13,14 @@ export default function AuthFrame({
   children: ReactNode;
 }) {
   return (
-    <div id="smooth-wrapper" className="bg-white" style={{ overflow: "hidden" }}>
+    <div id="smooth-wrapper" className="bg-white mt-5 pt-5" style={{ overflow: "hidden" }}>
       <div id="smooth-content">
         <div className="sign-in-section">
           <div className="row">
             <div className="col-lg-6">
               <div className="sign-in-form">
                 <Link href="/" className="logo">
-                  <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
+                  <img src="/assets/img/logo/mainlogo.svg" className="w-[120px]" alt="KhalilBiriyani" />
                 </Link>
                 <Link href="/contact" className="back-in">
                   <i className="fa-solid fa-arrow-left" /> Back Now

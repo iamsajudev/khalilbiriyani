@@ -35,17 +35,17 @@ export default function MenuHighlightsSection() {
           <p>
             {"Explore our carefully crafted menu featuring fresh ingredients, signature recipes, and customer-favorite "}
             <br />
-            {" dishes. From classic comfort foods to chef-inspired specialties"}
+            {" dishes. From traditional biryanis to chef-inspired specialties."}
           </p>
           <ul className="nav">
             {[
-              "All Restaurants",
-              "Burger House",
-              "Pizza Hub",
-              "Sushi Bar",
-              "BBQ Grill",
-              "Spice Garden",
-              "Fresh Bowl",
+              "All Items",           // All Restaurants এর বদলে
+              "Kacchi Biryani",      // Burger House এর বদলে
+              "Morog Polao",         // Pizza Hub এর বদলে
+              "Beef Tehari",         // Sushi Bar এর বদলে
+              "Kebab & Grill",       // BBQ Grill এর বদলে
+              "Curry & Rezala",      // Spice Garden এর বদলে
+              "Desserts & Drinks",   // Fresh Bowl এর বদলে
             ].map((label, index) => (
               <li
                 className="nav-item wow fadeInUp"
