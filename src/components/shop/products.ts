@@ -23,7 +23,7 @@ export type CatalogProduct = ShopProduct & {
 const categoryNames = new Map(
   mockData.categories.map((category) => [category.id, category.name]),
 );
-const fallbackImage = "/assets/img/logo/khalilbiriyani.svg";
+const fallbackImage = "/logo-main.svg";
 
 export const categories = mockData.categories;
 export const brands = mockData.brands;

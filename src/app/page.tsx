@@ -1,5 +1,5 @@
-import OriginalHomePage from "@/components/home-variants/OriginalHomePage";
+import HomePageContent from "@/components/home/HomePage";
 
 export default function HomePage() {
-  return <OriginalHomePage variant={9} />;
+  return <HomePageContent />;
 }

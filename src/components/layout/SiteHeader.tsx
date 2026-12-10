@@ -29,7 +29,7 @@ export default function SiteHeader() {
   const { cartCount, wishlistCount } = useShop();
   const user = useAuthStore((state) => state.user);
   const signOut = useAuthStore((state) => state.signOut);
-  const isHome = pathname === "/" || /^\/index-\d+$/.test(pathname);
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const stickyHeader = document.getElementById("header-sticky");
@@ -89,7 +89,7 @@ export default function SiteHeader() {
             <div className="header-middle-nine">
               <div className="middle-left-items">
                 <Link href="/" className="main-logo" aria-label={mockData.company.name}>
-                  <img src="/assets/img/logo/khalilbiriyani.svg" alt={mockData.company.name} />
+                  <img src="/logo-main.svg" alt={mockData.company.name} />
                 </Link>
                 <form className="search-box" action="/shop" method="get" role="search">
                   <input name="q" type="search" placeholder="Search our menu" aria-label="Search our menu" />
@@ -121,7 +121,7 @@ export default function SiteHeader() {
               <div className="header-main">
                 <div className="header-left">
                   <Link href="/" className="logo-1" aria-label={mockData.company.name}>
-                    <img src="/assets/img/logo/khalilbiriyani.svg" alt={mockData.company.name} />
+                    <img src="/logo-main.svg" alt={mockData.company.name} />
                   </Link>
                   <div className="category-wrapper">
                     <Link className="category-btn" href="/menu">

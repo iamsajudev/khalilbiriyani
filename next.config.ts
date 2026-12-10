@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      ...Array.from({ length: 11 }, (_, index) => ({
+        source: `/index-${index + 1}`,
+        destination: "/",
+        permanent: true,
+      })),
       {
         source: "/blog-details",
         destination: "/news-details",

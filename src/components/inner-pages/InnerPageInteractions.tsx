@@ -2,7 +2,35 @@
 
 import { useCallback, useEffect } from "react";
 import Script from "next/script";
-import type { SwiperOptions } from "@/components/home/HomeInteractions";
+
+type SwiperOptions = {
+  spaceBetween?: number;
+  speed?: number;
+  loop?: boolean;
+  slidesPerView?: number;
+  centeredSlides?: boolean;
+  allowTouchMove?: boolean;
+  effect?: "fade";
+  fadeEffect?: { crossFade: boolean };
+  autoplay?: { delay: number; disableOnInteraction: boolean };
+  navigation?: { nextEl: string; prevEl: string };
+  pagination?: { el: string; clickable: boolean };
+  breakpoints?: Record<
+    number,
+    { slidesPerView: number; centeredSlides?: boolean }
+  >;
+};
+
+type SwiperConstructor = new (
+  selector: string,
+  options: SwiperOptions,
+) => object;
+
+declare global {
+  interface Window {
+    Swiper?: SwiperConstructor;
+  }
+}
 
 export default function InnerPageInteractions() {
   const initializeSliders = useCallback(() => {

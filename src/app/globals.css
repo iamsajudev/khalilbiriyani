@@ -44,6 +44,28 @@
   overflow-x: clip;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .legacy-home-page *,
+  .legacy-home-page *::before,
+  .legacy-home-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .legacy-home-page .wow {
+    visibility: visible !important;
+  }
+
+  .legacy-home-page .tz-sub-tilte *,
+  .legacy-home-page .tz-itm-title * {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .home-3-page .food-category-card-item .food img {
   object-fit: contain;
 }
@@ -352,9 +374,6 @@
   max-height: 54px;
 }
 
-.footer-section-9 .footer-left-items .footer-logo img {
-  filter: brightness(0) invert(1);
-}
 
 .footer-section-9 .footer-contact .content p a {
   color: #fff;

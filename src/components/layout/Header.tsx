@@ -6,40 +6,39 @@ import { usePathname } from "next/navigation";
 import { useShop } from "@/components/shop/ShopProvider";
 import Offcanvas from "./Offcanvas";
 
-const pageLinks = [
-  ["Our History", "history.html"],
-  ["Reservation", "reservation.html"],
-  ["Testimonial", "testimonial.html"],
-  ["Our Gallery", "gallery.html"],
-  ["FAQ Page", "faq.html"],
-  ["Order Tracking", "order-tracking.html"],
-  ["View Tracking", "view-order-tracking.html"],
-  ["Privacy Policy", "privacy-policy.html"],
-  ["Sign Up", "sign-up.html"],
-  ["Sign In", "sign-in.html"],
-  ["Forget Password", "forget-password.html"],
-  ["Verify Email", "verify.html"],
-  ["New Password", "new-password.html"],
-  ["Coming Soon", "coming-soon.html"],
-  ["403 Error", "403.html"],
-  ["500 Error", "500.html"],
-  ["Error 404", "404.html"],
+const pageLinks: [string, string][] = [
+  ["Our History", "/history"],
+  ["Reservation", "/reservation"],
+  ["Testimonial", "/testimonial"],
+  ["Our Gallery", "/gallery"],
+  ["FAQ Page", "/faq"],
+  ["Order Tracking", "/order-tracking"],
+  ["View Tracking", "/view-order-tracking"],
+  ["Privacy Policy", "/privacy-policy"],
+  ["Sign Up", "/sign-up"],
+  ["Sign In", "/sign-in"],
+  ["Forget Password", "/forget-password"],
+  ["Verify Email", "/verify"],
+  ["New Password", "/new-password"],
+  ["Coming Soon", "/coming-soon"],
+  ["403 Error", "/403"],
+  ["500 Error", "/500"],
+  ["Error 404", "/404"],
 ];
 
-const shopLinks = [
-  ["Shop Grid", "shop.html"],
-  ["Shop List", "shop-list.html"],
-  ["Shop Grid Sidebar", "shop-grid-sidebar.html"],
-  ["Shop List Sidebar", "shop-list-sidebar.html"],
-  ["Shop Details", "shop-details.html"],
-  ["Shop Cart", "shop-cart.html"],
-  ["Wishlist", "wishlist.html"],
-  ["Checkout", "checkout.html"],
+const shopLinks: [string, string][] = [
+  ["Shop Grid", "/shop"],
+  ["Shop List", "/shop-list"],
+  ["Shop Grid Sidebar", "/shop-grid-sidebar"],
+  ["Shop List Sidebar", "/shop-list-sidebar"],
+  ["Shop Details", "/shop-details"],
+  ["Shop Cart", "/shop-cart"],
+  ["Wishlist", "/wishlist"],
+  ["Checkout", "/checkout"],
 ];
 
 const headerlessRoutes = new Set([
   "/",
-  "/index-3",
   "/sign-in",
   "/sign-up",
   "/forget-password",
@@ -50,53 +49,12 @@ const headerlessRoutes = new Set([
   "/500",
 ]);
 
-function LinkItems({ links }: { links: string[][] }) {
-  const appRoutes: Record<string, string> = {
-    "about.html": "/about",
-    "contact.html": "/contact",
-    "team.html": "/team",
-    "team-details.html": "/team-details",
-    "history.html": "/history",
-    "testimonial.html": "/testimonial",
-    "gallery.html": "/gallery",
-    "faq.html": "/faq",
-    "menu.html": "/menu",
-    "reservation.html": "/reservation",
-    "shop.html": "/shop",
-    "shop-list.html": "/shop-list",
-    "shop-grid-sidebar.html": "/shop-grid-sidebar",
-    "shop-list-sidebar.html": "/shop-list-sidebar",
-    "shop-details.html": "/shop-details",
-    "shop-cart.html": "/shop-cart",
-    "wishlist.html": "/wishlist",
-    "checkout.html": "/checkout",
-    "news-grid.html": "/news-grid",
-    "news.html": "/news",
-    "news-details.html": "/news-details",
-    "sign-up.html": "/sign-up",
-    "sign-in.html": "/sign-in",
-    "forget-password.html": "/forget-password",
-    "verify.html": "/verify",
-    "new-password.html": "/new-password",
-    "new-password-2.html": "/new-password-2",
-    "order-tracking.html": "/order-tracking",
-    "view-order-tracking.html": "/view-order-tracking",
-    "privacy-policy.html": "/privacy-policy",
-    "coming-soon.html": "/coming-soon",
-    "403.html": "/403",
-    "404.html": "/404",
-    "500.html": "/500",
-  };
-
+function LinkItems({ links }: { links: [string, string][] }) {
   return (
     <>
       {links.map(([label, href]) => (
         <li key={href}>
-          {appRoutes[href] ? (
-            <Link href={appRoutes[href]}>{label}</Link>
-          ) : (
-            <a href={href}>{label}</a>
-          )}
+          <Link href={href}>{label}</Link>
         </li>
       ))}
     </>
@@ -272,9 +230,9 @@ export default function Header() {
                             <ul className="submenu">
                               <LinkItems
                                 links={[
-                                  ["Blog Grid", "news-grid.html"],
-                                  ["Blog Standard", "news.html"],
-                                  ["Blog Details", "news-details.html"],
+                                  ["Blog Grid", "/news-grid"],
+                                  ["Blog Standard", "/news"],
+                                  ["Blog Details", "/news-details"],
                                 ]}
                               />
                             </ul>

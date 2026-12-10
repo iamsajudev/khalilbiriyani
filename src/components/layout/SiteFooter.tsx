@@ -41,7 +41,7 @@ export default function SiteFooter() {
             <div className="col-xxl-4 col-xl-4 col-lg-4">
               <div className="footer-left-items">
                 <Link href="/" className="footer-logo" aria-label={mockData.company.name}>
-                  <img src="/assets/img/logo/khalilbiriyani.svg" alt={mockData.company.name} />
+                  <img src="/logo-main.svg" alt={mockData.company.name} />
                 </Link>
                 <p className="text">{mockData.company.description}</p>
                 <div className="social-icon d-flex align-items-center">

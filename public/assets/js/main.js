@@ -3,6 +3,7 @@
   
     const $documentOn = $(document);
     const $windowOn = $(window);
+    window.__homeSwipers = [];
   
     $documentOn.ready( function() {
         
@@ -10,7 +11,7 @@
        Mobile Menu Js Start
     ================================ */
     
-      $('#mobile-menu').meanmenu({
+      if ($.fn.meanmenu && $('#mobile-menu').length) $('#mobile-menu').meanmenu({
         meanMenuContainer: '.mobile-menu',
         meanScreenWidth: "1199",
         meanExpand: ['<i class="far fa-plus"></i>'],
@@ -116,14 +117,14 @@
        Video & Image Popup Js Start
     ================================ */
 
-      $(".img-popup").magnificPopup({
+      if ($.fn.magnificPopup) $(".img-popup").magnificPopup({
         type: "image",
         gallery: {
           enabled: true,
         },
       });
 
-      $(".video-popup").magnificPopup({
+      if ($.fn.magnificPopup) $(".video-popup").magnificPopup({
         type: "iframe",
         callbacks: {},
       });
@@ -132,7 +133,7 @@
        Counterup Js Start
     ================================ */
 
-      $(".count").counterUp({
+      if ($.fn.counterUp && $(".count").length) $(".count").counterUp({
         delay: 15,
         time: 4000,
       });
@@ -141,13 +142,11 @@
        Wow Animation Js Start
     ================================ */
 
-      new WOW().init();
-  
       /* ================================
        Nice Select Js Start
     ================================ */
 
-    if ($('.single-select').length) {
+    if ($.fn.niceSelect && $('.single-select').length) {
         $('.single-select').niceSelect();
     }
 
@@ -299,10 +298,12 @@
         spaceBetween: 24,
         speed: 1300,
         loop: true,
-        autoplay: {
+        autoplay: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? false
+            : {
             delay: 2000,
             disableOnInteraction: false,
-        },
+            },
         navigation: {
             nextEl: ".array-next",
             prevEl: ".array-prev",
@@ -347,10 +348,12 @@
         spaceBetween: 24,
         speed: 1300,
         loop: true,
-        autoplay: {
+        autoplay: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? false
+            : {
             delay: 2000,
             disableOnInteraction: false,
-        },
+            },
         navigation: {
             nextEl: ".array-next",
             prevEl: ".array-prev",
@@ -758,6 +761,7 @@
         },
         
     });
+    window.__homeSwipers.push(testimonialSlider);
     
     }
 
@@ -1009,6 +1013,7 @@
         },
         
     });
+    window.__homeSwipers.push(newsSlider9);
     
     }
 
@@ -1356,24 +1361,6 @@
     /* ================================
        Smooth Scroller And Title Animation Js Start
     ================================ */
-    if ($('#smooth-wrapper').length && $('#smooth-content').length) {
-        gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
-
-        gsap.config({
-            nullTargetWarn: false,
-        });
-
-        let smoother = ScrollSmoother.create({
-            wrapper: "#smooth-wrapper",
-            content: "#smooth-content",
-            smooth: 2,
-            effects: true,
-            smoothTouch: 0.1,
-            normalizeScroll: false,
-            ignoreMobileResize: true,
-        });
-    }
-
      /* ================================
            Image Move scale Js Start
         ================================ */
@@ -1435,111 +1422,208 @@
        Text Anim Js Start
     ================================ */
 
-      if($('.tz-sub-tilte').length) {
-      var agtsub = $(".tz-sub-tilte");
+    let homeTitleContext;
+    let homeSplitTexts = [];
+    let homeSmoother;
 
-      if(agtsub.length == 0) return; gsap.registerPlugin(SplitText); agtsub.each(function(index, el) {
+    function clearHomeAnimations() {
+        if (homeTitleContext) {
+            homeTitleContext.revert();
+            homeTitleContext = undefined;
+        }
+        homeSplitTexts.forEach((split) => split.revert());
+        homeSplitTexts = [];
+        if (homeSmoother) {
+            homeSmoother.kill();
+            homeSmoother = undefined;
+        }
+    }
 
-        el.split = new SplitText(el, {
-          type: "lines,words,chars",
-          linesClass: "split-line"
-        });
+    window.__homeInitAnimations = function () {
+        clearHomeAnimations();
+        if (window.__homeWow) window.__homeWow.stop();
 
-        if( $(el).hasClass('tz-sub-anim') ){
-          gsap.set(el.split.chars, {
-            opacity: 0,
-            x: "7",
-          });
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (reducedMotion) {
+            document
+                .querySelectorAll(".legacy-home-page .wow")
+                .forEach((element) => {
+                    element.style.visibility = "visible";
+                });
+            window.__homeWow = undefined;
+            return;
         }
 
-        el.anim = gsap.to(el.split.chars, {
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-            end: "top 60%",
-            markers: false,
-            scrub: 1,
-          },
-
-          x: "0",
-          y: "0",
-          opacity: 1,
-          duration: .7,
-          stagger: 0.2,
+        window.__homeWow = new WOW({
+            live: false,
+            resetAnimation: false,
         });
+        window.__homeWow.init();
 
-      });
-    }
+        gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+        gsap.config({ nullTargetWarn: false });
 
-  
-    if($('.tz-itm-title').length) {
-		var txtheading = $(".tz-itm-title");
-
-    if(txtheading.length == 0) return; gsap.registerPlugin(SplitText); txtheading.each(function(index, el) {
-
-        el.split = new SplitText(el, {
-          type: "lines,words,chars",
-          linesClass: "split-line"
-        });
-
-        if( $(el).hasClass('tz-itm-anim') ){
-          gsap.set(el.split.chars, {
-            opacity: .3,
-            x: "-7",
-          });
+        if ($("#smooth-wrapper").length && $("#smooth-content").length) {
+            homeSmoother = ScrollSmoother.create({
+                wrapper: "#smooth-wrapper",
+                content: "#smooth-content",
+                smooth: 0.8,
+                effects: false,
+                smoothTouch: 0.1,
+                normalizeScroll: false,
+                ignoreMobileResize: true,
+            });
         }
-        el.anim = gsap.to(el.split.chars, {
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            end: "top 60%",
-            markers: false,
-            scrub: 1,
-          },
 
-          x: "0",
-          y: "0",
-          opacity: 1,
-          duration: .7,
-          stagger: 0.2,
-        });
+        const home = document.querySelector(".legacy-home-page");
+        if (!home) return;
 
-      });
-    }
+        const testimonialElement = home.querySelector(".testimonial-slider");
+        if (testimonialElement && !testimonialElement.swiper) {
+            const testimonialSlider = new Swiper(testimonialElement, {
+                spaceBetween: 30,
+                speed: 1300,
+                loop: true,
+                autoplay: reducedMotion
+                    ? false
+                    : { delay: 2000, disableOnInteraction: false },
+                pagination: {
+                    el: home.querySelector(".dots"),
+                    clickable: true,
+                },
+                breakpoints: {
+                    1199: { slidesPerView: 3 },
+                    991: { slidesPerView: 2 },
+                    767: { slidesPerView: 2 },
+                    575: { slidesPerView: 1 },
+                    0: { slidesPerView: 1 },
+                },
+            });
+            window.__homeSwipers.push(testimonialSlider);
+        }
 
-    if (
-        typeof SplitText !== "undefined" &&
-        document.querySelectorAll(".split-title").length > 0
-        ) {
-    document.querySelectorAll(".split-title").forEach((title) => {
+        const newsElement = home.querySelector(".news-slider-9");
+        if (newsElement && !newsElement.swiper) {
+            const newsSlider = new Swiper(newsElement, {
+                spaceBetween: 24,
+                speed: 1300,
+                loop: true,
+                autoplay: reducedMotion
+                    ? false
+                    : { delay: 2000, disableOnInteraction: false },
+                pagination: {
+                    el: home.querySelector(".dot2s"),
+                    clickable: true,
+                },
+                breakpoints: {
+                    1199: { slidesPerView: 2 },
+                    991: { slidesPerView: 2 },
+                    767: { slidesPerView: 1.5 },
+                    575: { slidesPerView: 1 },
+                    400: { slidesPerView: 1 },
+                    0: { slidesPerView: 1 },
+                },
+            });
+            window.__homeSwipers.push(newsSlider);
+        }
 
-        // split by words + chars (IMPORTANT)
-        const split = new SplitText(title, {
-        type: "words,chars"
-        });
+        homeTitleContext = gsap.context(() => {
+            $(home).find(".tz-sub-tilte").each(function () {
+                const element = this;
+                element.split = new SplitText(element, {
+                    type: "lines,words,chars",
+                    linesClass: "split-line",
+                });
+                homeSplitTexts.push(element.split);
 
-        // add class to chars
-        split.chars.forEach((char) => {
-        char.classList.add("char");
-        });
+                if ($(element).hasClass("tz-sub-anim")) {
+                    gsap.set(element.split.chars, { opacity: 0, x: 7 });
+                }
 
-        // GSAP animation
-        gsap.to(split.chars, {
-        scrollTrigger: {
-            trigger: title,
-            start: "top 90%",
-            toggleActions: "play none none none"
-        },
-        duration: 0.8,
-        clipPath: "inset(0% 0% -15% 0%)",
-        x: 0,
-        opacity: 1,
-        ease: "power4.out",
-        stagger: 0.03
-        });
+                gsap.to(element.split.chars, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 90%",
+                        end: "top 60%",
+                        markers: false,
+                        scrub: 0.35,
+                    },
+                    x: 0,
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.45,
+                    stagger: 0.02,
+                });
+            });
 
-    });
-    }
+            $(home).find(".tz-itm-title").each(function () {
+                const element = this;
+                element.split = new SplitText(element, {
+                    type: "lines,words,chars",
+                    linesClass: "split-line",
+                });
+                homeSplitTexts.push(element.split);
+
+                if ($(element).hasClass("tz-itm-anim")) {
+                    gsap.set(element.split.chars, { opacity: 0.3, x: -7 });
+                }
+
+                gsap.to(element.split.chars, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 92%",
+                        end: "top 60%",
+                        markers: false,
+                        scrub: 0.35,
+                    },
+                    x: 0,
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.45,
+                    stagger: 0.02,
+                });
+            });
+
+            $(home).find(".split-title").each(function () {
+                const title = this;
+                const split = new SplitText(title, { type: "words,chars" });
+                homeSplitTexts.push(split);
+                split.chars.forEach((character) => {
+                    character.classList.add("char");
+                });
+
+                gsap.to(split.chars, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: "top 90%",
+                        toggleActions: "play none none none",
+                    },
+                    duration: 0.8,
+                    clipPath: "inset(0% 0% -15% 0%)",
+                    x: 0,
+                    opacity: 1,
+                    ease: "power4.out",
+                    stagger: 0.03,
+                });
+            });
+        }, home);
+
+        ScrollTrigger.refresh();
+    };
+
+    window.__homeCleanupAnimations = function () {
+        if (window.__homeWow) {
+            window.__homeWow.stop();
+            window.__homeWow = undefined;
+        }
+        window.__homeSwipers.forEach((swiper) => swiper.destroy(true, true));
+        window.__homeSwipers = [];
+        clearHomeAnimations();
+    };
+
+    window.__homeInitAnimations();
 
        /* ================================
      Clip Animation Js Start

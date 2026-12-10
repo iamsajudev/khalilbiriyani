@@ -20,13 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Original Foodies template
+## Homepage variants
 
-The original HTML pages and their matching assets are preserved under `public/foodies/`.
-Open `/foodies/index.html` for Home 1 or `/foodies/index-2.html` through
-`/foodies/index-11.html` for the other original home designs. The remaining
-template pages are available by filename, for example `/foodies/about.html`.
-The app's `/` route remains set to the KhalilBiriyani Home 4 page.
+The homepages are served through Next.js routes: `/` and `/index-1` through
+`/index-11`. Every homepage is a Next.js React component; variants 5–11 are
+native TSX components. They use shared CSS, images, fonts, and animation scripts
+from `public/assets/`. The app does not load homepage HTML templates or depend
+on the renamed legacy `public/foodies*` archive. Homepage content is currently
+static JSX; API-driven content is not wired up yet.
 
 ## Learn More
 
