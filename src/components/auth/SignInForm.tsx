@@ -4,16 +4,30 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import PasswordField from "./PasswordField";
 import { useAuthStore } from "@/stores/auth-store";
+import { ApiError } from "@/lib/api";
 
 export default function SignInForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const signIn = useAuthStore((state) => state.signIn);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setError("");
+    setSubmitting(true);
     const formData = new FormData(event.currentTarget);
-    signIn(String(formData.get("email") ?? ""));
-    setSubmitted(true);
+    try {
+      await signIn(
+        String(formData.get("email") ?? ""),
+        String(formData.get("password") ?? ""),
+      );
+      setSubmitted(true);
+    } catch (apiError) {
+      setError(apiError instanceof ApiError ? apiError.message : "Sign-in failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -45,16 +59,12 @@ export default function SignInForm() {
         <div className="signin-link">
           Don’t have an account? <Link href="/sign-up">Sign Up</Link>
         </div>
-        <button className="signup-btn" type="submit">
-          Sign In
+        <button className="signup-btn" type="submit" disabled={submitting}>
+          {submitting ? "Signing in..." : "Sign In"}
         </button>
       </form>
-      {submitted && (
-        <p role="status">
-          Demo sign-in active. This prototype does not verify credentials or
-          connect to a server.
-        </p>
-      )}
+      {submitted && <p role="status">Signed in successfully.</p>}
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }

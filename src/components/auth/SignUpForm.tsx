@@ -3,13 +3,18 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useAuthStore } from "@/stores/auth-store";
+import { ApiError } from "@/lib/api";
 
 export default function SignUpForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const signUp = useAuthStore((state) => state.signUp);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setError("");
+    setSubmitting(true);
     const formData = new FormData(event.currentTarget);
     const name = [
       String(formData.get("firstName") ?? "").trim(),
@@ -17,8 +22,18 @@ export default function SignUpForm() {
     ]
       .filter(Boolean)
       .join(" ");
-    signUp(name, String(formData.get("email") ?? ""));
-    setSubmitted(true);
+    try {
+      await signUp(
+        name,
+        String(formData.get("email") ?? ""),
+        String(formData.get("password") ?? ""),
+      );
+      setSubmitted(true);
+    } catch (apiError) {
+      setError(apiError instanceof ApiError ? apiError.message : "Sign-up failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -77,16 +92,16 @@ export default function SignUpForm() {
         <div className="signin-link">
           Have an accounts? <Link href="/sign-in">Sign In</Link>
         </div>
-        <button className="signup-btn" type="submit">
-          Sign Up
+        <button className="signup-btn" type="submit" disabled={submitting}>
+          {submitting ? "Creating account..." : "Sign Up"}
         </button>
       </form>
       {submitted && (
         <p role="status">
-          Demo account created in this browser. Live authentication is not
-          configured, and your password was not stored.
+          Account created. Verify your email, then sign in to continue.
         </p>
       )}
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }

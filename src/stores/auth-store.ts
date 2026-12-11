@@ -1,17 +1,18 @@
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { apiRequest, unwrapData } from "@/lib/api";
 
-export type MockUser = {
+export type CustomerUser = {
   id: string;
   name: string;
   email: string;
 };
 
 type AuthStore = {
-  user: MockUser | null;
-  signIn: (email: string) => void;
-  signUp: (name: string, email: string) => void;
-  signOut: () => void;
+  user: CustomerUser | null;
+  setUser: (user: CustomerUser | null) => void;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (name: string, email: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
 };
 
 function displayNameFromEmail(email: string) {
@@ -23,37 +24,49 @@ function displayNameFromEmail(email: string) {
     .join(" ");
 }
 
-export const useAuthStore = create<AuthStore>()(
-  persist(
-    (set) => ({
-      user: null,
-      signIn: (email) => {
-        const normalizedEmail = email.trim().toLowerCase();
-        set({
-          user: {
-            id: normalizedEmail,
-            name: displayNameFromEmail(normalizedEmail),
-            email: normalizedEmail,
-          },
-        });
-      },
-      signUp: (name, email) => {
-        const normalizedEmail = email.trim().toLowerCase();
-        set({
-          user: {
-            id: normalizedEmail,
-            name: name.trim(),
-            email: normalizedEmail,
-          },
-        });
-      },
-      signOut: () => set({ user: null }),
-    }),
-    {
-      name: "khalil-biryani-house-demo-user",
-      storage: createJSONStorage(() => window.localStorage),
-      partialize: (state) => ({ user: state.user }),
-      skipHydration: true,
-    },
-  ),
-);
+function userFromPayload(payload: unknown, fallbackEmail = ""): CustomerUser | null {
+  const data = unwrapData<Record<string, unknown>>(payload);
+  if (!data) return null;
+  const user = (data.user ?? data.customer ?? data) as Record<string, unknown>;
+  const email = String(user.email ?? fallbackEmail);
+  if (!email) return null;
+  return {
+    id: String(user.id ?? email),
+    name: String(user.name ?? displayNameFromEmail(email)),
+    email,
+  };
+}
+
+export const useAuthStore = create<AuthStore>((set) => ({
+  user: null,
+  setUser: (user) => set({ user }),
+  signIn: async (email, password) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const payload = await apiRequest<unknown>("auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email: normalizedEmail, password }),
+    });
+    const user = userFromPayload(payload, normalizedEmail);
+    if (!user) {
+      throw new Error("The API signed in but did not return a customer profile.");
+    }
+    set({ user });
+  },
+  signUp: async (name, email, password) => {
+    await apiRequest<unknown>("auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+        password_confirmation: password,
+      }),
+    });
+  },
+  signOut: async () => {
+    await apiRequest<unknown>("auth/logout", { method: "POST" });
+    set({ user: null });
+  },
+}));
+
+export { userFromPayload };

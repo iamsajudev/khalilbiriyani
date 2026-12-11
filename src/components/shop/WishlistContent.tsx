@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatPrice } from "./products";
 import { useShop } from "./ShopProvider";
 
 export default function WishlistContent() {
   const { wishlistItems, removeFromWishlist, addToCart } = useShop();
+  const router = useRouter();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
@@ -85,16 +86,19 @@ export default function WishlistContent() {
                         </div>
                       </td>
                       <td>
-                        <Link
-                          href="/shop-cart"
+                        <button
+                          type="button"
                           className="theme-btn add-carts-btns"
-                          onClick={() => {
-                            addToCart(product, quantity);
-                            setAddedProductId(product.id);
+                          onClick={async () => {
+                            const added = await addToCart(product, quantity);
+                            if (added) {
+                              setAddedProductId(product.id);
+                              router.push("/shop-cart");
+                            }
                           }}
                         >
                           Add to cart
-                        </Link>
+                        </button>
                         {addedProductId === product.id && (
                           <span className="visually-hidden" role="status">
                             Added {product.name} to cart.

@@ -1,10 +1,39 @@
-import Link from "next/link";
-import mockData from "@/data/mock-data.json";
-import { catalogProducts } from "@/components/shop/products";
+"use client";
 
-const signatureDish = catalogProducts[0];
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import mockData from "@/data/mock-data.json";
+import { apiRequest, unwrapData } from "@/lib/api";
+import { mapApiProduct, type CatalogProduct } from "@/components/shop/products";
 
 export default function AboutWhyChooseUs() {
+  const [signatureDish, setSignatureDish] = useState<CatalogProduct>();
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    void apiRequest<unknown>("products?per_page=1&include=variants")
+      .then((payload) => {
+        if (cancelled) return;
+        const rows = unwrapData<unknown[]>(payload);
+        if (Array.isArray(rows) && rows[0]) {
+          setSignatureDish(mapApiProduct(rows[0]));
+        }
+      })
+      .catch((apiError: unknown) => {
+        if (!cancelled) {
+          setError(
+            apiError instanceof Error
+              ? apiError.message
+              : "Could not load a featured product.",
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <section className="why-choose-us-section-3 section-padding">
       <div className="top-shape">
@@ -24,7 +53,9 @@ export default function AboutWhyChooseUs() {
           <div className="row g-4 align-items-center">
             <div className="col-lg-5">
               <div className="burger-image">
-                <img src={signatureDish.image} alt={signatureDish.name} />
+                {signatureDish && (
+                  <img src={signatureDish.image} alt={signatureDish.name} />
+                )}
               </div>
             </div>
             <div className="col-lg-7">
@@ -45,6 +76,7 @@ export default function AboutWhyChooseUs() {
                   traditional favorites, the menu brings familiar flavors to
                   your table.
                 </p>
+                {error && <p role="alert">{error}</p>}
                 <div className="choose-button">
                   <Link href="/menu" className="theme-btn small-btn">
                     Explore our menu

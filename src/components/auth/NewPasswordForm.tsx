@@ -2,34 +2,57 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import OtpInputs from "./OtpInputs";
 import PasswordField from "./PasswordField";
+import { apiRequest, ApiError } from "@/lib/api";
 
 export default function NewPasswordForm() {
-  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [token, setToken] = useState("");
   const [status, setStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     if (formData.get("password") !== formData.get("confirmPassword")) {
       setStatus("Passwords do not match.");
       return;
     }
-    setStatus("Password update is not connected yet.");
+    setSubmitting(true);
+    try {
+      await apiRequest<unknown>("auth/reset-password", {
+        method: "POST",
+        body: JSON.stringify({
+          email: String(formData.get("email") ?? ""),
+          token,
+          password: String(formData.get("password") ?? ""),
+          password_confirmation: String(formData.get("confirmPassword") ?? ""),
+        }),
+      });
+      setStatus("Password updated successfully.");
+    } catch (apiError) {
+      setStatus(apiError instanceof ApiError ? apiError.message : "Password update failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <>
       <form className="signup-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="new-password-otp-1">Enter OTP</label>
-          <OtpInputs
-            idPrefix="new-password-otp"
-            label="Verification code"
-            placeholders={["5", "7", "9", "2", "3", "8"]}
-            value={otp}
-            onChange={setOtp}
+          <label htmlFor="new-password-email">Email</label>
+          <input id="new-password-email" name="email" type="email" required />
+        </div>
+        <div className="form-group">
+          <label htmlFor="new-password-token">Password reset token</label>
+          <input
+            id="new-password-token"
+            name="token"
+            type="text"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+            autoComplete="one-time-code"
+            required
           />
         </div>
         <div className="form-group">
@@ -50,8 +73,8 @@ export default function NewPasswordForm() {
             autoComplete="new-password"
           />
         </div>
-        <button className="signup-btn" type="submit">
-          Update Password
+        <button className="signup-btn" type="submit" disabled={submitting}>
+          {submitting ? "Updating..." : "Update Password"}
         </button>
         <div className="signin-link">
           Don’t have a code? Resend Code <Link href="/new-password-2">Resend Code</Link>

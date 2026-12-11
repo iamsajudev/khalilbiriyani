@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AuthFrame from "@/components/auth/AuthFrame";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -7,10 +8,12 @@ export default function VerifyPage() {
     <>
       <AuthFrame
         heading="Please check your email!"
-        description="We have emailed a 6-digit confirmation code to example@gmail, please enter the code in below box to verify your email."
+        description="Open the verification link sent to your email to activate your account."
         image="verify.jpg"
       >
-        <VerifyEmailForm />
+        <Suspense fallback={<p>Checking verification link...</p>}>
+          <VerifyEmailForm />
+        </Suspense>
       </AuthFrame>
       <SiteFooter />
     </>

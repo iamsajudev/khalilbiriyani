@@ -4,20 +4,26 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { formatPrice } from "./products";
 import { useShop } from "./ShopProvider";
-import mockData from "@/data/mock-data.json";
 
 export default function CartContent() {
-  const { cartItems, cartSubtotal, updateCartQuantity, removeFromCart } = useShop();
+  const {
+    cartItems,
+    cartSubtotal,
+    cartLoading,
+    couponCode,
+    quotedTotal,
+    applyCoupon,
+    updateCartQuantity,
+    removeFromCart,
+  } = useShop();
   const [coupon, setCoupon] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleCoupon = (event: FormEvent<HTMLFormElement>) => {
+  const handleCoupon = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage(
-      coupon.trim()
-        ? "Coupon codes are not connected yet."
-        : "Enter a coupon code.",
-    );
+    setMessage("");
+    const accepted = await applyCoupon(coupon);
+    if (accepted) setMessage("Coupon validated by the server.");
   };
 
   return (
@@ -95,7 +101,12 @@ export default function CartContent() {
                       </td>
                     </tr>
                   ))}
-                  {cartItems.length === 0 && (
+                  {cartLoading && (
+                    <tr>
+                      <td colSpan={4}>Loading your cart...</td>
+                    </tr>
+                  )}
+                  {!cartLoading && cartItems.length === 0 && (
                     <tr>
                       <td colSpan={4}>Your cart is empty.</td>
                     </tr>
@@ -111,16 +122,22 @@ export default function CartContent() {
                 <input
                   type="text"
                   placeholder="Enter coupon code"
+                  name="coupon"
                   value={coupon}
+                  onFocus={() => {
+                    if (!coupon && couponCode) setCoupon(couponCode);
+                  }}
                   onChange={(event) => setCoupon(event.target.value)}
                 />
-                <button type="submit" className="theme-btn alt-color radius-xs">
-                  Apply
+                <button
+                  type="submit"
+                  className="theme-btn alt-color radius-xs"
+                  disabled={cartLoading || cartItems.length === 0}
+                >
+                  Apply coupon
                 </button>
               </form>
-              <p className="mb-0">
-                Demo cart only; orders are not sent from this site.
-              </p>
+              <p className="mb-0">Server-backed cart and checkout.</p>
             </div>
             {message && <p role="status">{message}</p>}
           </div>
@@ -135,29 +152,18 @@ export default function CartContent() {
                 Subtotal <span className="subtotal">{formatPrice(cartSubtotal)}</span>
               </li>
               <li>
-                Total <span className="price">{formatPrice(cartSubtotal)}</span>
+                Total <span className="price">{formatPrice(quotedTotal ?? cartSubtotal)}</span>
               </li>
             </ul>
             {cartItems.length > 0 ? (
               <Link href="/checkout" className="theme-btn">
-                View demo checkout
+                Proceed to checkout
               </Link>
             ) : (
               <Link href="/shop" className="theme-btn">
                 Browse the menu
               </Link>
             )}
-            <p className="mt-3">
-              To place a real order, visit{" "}
-              <a
-                href={mockData.company.orderUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                the official ordering page
-              </a>
-              .
-            </p>
           </div>
         </div>
       </div>

@@ -1,51 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import OtpInputs from "./OtpInputs";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { apiRequest, ApiError } from "@/lib/api";
 
 export default function VerifyEmailForm() {
-  const [otp, setOtp] = useState(Array<string>(6).fill(""));
-  const [submitted, setSubmitted] = useState(false);
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+  const hash = searchParams.get("hash");
+  const [status, setStatus] = useState("Use the verification link sent to your email.");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitted(true);
-  };
+  useEffect(() => {
+    if (!id || !hash) return;
+    let cancelled = false;
+    void apiRequest<unknown>(
+      `auth/email/verify/${encodeURIComponent(id)}/${encodeURIComponent(hash)}`,
+    )
+      .then((payload) => {
+        if (!cancelled) {
+          const result = payload as { message?: string };
+          setStatus(result.message ?? "Email verified successfully.");
+        }
+      })
+      .catch((apiError: unknown) => {
+        if (!cancelled) {
+          setError(
+            apiError instanceof ApiError
+              ? apiError.message
+              : "Email verification failed.",
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id, hash]);
 
   return (
-    <>
-      <form className="signup-form" onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="verify-email-address">Email Address</label>
-          <input
-            id="verify-email-address"
-            name="email"
-            type="email"
-            placeholder="example@gmail.com"
-            autoComplete="email"
-            required
-          />
-        </div>
-        <div className="form-group">
-          <label htmlFor="verify-otp-1">Enter OTP</label>
-          <OtpInputs
-            idPrefix="verify-otp"
-            label="Verification code"
-            placeholders={Array<string>(6).fill("-")}
-            value={otp}
-            onChange={setOtp}
-          />
-        </div>
-        <button className="signup-btn" type="submit">
-          Verify Email
-        </button>
-        <div className="signin-link">
-          Don’t have a code?{" "}
-          <Link href="/new-password">Resend Code</Link>
-        </div>
-      </form>
-      {submitted && <p role="status">Email verification is not connected yet.</p>}
-    </>
+    <div className="signup-form">
+      {error ? <p role="alert">{error}</p> : <p role="status">{status}</p>}
+      <p className="signin-link">
+        Once verified, <Link href="/sign-in">sign in to your account</Link>.
+      </p>
+    </div>
   );
 }

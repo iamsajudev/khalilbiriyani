@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useState, type KeyboardEvent } from "react";
-import { useShop } from "./ShopProvider";
 import {
-  brands,
-  catalogProducts,
   formatPrice,
+  type CatalogProduct,
+  type ShopBrand,
 } from "./products";
 
 type ShopFiltersSidebarProps = {
@@ -15,6 +14,8 @@ type ShopFiltersSidebarProps = {
   selectedBrands: string[];
   onBrandToggle: (brandId: string) => void;
   categories: Array<{ id: string; name: string; description: string }>;
+  brands: ShopBrand[];
+  featuredProduct?: CatalogProduct;
   priceMin: number;
   priceMax: number;
   onPriceMinChange: (value: number) => void;
@@ -22,15 +23,14 @@ type ShopFiltersSidebarProps = {
   onPriceApply: () => void;
 };
 
-const bestSellers = catalogProducts.slice(0, 5);
-const featuredProduct = catalogProducts[0];
-
 export default function ShopFiltersSidebar({
   selectedCategories,
   onCategoryToggle,
   selectedBrands,
   onBrandToggle,
   categories,
+  brands,
+  featuredProduct,
   priceMin,
   priceMax,
   onPriceMinChange,
@@ -43,7 +43,6 @@ export default function ShopFiltersSidebar({
     price: true,
     bestSellers: true,
   });
-  const { addToCart } = useShop();
 
   const toggleSection = (section: keyof typeof openSections) => {
     setOpenSections((current) => ({ ...current, [section]: !current[section] }));
@@ -192,27 +191,29 @@ export default function ShopFiltersSidebar({
           </div>
         </div>
       </div> */}
-      <div
-        className="shop-sidebar-inner-banner bg-cover"
-        style={{ backgroundImage: "url('/assets/img/inner/banner-bg.jpg')" }}
-      >
-        <div className="content">
-          <div className="title">{featuredProduct.name}</div>
-          <div className="text">A traditional favorite</div>
-          <div className="price-items">
-            <span>{formatPrice(featuredProduct.price)}</span>
+      {featuredProduct && (
+        <div
+          className="shop-sidebar-inner-banner bg-cover"
+          style={{ backgroundImage: "url('/assets/img/inner/banner-bg.jpg')" }}
+        >
+          <div className="content">
+            <div className="title">{featuredProduct.name}</div>
+            <div className="text">{featuredProduct.description}</div>
+            <div className="price-items">
+              <span>{formatPrice(featuredProduct.price)}</span>
+            </div>
+            <Link
+              href={`/shop-details?product=${featuredProduct.id}`}
+              className="theme-btn small-btn"
+            >
+              View product <i className="fa-solid fa-arrow-right" />
+            </Link>
           </div>
-          <Link
-            href={`/shop-details?product=${featuredProduct.id}`}
-            className="theme-btn small-btn"
-          >
-            View dish <i className="fa-solid fa-arrow-right" />
-          </Link>
+          <div className="rice-image">
+            <img src={featuredProduct.image} alt={featuredProduct.name} />
+          </div>
         </div>
-        <div className="rice-image">
-          <img src={featuredProduct.image} alt={featuredProduct.name} />
-        </div>
-      </div>
+      )}
     </div>
   );
 }

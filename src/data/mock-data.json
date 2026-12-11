@@ -26,7 +26,7 @@
       }
     ]
   },
-  "dataNotice": "This project uses bundled mock data. The menu details and prices are adapted from the official website; testimonial cards contain sample text only; cart, contact, and account actions do not submit to the business.",
+  "dataNotice": "Menu categories, items, and prices updated according to Khalil Biryani House official menu-two and catering menu.",
   "categories": [
     {
       "id": "appetizers",
@@ -40,13 +40,33 @@
     },
     {
       "id": "curry",
-      "name": "Curry",
+      "name": "Curry Items",
       "description": "Traditional curries with aromatic herbs and spices."
     },
     {
       "id": "tandoori-special",
       "name": "Tandoori Special",
-      "description": "Marinated favorites cooked in a tandoor."
+      "description": "Marinated favorites and kebabs cooked in a tandoor."
+    },
+    {
+      "id": "deshi-vorta",
+      "name": "Deshi Vorta",
+      "description": "Authentic Bangladeshi mashed delicacies seasoned with mustard oil, chilies, and onions."
+    },
+    {
+      "id": "sweets",
+      "name": "Sweets",
+      "description": "Traditional Bengali sweets and desserts."
+    },
+    {
+      "id": "weekend-special",
+      "name": "Weekend Special",
+      "description": "Special fish dishes available on weekends."
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "description": "Refreshing beverages, lassi, tea, and coffee."
     }
   ],
   "testimonials": [
@@ -77,20 +97,208 @@
   ],
   "products": [
     {
-      "id": "kacchi-biryani",
-      "name": "Kacchi Biryani",
-      "price": 18.99,
-      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Kacchi-Biryani.png",
-      "description": "Slow-cooked baby goat paired with basmati rice and fragrant spices.",
+      "id": "chicken-samosa",
+      "name": "Chicken Samosa",
+      "price": 1.50,
+      "image": "/category/cate-1.png",
+      "description": "Crispy pastry filled with spiced minced chicken.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "samosa",
+        "chicken"
+      ],
+      "sku": "KBBH-001",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "vegetable-samosa-singara",
+      "name": "Vegetable Samosa/Singara",
+      "price": 1.50,
+      "image": "/category/cate-1.png",
+      "description": "Crispy savory pastry stuffed with spiced potatoes and mixed vegetables.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "samosa",
+        "singara",
+        "vegetable"
+      ],
+      "sku": "KBBH-002",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "chicken-roll",
+      "name": "Chicken Roll",
+      "price": 1.99,
+      "image": "/category/cate-1.png",
+      "description": "Golden fried crispy roll stuffed with seasoned shredded chicken.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "roll",
+        "chicken"
+      ],
+      "sku": "KBBH-003",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "vegetable-roll",
+      "name": "Vegetable Roll",
+      "price": 1.50,
+      "image": "/category/cate-1.png",
+      "description": "Crispy fried roll filled with seasoned mixed vegetables.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "roll",
+        "vegetable"
+      ],
+      "sku": "KBBH-004",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "chicken-patties",
+      "name": "Chicken Patties",
+      "price": 1.99,
+      "image": "/category/cate-1.png",
+      "description": "Flaky puff pastry baked with savory spiced chicken filling.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "patties",
+        "chicken"
+      ],
+      "sku": "KBBH-005",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "beef-patties",
+      "name": "Beef Patties",
+      "price": 2.99,
+      "image": "/category/cate-1.png",
+      "description": "Flaky puff pastry filled with flavorful spiced minced beef.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "patties",
+        "beef"
+      ],
+      "sku": "KBBH-006",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "vegetable-patties",
+      "name": "Vegetable Patties",
+      "price": 1.99,
+      "image": "/category/cate-1.png",
+      "description": "Flaky baked puff pastry stuffed with spiced vegetables.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "patties",
+        "vegetable"
+      ],
+      "sku": "KBBH-007",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "daal-puri",
+      "name": "Daal Puri",
+      "price": 2.99,
+      "image": "/assets/img/home-3/biriyani-gif-1.png",
+      "description": "Traditional deep-fried flatbread stuffed with spiced lentil filling.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "daal",
+        "puri"
+      ],
+      "sku": "KBBH-008",
+      "officialUrl": "https://khalilbiryanihouse.com/product/daal-puri/",
+      "featured": false
+    },
+    {
+      "id": "chicken-lolipop",
+      "name": "Chicken Lolipop",
+      "price": 1.99,
+      "image": "/category/cate-1.png",
+      "description": "Crispy marinated chicken winglet seasoned with aromatic spices.",
+      "categoryId": "appetizers",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "appetizer",
+        "chicken",
+        "lolipop"
+      ],
+      "sku": "KBBH-009",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "tikka-biryani-chicken",
+      "name": "Tikka Biryani Chicken",
+      "price": 11.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Biriyani.png",
+      "description": "Smoky tandoori chicken tikka layered with fragrant basmati rice and spices.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
       "tags": [
         "biryani",
-        "goat",
-        "signature"
+        "chicken",
+        "tikka"
       ],
-      "sku": "KBBH-026-kacchi-biryani",
-      "officialUrl": "https://khalilbiryanihouse.com/product/kacchi-biryani/",
+      "sku": "KBBH-019",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "roast-polao",
+      "name": "Roast Polao",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Roast-Polau.png",
+      "description": "Fragrant polao rice served with roast chicken and savory sauce.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "polao",
+        "chicken",
+        "rice"
+      ],
+      "sku": "KBBH-020",
+      "officialUrl": "https://khalilbiryanihouse.com/product/roast-polao/",
+      "featured": false
+    },
+    {
+      "id": "chicken-biryani",
+      "name": "Chicken Biryani",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Biriyani.png",
+      "description": "Chicken with basmati rice, aromatic seasoning, and herbs.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "biryani",
+        "chicken",
+        "rice"
+      ],
+      "sku": "KBBH-021",
+      "officialUrl": "https://khalilbiryanihouse.com/product/chicken-biryani/",
       "featured": true
     },
     {
@@ -106,7 +314,7 @@
         "beef",
         "tehari"
       ],
-      "sku": "KBBH-023-beef-tehari",
+      "sku": "KBBH-023",
       "officialUrl": "https://khalilbiryanihouse.com/product/beef-tehari/",
       "featured": true
     },
@@ -123,42 +331,74 @@
         "goat",
         "mutton"
       ],
-      "sku": "KBBH-024-goat-biryani",
+      "sku": "KBBH-024",
       "officialUrl": "https://khalilbiryanihouse.com/product/goat-biryani/",
       "featured": true
     },
     {
-      "id": "chicken-biryani",
-      "name": "Chicken Biryani",
-      "price": 9.99,
-      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Biriyani.png",
-      "description": "Chicken with basmati rice, aromatic seasoning, and herbs.",
+      "id": "beef-biden-biryani",
+      "name": "Beef Biden Biryani",
+      "price": 15.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Beef_Tehari-1.png",
+      "description": "House special spiced beef biryani cooked with premium basmati rice and rich herbs.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
       "tags": [
         "biryani",
-        "chicken",
-        "rice"
+        "beef",
+        "special"
       ],
-      "sku": "KBBH-021-chicken-biryani",
-      "officialUrl": "https://khalilbiryanihouse.com/product/chicken-biryani/",
+      "sku": "KBBH-025",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
       "featured": true
     },
     {
-      "id": "roast-polao",
-      "name": "Roast Polao",
-      "price": 9.99,
-      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Roast-Polau.png",
-      "description": "Fragrant polao rice served with roast chicken and savory sauce.",
+      "id": "kacchi-biryani",
+      "name": "Kacchi Biryani",
+      "price": 18.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Kacchi-Biryani.png",
+      "description": "Slow-cooked baby goat paired with basmati rice and fragrant spices.",
       "categoryId": "biryanis",
       "brandId": "khalil-biryani-house",
       "tags": [
-        "polao",
-        "chicken",
-        "rice"
+        "biryani",
+        "goat",
+        "signature"
       ],
-      "sku": "KBBH-020-roast-polao",
-      "officialUrl": "https://khalilbiryanihouse.com/product/roast-polao/",
+      "sku": "KBBH-026",
+      "officialUrl": "https://khalilbiryanihouse.com/product/kacchi-biryani/",
+      "featured": true
+    },
+    {
+      "id": "white-rice",
+      "name": "White Rice",
+      "price": 3.99,
+      "image": "/category/cate-2.png",
+      "description": "Steamed plain long-grain white rice.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "rice",
+        "plain"
+      ],
+      "sku": "KBBH-027",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "polao-rice",
+      "name": "Polao Rice",
+      "price": 4.99,
+      "image": "/category/cate-2.png",
+      "description": "Aromatic ghee-infused plain polao rice.",
+      "categoryId": "biryanis",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "rice",
+        "polao"
+      ],
+      "sku": "KBBH-028",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
       "featured": false
     },
     {
@@ -173,7 +413,7 @@
         "curry",
         "beef"
       ],
-      "sku": "KBBH-039-beef-curry",
+      "sku": "KBBH-039",
       "officialUrl": "https://khalilbiryanihouse.com/product/beef-curry/",
       "featured": false
     },
@@ -189,8 +429,59 @@
         "curry",
         "chicken"
       ],
-      "sku": "KBBH-040-chicken-curry",
+      "sku": "KBBH-040",
       "officialUrl": "https://khalilbiryanihouse.com/product/chicken-curry/",
+      "featured": false
+    },
+    {
+      "id": "goat-curry",
+      "name": "Goat Curry",
+      "price": 12.99,
+      "image": "/category/cate-4.png",
+      "description": "Tender goat meat slow-cooked in a rich, traditional Bangladeshi spiced gravy.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "curry",
+        "goat",
+        "mutton"
+      ],
+      "sku": "KBBH-041",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "chicken-tikka-masala",
+      "name": "Chicken Tikka Masala",
+      "price": 12.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Curry-1.png",
+      "description": "Roasted marinated chicken chunks cooked in a creamy, spiced tomato masala sauce.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "curry",
+        "chicken",
+        "tikka-masala"
+      ],
+      "sku": "KBBH-042",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "butter-chicken",
+      "name": "Butter Chicken",
+      "price": 12.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Chicken-Curry-1.png",
+      "description": "Tender chicken simmered in a velvety, mildly spiced butter and tomato gravy.",
+      "categoryId": "curry",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "curry",
+        "chicken",
+        "butter-chicken"
+      ],
+      "sku": "KBBH-043",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
       "featured": false
     },
     {
@@ -205,7 +496,7 @@
         "curry",
         "fish"
       ],
-      "sku": "KBBH-045-roi-fish-curry",
+      "sku": "KBBH-045",
       "officialUrl": "https://khalilbiryanihouse.com/product/roi-fish-curry/",
       "featured": false
     },
@@ -221,26 +512,694 @@
         "tandoori",
         "chicken"
       ],
-      "sku": "KBBH-033-tandoori-chicken-1-piece",
+      "sku": "KBBH-033",
       "officialUrl": "https://khalilbiryanihouse.com/product/tandoori-chicken-1-piece/",
       "featured": false
     },
     {
-      "id": "special-chicken-biriyani",
-      "name": "Special Chicken Biriyani",
-      "price": 2.99,
-      "image": "/assets/img/home-3/biriyani-gif-1.png",
-      "description": "A traditional appetizer from the menu. This is a sample description for the Special Chicken Biriyani.",
-      "categoryId": "appetizers",
+      "id": "sheek-kabab",
+      "name": "Sheek Kabab (1 Pcs)",
+      "price": 2.50,
+      "image": "/category/cate-7.png",
+      "description": "Minced meat mixed with herbs and spices, grilled on skewers.",
+      "categoryId": "tandoori-special",
       "brandId": "khalil-biryani-house",
       "tags": [
-        "appetizer",
-        "daal",
-        "puri"
+        "kebab",
+        "grill",
+        "tandoori"
       ],
-      "sku": "",
-      "officialUrl": "https://khalilbiryanihouse.com/product/daal-puri/",
+      "sku": "KBBH-034",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "chapli-kabab",
+      "name": "Chapli Kabab (1 pcs)",
+      "price": 1.99,
+      "image": "/category/cate-7.png",
+      "description": "Traditional flat spiced minced meat patty pan-fried to perfection.",
+      "categoryId": "tandoori-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "kebab",
+        "chapli",
+        "tandoori"
+      ],
+      "sku": "KBBH-035",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "chicken-tikka",
+      "name": "Chicken Tikka (6 pcs)",
+      "price": 9.99,
+      "image": "/category/cate-7.png",
+      "description": "Boneless chicken pieces marinated in yogurt and spices, roasted in a tandoor.",
+      "categoryId": "tandoori-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "tandoori",
+        "chicken",
+        "tikka"
+      ],
+      "sku": "KBBH-036",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "shami-kabab",
+      "name": "Shami Kabab",
+      "price": 1.50,
+      "image": "/category/cate-7.png",
+      "description": "Tender minced meat and lentil patty blended with aromatic spices.",
+      "categoryId": "tandoori-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "kebab",
+        "shami"
+      ],
+      "sku": "KBBH-037",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "chicken-bihari-kabab",
+      "name": "Chicken Bihari Kabab",
+      "price": 11.99,
+      "image": "/category/cate-7.png",
+      "description": "Melt-in-your-mouth chicken strips marinated in traditional Bihari spices and mustard oil.",
+      "categoryId": "tandoori-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "kebab",
+        "chicken",
+        "bihari",
+        "tandoori"
+      ],
+      "sku": "KBBH-038",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "dry-fish-vorta",
+      "name": "Dry Fish Vorta",
+      "price": 1.99,
+      "image": "/category/cate-3.png",
+      "description": "Traditional spicy Bangladeshi mashed dry fish (Shutki) with garlic, onion, and mustard oil.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "shutki",
+        "fish",
+        "deshi"
+      ],
+      "sku": "KBBH-060",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "eggplant-vorta",
+      "name": "Eggplant Vorta",
+      "price": 1.99,
+      "image": "/category/cate-3.png",
+      "description": "Fire-roasted eggplant mashed with fresh onions, green chilies, cilantro, and mustard oil.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "eggplant",
+        "begun",
+        "deshi"
+      ],
+      "sku": "KBBH-061",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "egg-vorta",
+      "name": "Egg Vorta",
+      "price": 1.99,
+      "image": "/category/cate-3.png",
+      "description": "Boiled egg mashed with fried red chilies, onions, cilantro, and mustard oil.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "egg",
+        "dim",
+        "deshi"
+      ],
+      "sku": "KBBH-062",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "potato-vorta",
+      "name": "Potato Vorta",
+      "price": 1.99,
+      "image": "/category/cate-3.png",
+      "description": "Classic mashed potatoes mixed with roasted red chilies, onions, and pungent mustard oil.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "potato",
+        "alu",
+        "deshi"
+      ],
+      "sku": "KBBH-063",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "bean-with-shrimp-vorta",
+      "name": "Bean with Shrimp Vorta",
+      "price": 1.99,
+      "image": "/category/cate-3.png",
+      "description": "Mashed flat beans blended with spiced small shrimp, onions, and mustard oil.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "bean",
+        "shrimp",
+        "deshi"
+      ],
+      "sku": "KBBH-064",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "vorta-combo",
+      "name": "Vorta Combo",
+      "price": 6.99,
+      "image": "/category/cate-3.png",
+      "description": "Assorted platter featuring a variety of traditional Bangladeshi vorta items.",
+      "categoryId": "deshi-vorta",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "vorta",
+        "combo",
+        "deshi"
+      ],
+      "sku": "KBBH-065",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "roshgollah",
+      "name": "Roshgollah (6 pieces, 1 lb)",
+      "price": 8.99,
+      "image": "/category/cate-5.png",
+      "description": "Soft, spongy cottage cheese balls soaked in light cardamom-scented sugar syrup.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "roshgollah"
+      ],
+      "sku": "KBBH-050",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "kalo-jam",
+      "name": "Kalo Jam (6 pieces, 1 lb)",
+      "price": 8.99,
+      "image": "/category/cate-5.png",
+      "description": "Rich, dark caramelized milk-solid sweets soaked in sweet syrup.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "kalojam"
+      ],
+      "sku": "KBBH-051",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "golab-jamun",
+      "name": "Golab Jamun (6 pieces, 1 lb)",
+      "price": 8.99,
+      "image": "/category/cate-5.png",
+      "description": "Golden fried khoya dumplings soaked in rose and cardamom flavored syrup.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "gulab-jamun"
+      ],
+      "sku": "KBBH-052",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "cham-cham",
+      "name": "Cham Cham (6 pieces, 1 lb)",
+      "price": 11.99,
+      "image": "/category/cate-5.png",
+      "description": "Traditional Bengali oval-shaped sweet coated with mawa and coconut flakes.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "chamcham"
+      ],
+      "sku": "KBBH-053",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "chana-sandesh",
+      "name": "Chana Sandesh (6 pieces)",
+      "price": 11.99,
+      "image": "/category/cate-5.png",
+      "description": "Delicate Bengali fudge made from fresh cottage cheese and cardamom.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "sandesh"
+      ],
+      "sku": "KBBH-054",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "sweet-yogurt-s",
+      "name": "Sweet Yogurt (S)",
+      "price": 2.00,
+      "image": "/category/cate-5.png",
+      "description": "Traditional Bangladeshi sweet caramelized yogurt (Mishti Doi) - Small.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "yogurt",
+        "doi"
+      ],
+      "sku": "KBBH-055",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "sweet-yogurt-l",
+      "name": "Sweet Yogurt (L)",
+      "price": 8.00,
+      "image": "/category/cate-5.png",
+      "description": "Traditional Bangladeshi sweet caramelized yogurt (Mishti Doi) - Large.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "yogurt",
+        "doi"
+      ],
+      "sku": "KBBH-056",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "rice-pudding",
+      "name": "Rice Pudding",
+      "price": 2.99,
+      "image": "/category/cate-5.png",
+      "description": "Creamy traditional rice pudding (Firni/Payesh) flavored with cardamom and nuts.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "pudding",
+        "firni"
+      ],
+      "sku": "KBBH-057",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "faluda-sweet",
+      "name": "Faluda",
+      "price": 6.99,
+      "image": "/category/cate-5.png",
+      "description": "Rich layered dessert drink with vermicelli, sweet basil seeds, milk, jelly, and ice cream.",
+      "categoryId": "sweets",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "sweet",
+        "dessert",
+        "faluda"
+      ],
+      "sku": "KBBH-058",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "fish-of-the-day",
+      "name": "Fish of the Day",
+      "price": null,
+      "priceLabel": "Market Price",
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Rui-Fish-1.png",
+      "description": "Fresh seasonal Bangladeshi fish cooked in traditional homestyle spices (Ask for today's selection).",
+      "categoryId": "weekend-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "weekend",
+        "fish",
+        "special"
+      ],
+      "sku": "KBBH-070",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "small-fish",
+      "name": "Small Fish",
+      "price": 9.99,
+      "image": "https://khalilbiryanihouse.com/wp-content/uploads/2026/09/Rui-Fish-1.png",
+      "description": "Traditional Bangladeshi small fish (Choto Mach) cooked with onions, green chilies, and mustard spices.",
+      "categoryId": "weekend-special",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "weekend",
+        "fish",
+        "small-fish"
+      ],
+      "sku": "KBBH-071",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "price": 1.00,
+      "image": "/category/cate-6.png",
+      "description": "Bottled spring water.",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "water"
+      ],
+      "sku": "KBBH-080",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "soda-can",
+      "name": "Soda (can)",
+      "price": 1.00,
+      "image": "/category/cate-6.png",
+      "description": "Chilled canned soft drink.",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "soda"
+      ],
+      "sku": "KBBH-081",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "mango-lassi",
+      "name": "Mango Lassi",
+      "price": 3.99,
+      "image": "/category/cate-6.png",
+      "description": "Refreshing creamy yogurt smoothie blended with sweet ripe mango pulp.",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "lassi",
+        "mango"
+      ],
+      "sku": "KBBH-082",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": true
+    },
+    {
+      "id": "faluda-drink",
+      "name": "Faluda",
+      "price": 6.99,
+      "image": "/category/cate-6.png",
+      "description": "Chilled sweet rose-flavored milk beverage topped with noodles, basil seeds, and ice cream.",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "faluda"
+      ],
+      "sku": "KBBH-083",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "price": 1.50,
+      "image": "/category/cate-6.png",
+      "description": "Hot Bangladeshi spiced milk tea (Cha).",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "tea",
+        "cha"
+      ],
+      "sku": "KBBH-084",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
+      "featured": false
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "price": 1.99,
+      "image": "/category/cate-6.png",
+      "description": "Hot freshly brewed coffee.",
+      "categoryId": "drinks",
+      "brandId": "khalil-biryani-house",
+      "tags": [
+        "drink",
+        "coffee"
+      ],
+      "sku": "KBBH-085",
+      "officialUrl": "https://khalilbiryanihouse.com/menu-two/",
       "featured": false
     }
-  ]
+  ],
+  "cateringPackages": {
+    "appetizers": [
+      {
+        "name": "Vegetables Samosa",
+        "price": 1.50,
+        "unit": "each"
+      },
+      {
+        "name": "Chicken Samosa",
+        "price": 1.50,
+        "unit": "each"
+      },
+      {
+        "name": "Vegetables Roll",
+        "price": 1.50,
+        "unit": "each"
+      },
+      {
+        "name": "Chicken Roll",
+        "price": 1.50,
+        "unit": "each"
+      }
+    ],
+    "curryPackage": [
+      {
+        "name": "Beef Curry",
+        "fullTray": 140,
+        "mediumTray": 120,
+        "halfTray": 70
+      },
+      {
+        "name": "Beef Bhuna",
+        "fullTray": 150,
+        "mediumTray": 130,
+        "halfTray": 75
+      },
+      {
+        "name": "Goat Curry",
+        "fullTray": 180,
+        "mediumTray": 150,
+        "halfTray": 80
+      },
+      {
+        "name": "Goat Korma",
+        "fullTray": 180,
+        "mediumTray": 150,
+        "halfTray": 80
+      },
+      {
+        "name": "Goat Rezala",
+        "fullTray": 240,
+        "mediumTray": 180,
+        "halfTray": 100
+      },
+      {
+        "name": "Chicken Curry",
+        "fullTray": 100,
+        "mediumTray": 70,
+        "halfTray": 50
+      },
+      {
+        "name": "Chicken Korma",
+        "fullTray": 120,
+        "mediumTray": 70,
+        "halfTray": 50
+      },
+      {
+        "name": "Chicken Tikka Masala",
+        "fullTray": 120,
+        "mediumTray": 80,
+        "halfTray": 60
+      },
+      {
+        "name": "Butter Chicken",
+        "fullTray": 120,
+        "mediumTray": 80,
+        "halfTray": 60
+      },
+      {
+        "name": "Mixed Vegetables",
+        "fullTray": 70,
+        "mediumTray": 50,
+        "halfTray": 35
+      },
+      {
+        "name": "Chana Daal",
+        "fullTray": 60,
+        "mediumTray": 40,
+        "halfTray": 30
+      },
+      {
+        "name": "Moog Daal",
+        "fullTray": 80,
+        "mediumTray": 60,
+        "halfTray": 40
+      }
+    ],
+    "cateringAddons": [
+      {
+        "name": "Shami Kabab",
+        "price": 1.00,
+        "unit": "each"
+      },
+      {
+        "name": "Chapli Kabab",
+        "price": 1.50,
+        "unit": "each"
+      },
+      {
+        "name": "Tuna Fish Kabab",
+        "price": 1.50,
+        "unit": "each"
+      },
+      {
+        "name": "Chicken Roast (Whole Leg & Thigh)",
+        "price": 4.00,
+        "unit": "each"
+      },
+      {
+        "name": "Chicken Roast (Half Cut Leg or Thigh)",
+        "price": 2.00,
+        "unit": "each"
+      },
+      {
+        "name": "Tandoori Chicken",
+        "price": 4.00,
+        "unit": "each"
+      }
+    ],
+    "biryaniPackage": [
+      {
+        "name": "Polao Rice",
+        "fullTray": 50,
+        "mediumTray": 40,
+        "halfTray": 25
+      },
+      {
+        "name": "White Rice",
+        "fullTray": 40,
+        "mediumTray": 30,
+        "halfTray": 20
+      },
+      {
+        "name": "Goat Biryani",
+        "fullTray": 170,
+        "mediumTray": 140,
+        "halfTray": 80
+      },
+      {
+        "name": "Special Kacchi Biryani",
+        "fullTray": 240,
+        "mediumTray": 160,
+        "halfTray": 100
+      },
+      {
+        "name": "Khalil Special Beef Biryani",
+        "fullTray": 180,
+        "mediumTray": 140,
+        "halfTray": 80
+      },
+      {
+        "name": "Beef Tehari",
+        "fullTray": 140,
+        "mediumTray": 100,
+        "halfTray": 70
+      },
+      {
+        "name": "Beef Biryani",
+        "fullTray": 150,
+        "mediumTray": 110,
+        "halfTray": 70
+      },
+      {
+        "name": "Chicken Biryani",
+        "fullTray": 100,
+        "mediumTray": 70,
+        "halfTray": 50
+      },
+      {
+        "name": "Morog Polao",
+        "fullTray": 120,
+        "mediumTray": 80,
+        "halfTray": 50
+      },
+      {
+        "name": "Chicken Tikka Biryani",
+        "fullTray": 120,
+        "mediumTray": 80,
+        "halfTray": 50
+      },
+      {
+        "name": "Chilli Chicken Biryani",
+        "fullTray": 120,
+        "mediumTray": 80,
+        "halfTray": 50
+      },
+      {
+        "name": "Shrimp Biryani",
+        "fullTray": null,
+        "mediumTray": null,
+        "halfTray": 60
+      }
+    ]
+  }
 }

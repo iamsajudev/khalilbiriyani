@@ -12004,7 +12004,7 @@ span {
 
 .hero-9 .hero-bottom {
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   left: 0;
   right: 0;
 }
@@ -35175,7 +35175,7 @@ span {
 }
 
 .shop-category-box-9 {
-  margin-top: 24px;
+  margin-top: 8px;
   background-color: var(--white);
   border-radius: 16px;
   padding: 16px;

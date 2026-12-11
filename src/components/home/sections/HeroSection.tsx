@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const HERO_BG = "/Gemini_Generated_Image_qh1jjhqh1jjhqh1j.jpeg";
+const HERO_BG = "/hero-banner.gif";
 
 const POPULAR_ITEMS = [
   { label: "Kacchi Biriyani", href: "/shop?category=kacchi" },
@@ -60,17 +60,6 @@ export default function HeroSection() {
                   <i className="fa-solid fa-magnifying-glass" />{" "}
                   <span>{"Order Now"}</span>
                 </button>
-              </div>
-              <div
-                className="hero-popular-tags wow fadeInUp"
-                data-wow-delay=".9s"
-              >
-                <span className="title">{"Popular Dishes :"}</span>{" "}
-                {POPULAR_ITEMS.map((item) => (
-                  <Link key={item.label} href={item.href}>
-                    {item.label}
-                  </Link>
-                ))}
               </div>
             </div>
           </div>

@@ -1,15 +1,34 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { apiRequest, ApiError } from "@/lib/api";
 
 export default function OrderTrackingForm() {
   const [orderId, setOrderId] = useState("");
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [tracking, setTracking] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setTracking("");
+    setSubmitting(true);
+    try {
+      const params = new URLSearchParams({
+        order_number: orderId.trim(),
+        email: email.trim(),
+      });
+      const payload = await apiRequest<unknown>(`storefront/tracking?${params.toString()}`);
+      setSubmitted(true);
+      setTracking(JSON.stringify(payload));
+    } catch (apiError) {
+      setError(apiError instanceof ApiError ? apiError.message : "Order lookup failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCancel = () => {
@@ -74,8 +93,8 @@ export default function OrderTrackingForm() {
             </div>
             <div className="row g-4 mt-3">
               <div className="col-lg-6">
-                <button className="theme-btn w-100" type="submit">
-                  Tracking Now
+                <button className="theme-btn w-100" type="submit" disabled={submitting}>
+                  {submitting ? "Tracking..." : "Tracking Now"}
                 </button>
               </div>
               <div className="col-lg-6">
@@ -90,9 +109,10 @@ export default function OrderTrackingForm() {
             </div>
             {submitted && (
               <p className="mt-3" role="status">
-                Order lookup is not connected to a live tracking service yet.
+                {tracking ? "Order tracking information received." : "Order lookup completed."}
               </p>
             )}
+            {error && <p className="mt-3" role="alert">{error}</p>}
           </div>
         </form>
       </div>

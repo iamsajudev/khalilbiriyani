@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useShop } from "./ShopProvider";
-import { brands, catalogProducts, formatPrice } from "./products";
+import { formatPrice, mapApiProduct } from "./products";
+import { apiRequest, unwrapData } from "@/lib/api";
+import type { CatalogProduct } from "./products";
 
 const tabs = [
   { id: "description", label: "Description" },
@@ -13,20 +16,66 @@ const tabs = [
 
 export default function ProductDetails({ productId }: { productId?: string }) {
   const { addToCart, toggleWishlist, isWishlisted } = useShop();
+  const router = useRouter();
   const [activeTab, setActiveTab] =
     useState<(typeof tabs)[number]["id"]>("description");
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [selectedVariantId, setSelectedVariantId] = useState<number>();
+  const [productResult, setProductResult] = useState<{
+    key: string;
+    product?: CatalogProduct;
+    error?: string;
+  }>();
+  const requestKey = productId ?? "";
+  const loading = productResult?.key !== requestKey;
+  const product = loading ? undefined : productResult?.product;
+  const apiError = loading ? "" : productResult?.error ?? "";
 
-  const product = productId
-    ? catalogProducts.find((item) => item.id === productId)
-    : catalogProducts[0];
+  useEffect(() => {
+    let cancelled = false;
+    const request = productId
+      ? apiRequest<unknown>(`products/${encodeURIComponent(productId)}`)
+      : apiRequest<unknown>("products?per_page=1&include=variants");
+    void request
+      .then((payload) => {
+        if (cancelled) return;
+        const unwrapped = unwrapData<unknown>(payload);
+        const row = Array.isArray(unwrapped) ? unwrapped[0] : unwrapped;
+        if (!row) {
+          setProductResult({ key: requestKey });
+          return;
+        }
+        const mappedProduct = mapApiProduct(row);
+        setProductResult({ key: requestKey, product: mappedProduct });
+        setSelectedVariantId(mappedProduct.variants[0]?.id);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setProductResult({
+            key: requestKey,
+            error:
+              error instanceof Error
+                ? error.message
+                : "Could not load this product.",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [productId, requestKey]);
 
   if (!product) {
     return (
       <section className="shop-details-section section-padding">
         <div className="container">
-          <p role="status">That dish could not be found in the mock menu.</p>
+          <p role={apiError ? "alert" : "status"}>
+            {loading
+              ? "Loading product details..."
+              : apiError || "This product is not available in the storefront catalog."}
+          </p>
           <Link href="/shop" className="theme-btn small-btn">
             Browse the menu
           </Link>
@@ -35,10 +84,33 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     );
   }
 
+  const selectedVariant =
+    product.variants.find((variant) => variant.id === selectedVariantId) ??
+    product.variants[0];
+  const displayedProduct: CatalogProduct = selectedVariant
+    ? {
+        ...product,
+        variantId: selectedVariant.id,
+        price: selectedVariant.price,
+        sku: selectedVariant.sku,
+        available: selectedVariant.inStock,
+      }
+    : product;
   const wishlisted = isWishlisted(product.id);
-  const brandName =
-    brands.find((brand) => brand.id === product.brandId)?.name ??
-    "Khalil Biryani House";
+  const brandName = product.brandName || "Not specified";
+  const handlePurchase = async (destination: "/shop-cart" | "/checkout") => {
+    if (submitting) return;
+    setSubmitting(true);
+    let addedToCart = false;
+    try {
+      addedToCart = await addToCart(displayedProduct, quantity);
+    } finally {
+      setSubmitting(false);
+    }
+    if (!addedToCart) return;
+    setAdded(true);
+    router.push(destination);
+  };
 
   return (
     <section className="shop-details-section section-padding">
@@ -56,13 +128,40 @@ export default function ProductDetails({ productId }: { productId?: string }) {
               <div className="product-details-content">
                 <span className="des-sub">{product.category}</span>
                 <h2 className="pb-3 text-anim">{product.name}</h2>
-                <div className="price-list wow fadeInUp">
+                <div className="price-list">
                   <ul>
-                    <li>{formatPrice(product.price)}</li>
+                    <li>{formatPrice(displayedProduct.price)}</li>
                   </ul>
                 </div>
                 <p className="details-text mb-3">{product.description}</p>
-                <div className="cart-quantity wow fadeInUp">
+                {product.variants.length > 1 && (
+                  <label className="d-block mb-3">
+                    Choose an option
+                    <select
+                      className="form-select mt-1"
+                      value={selectedVariant?.id ?? ""}
+                      onChange={(event) =>
+                        setSelectedVariantId(Number(event.target.value))
+                      }
+                    >
+                      {product.variants.map((variant) => (
+                        <option key={variant.id} value={variant.id} disabled={!variant.inStock}>
+                          {variant.attributes
+                            .map((attribute) => `${attribute.name}: ${attribute.value}`)
+                            .filter(Boolean)
+                            .join(", ") || variant.sku || `Option ${variant.id}`}
+                          {" — "}
+                          {formatPrice(variant.price)}
+                          {!variant.inStock ? " (Out of stock)" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {!displayedProduct.available && (
+                  <p role="status">This product is currently out of stock.</p>
+                )}
+                <div className="cart-quantity">
                   <p className="qty">
                     <button
                       className="qtyminus"
@@ -98,16 +197,30 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                       +
                     </button>
                   </p>
-                  <Link
-                    href="/shop-cart"
-                    className="shop-btn theme-btn"
-                    onClick={() => {
-                      addToCart(product, quantity);
-                      setAdded(true);
-                    }}
+                  <button
+                    type="button"
+                    className={`shop-btn theme-btn${!displayedProduct.available ? " disabled" : ""}`}
+                    disabled={
+                      !displayedProduct.available ||
+                      !displayedProduct.variantId ||
+                      submitting
+                    }
+                    onClick={() => handlePurchase("/shop-cart")}
                   >
-                    Add to cart
-                  </Link>
+                    {submitting ? "Adding..." : "Add to cart"}
+                  </button>
+                  <button
+                    type="button"
+                    className="theme-btn alt-color radius-xs"
+                    disabled={
+                      !displayedProduct.available ||
+                      !displayedProduct.variantId ||
+                      submitting
+                    }
+                    onClick={() => handlePurchase("/checkout")}
+                  >
+                    Buy now
+                  </button>
                   <div className="icon-item">
                     <button
                       type="button"
@@ -129,10 +242,6 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                     Added {quantity} {product.name} to cart.
                   </p>
                 )}
-                <p className="mt-3">
-                  This menu and cart are a local demo. Orders are not sent to
-                  the restaurant.
-                </p>
                 <a
                   href={product.officialUrl}
                   target="_blank"
@@ -191,7 +300,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                       </tr>
                       <tr>
                         <td>SKU</td>
-                        <td>{product.sku || "Not listed"}</td>
+                        <td>{displayedProduct.sku || "Not listed"}</td>
                       </tr>
                       <tr>
                         <td>Tags</td>
@@ -206,7 +315,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                 className={`tab-pane fade${activeTab === "reviews" ? " show active" : ""}`}
                 role="tabpanel"
               >
-                <p>No customer reviews are available in this demo catalog.</p>
+                <p>No reviews have been published for this product.</p>
               </div>
             </div>
           </div>
