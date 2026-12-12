@@ -126,7 +126,7 @@ export default function MyOrdersContent() {
   }, [orders, activeFilter]);
 
   const counts = useMemo(() => {
-    return orders.reduce(
+    return orders.reduce<Record<FilterTab, number>>(
       (acc, order) => {
         acc.all += 1;
         acc[statusCategory(order.status)] += 1;
@@ -255,8 +255,8 @@ export default function MyOrdersContent() {
                     <span>{tab.label}</span>
                     <span
                       className={`badge rounded-pill ${isSelected
-                          ? "bg-warning text-dark"
-                          : "bg-secondary-subtle text-dark"
+                        ? "bg-warning text-dark"
+                        : "bg-secondary-subtle text-dark"
                         }`}
                     >
                       {tab.count}
