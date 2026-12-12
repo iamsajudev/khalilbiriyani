@@ -170,7 +170,7 @@ export default function Header() {
                     </div>
                     <div className="info-cont">
                       <p>For Order</p>
-                      <a href="tel:2341096666">(234) 109-6666</a>
+                      <Link href="tel:2341096666">(234) 109-6666</Link>
                     </div>
                   </div>
                 </div>
@@ -198,14 +198,14 @@ export default function Header() {
                           <li><Link href="/">Home</Link></li>
                           <li><Link href="/menu">Menu</Link></li>
                           <li className="has-dropdown">
-                            <a href="#" onClick={(event) => event.preventDefault()}>
+                            <Link href="#" onClick={(event) => event.preventDefault()}>
                               Pages <i className="fa-solid fa-chevron-down" />
-                            </a>
+                            </Link>
                             <ul className="submenu">
                               <li className="has-dropdown">
-                                <a href="#" onClick={(event) => event.preventDefault()}>
+                                <Link href="#" onClick={(event) => event.preventDefault()}>
                                   Our Chefs <i className="fas fa-angle-right" />
-                                </a>
+                                </Link>
                                 <ul className="submenu">
                                   <li><Link href="/team">Our Chefs</Link></li>
                                   <li><Link href="/team-details">Chefs Details</Link></li>
@@ -216,17 +216,17 @@ export default function Header() {
                           </li>
                           <li><Link href="/about">About</Link></li>
                           <li className="has-dropdown">
-                            <a href="#" onClick={(event) => event.preventDefault()}>
+                            <Link href="#" onClick={(event) => event.preventDefault()}>
                               Shop <i className="fa-solid fa-chevron-down" />
-                            </a>
+                            </Link>
                             <ul className="submenu">
                               <LinkItems links={shopLinks} />
                             </ul>
                           </li>
                           <li className="has-dropdown">
-                            <a href="#" onClick={(event) => event.preventDefault()}>
+                            <Link href="#" onClick={(event) => event.preventDefault()}>
                               Blog <i className="fa-solid fa-chevron-down" />
-                            </a>
+                            </Link>
                             <ul className="submenu">
                               <LinkItems
                                 links={[

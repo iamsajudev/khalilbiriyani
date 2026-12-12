@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import mockData from "@/data/mock-data.json";
+import Link from "next/link";
 
 const tabs = [
   {
@@ -75,9 +76,9 @@ export default function PrivacyPolicyTabs() {
                   For current business information, contact {mockData.company.name}:
                 </p>
                 <p>
-                  <a href={`tel:${mockData.company.phone}`}>
+                  <Link href={`tel:${mockData.company.phone}`}>
                     {mockData.company.phoneDisplay}
-                  </a>
+                  </Link>
                 </p>
               </div>
             ))}

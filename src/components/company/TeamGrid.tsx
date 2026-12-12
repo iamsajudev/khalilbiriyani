@@ -28,10 +28,10 @@ function ChefCard({
           <img src={imagePath} alt="img" />
           <img src={imagePath} alt="img" />
           <ul className="team-icon d-flex justify-content-center align-items-center">
-            <li><a href="#" aria-label="Facebook"><i className="fab fa-facebook-f" /></a></li>
-            <li><a href="#" aria-label="Twitter"><i className="fab fa-twitter" /></a></li>
-            <li><a href="#" aria-label="Dribbble"><i className="fab fa-dribbble" /></a></li>
-            <li><a href="#" aria-label="Instagram"><i className="fab fa-instagram" /></a></li>
+            <li><Link href="#" aria-label="Facebook"><i className="fab fa-facebook-f" /></Link></li>
+            <li><Link href="#" aria-label="Twitter"><i className="fab fa-twitter" /></Link></li>
+            <li><Link href="#" aria-label="Dribbble"><i className="fab fa-dribbble" /></Link></li>
+            <li><Link href="#" aria-label="Instagram"><i className="fab fa-instagram" /></Link></li>
           </ul>
         </div>
         <div className="content">

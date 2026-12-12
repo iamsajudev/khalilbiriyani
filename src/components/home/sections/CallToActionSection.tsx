@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function CallToActionSection() {
   return (
     <section className="cta-section-9 section-padding fix">
@@ -99,12 +101,12 @@ export default function CallToActionSection() {
 
                 {/* App Store Links */}
                 <div className="app-item wow fadeInUp" data-wow-delay=".9s">
-                  <a href="#" aria-label="Google Play">
+                  <Link href="#" aria-label="Google Play">
                     <img src="/assets/img/home-9/google.png" alt="Google Play" />
-                  </a>
-                  <a href="#" aria-label="App Store">
+                  </Link>
+                  <Link href="#" aria-label="App Store">
                     <img src="/assets/img/home-9/app.png" alt="App Store" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

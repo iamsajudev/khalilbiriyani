@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Countdown = {
@@ -97,18 +98,18 @@ export default function ComingSoonContent() {
                   <p role="status">Email notifications are not connected yet.</p>
                 )}
                 <div className="social-icon d-flex align-items-center">
-                  <a href="#" aria-label="Facebook" onClick={(event) => event.preventDefault()}>
+                  <Link href="#" aria-label="Facebook" onClick={(event) => event.preventDefault()}>
                     <i className="fab fa-facebook-f" />
-                  </a>
-                  <a href="#" aria-label="Twitter" onClick={(event) => event.preventDefault()}>
+                  </Link>
+                  <Link href="#" aria-label="Twitter" onClick={(event) => event.preventDefault()}>
                     <i className="fab fa-twitter" />
-                  </a>
-                  <a href="#" aria-label="Dribbble" onClick={(event) => event.preventDefault()}>
+                  </Link>
+                  <Link href="#" aria-label="Dribbble" onClick={(event) => event.preventDefault()}>
                     <i className="fa-regular fa-basketball" />
-                  </a>
-                  <a href="#" aria-label="Instagram" onClick={(event) => event.preventDefault()}>
+                  </Link>
+                  <Link href="#" aria-label="Instagram" onClick={(event) => event.preventDefault()}>
                     <i className="fa-brands fa-instagram" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

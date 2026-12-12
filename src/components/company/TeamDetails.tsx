@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function TeamDetails() {
   return (
     <section className="team-details-section section-padding fix">
@@ -46,7 +48,7 @@ export default function TeamDetails() {
               <ul className="wow fadeInUp" data-wow-delay=".6s">
                 <li>
                   <div className="icon"><i className="fa-solid fa-phone" /></div>
-                  <p><a href="tel:+12388544329520">+(123) 8854-432-9520</a></p>
+                  <p><Link href="tel:+12388544329520">+(123) 8854-432-9520</Link></p>
                 </li>
                 <li>
                   <div className="icon"><i className="fa-solid fa-location-dot" /></div>
@@ -54,7 +56,7 @@ export default function TeamDetails() {
                 </li>
                 <li>
                   <div className="icon"><i className="fa-solid fa-envelope" /></div>
-                  <p><a href="mailto:yourname@example.com">yourname@example.com</a></p>
+                  <p><Link href="mailto:yourname@example.com">yourname@example.com</Link></p>
                 </li>
               </ul>
               <h3 className="wow fadeInUp" data-wow-delay=".7s">About Me</h3>

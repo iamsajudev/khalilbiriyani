@@ -48,10 +48,48 @@ const stylesheets = [
   "main.css",
 ];
 
+// Runs before React hydrates to strip attributes injected by browser
+// extensions (e.g. Bitdefender's `bis_skin_checked`). This prevents
+// false-positive hydration mismatch errors in the console.
+const extensionAttributeCleanupScript = `
+  (function () {
+    var ATTRS = ["bis_skin_checked", "bis_register"];
+    function strip(el) {
+      if (!el || el.nodeType !== 1) return;
+      for (var i = 0; i < ATTRS.length; i++) {
+        if (el.hasAttribute(ATTRS[i])) el.removeAttribute(ATTRS[i]);
+      }
+    }
+    strip(document.documentElement);
+    if (typeof MutationObserver === "undefined") return;
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === "attributes" && ATTRS.indexOf(m.attributeName) !== -1) {
+          m.target.removeAttribute(m.attributeName);
+        }
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ATTRS,
+    });
+    // Stop observing once hydration should be complete so we don't
+    // interfere with normal app behavior.
+    setTimeout(function () {
+      observer.disconnect();
+    }, 5000);
+  })();
+`;
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: extensionAttributeCleanupScript }}
+        />
         {stylesheets.map((stylesheet) => (
           <link
             key={stylesheet}

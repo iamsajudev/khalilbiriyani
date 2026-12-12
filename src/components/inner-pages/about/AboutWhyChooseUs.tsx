@@ -85,9 +85,9 @@ export default function AboutWhyChooseUs() {
                   <div className="content">
                     <span>Call about catering</span>
                     <h3>
-                      <a href={`tel:${mockData.company.phone}`}>
+                      <Link href={`tel:${mockData.company.phone}`}>
                         {mockData.company.phoneDisplay}
-                      </a>
+                      </Link>
                     </h3>
                   </div>
                 </div>

@@ -1,4 +1,5 @@
 import mockData from "@/data/mock-data.json";
+import Link from "next/link";
 
 export default function AboutBooking() {
   return (
@@ -39,9 +40,9 @@ export default function AboutBooking() {
 
           <p className="relative z-10 mt-6 text-white/80 font-medium">
             Call us:{" "}
-            <a href={`tel:${mockData.company.phone}`} className="text-white hover:text-[#E64103] underline transition-colors">
+            <Link href={`tel:${mockData.company.phone}`} className="text-white hover:text-[#E64103] underline transition-colors">
               {mockData.company.phoneDisplay}
-            </a>
+            </Link>
           </p>
         </div>
       </div>

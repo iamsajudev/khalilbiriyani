@@ -23,14 +23,26 @@ async function proxy(request: NextRequest, context: RouteContext) {
   if (authToken) headers.set("Authorization", `Bearer ${authToken}`);
   if (guestToken) headers.set("X-Guest-Cart-Token", guestToken);
 
+  if (
+    request.method === "POST" &&
+    upstreamPath[0] === "cart" &&
+    upstreamPath[1] === "merge" &&
+    !guestToken
+  ) {
+    return new NextResponse(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
   let body =
     request.method === "GET" || request.method === "HEAD"
       ? undefined
       : await request.text();
   if (
     request.method === "POST" &&
-    path[0] === "cart" &&
-    path[1] === "merge" &&
+    upstreamPath[0] === "cart" &&
+    upstreamPath[1] === "merge" &&
     guestToken
   ) {
     let mergeBody: Record<string, unknown> = {};
@@ -84,10 +96,16 @@ async function proxy(request: NextRequest, context: RouteContext) {
   const setCookie = response.headers.get("set-cookie");
   if (setCookie) result.headers.set("set-cookie", setCookie);
 
+  const guestCookieToken = setCookie?.match(
+    /(?:^|,\s*)guest_cart_token=([^;,\s]+)/i,
+  )?.[1];
   if (responseBody) {
     try {
       const payload = JSON.parse(responseBody) as {
         data?: {
+          cart?: {
+            guest_cart_token?: string;
+          };
           access_token?: string;
           accessToken?: string;
           token?: string;
@@ -106,7 +124,10 @@ async function proxy(request: NextRequest, context: RouteContext) {
         payload.data?.accessToken ||
         payload.data?.token;
       const guestToken =
-        payload.guest_cart_token || payload.data?.guest_cart_token;
+        response.headers.get("x-guest-cart-token") ||
+        payload.guest_cart_token ||
+        payload.data?.guest_cart_token ||
+        payload.data?.cart?.guest_cart_token;
 
       if (accessToken) {
         result.cookies.set("auth_token", accessToken, {
@@ -132,8 +153,9 @@ async function proxy(request: NextRequest, context: RouteContext) {
 
     if (
       (response.ok &&
-        path[0] === "auth" &&
-        (path[1] === "logout" || path[1] === "reset-password")) ||
+        upstreamPath[0] === "auth" &&
+        (upstreamPath[1] === "logout" ||
+          upstreamPath[1] === "reset-password")) ||
       (response.status === 401 && authToken)
     ) {
       result.cookies.set("auth_token", "", {
@@ -144,6 +166,16 @@ async function proxy(request: NextRequest, context: RouteContext) {
         maxAge: 0,
       });
     }
+  }
+
+  if (guestCookieToken) {
+    result.cookies.set("guest_cart_token", guestCookieToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
+    });
   }
 
   return result;

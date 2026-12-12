@@ -171,9 +171,9 @@ export default function NewsDetailsContent() {
                   <div className="col-lg-4 col-12 mt-3 mt-lg-0 text-lg-end">
                     <div className="social-share">
                       <span className="me-3">Share:</span>
-                      <a href="#"><i className="fab fa-facebook-f" /></a>
-                      <a href="#"><i className="fab fa-twitter" /></a>
-                      <a href="#"><i className="fab fa-linkedin-in" /></a>
+                      <Link href="#"><i className="fab fa-facebook-f" /></Link>
+                      <Link href="#"><i className="fab fa-twitter" /></Link>
+                      <Link href="#"><i className="fab fa-linkedin-in" /></Link>
                     </div>
                   </div>
                 </div>

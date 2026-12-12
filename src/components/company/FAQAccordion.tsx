@@ -1,26 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { apiRequest, unwrapData } from "@/lib/api";
 
-const questions = [
-  "How does this work?",
-  "Can I order from different restaurant at the same time?",
-  "Some menus are missing on a restaurant page?",
-  "Can I choose which cause to support?",
-  "How do I know my order is used properly?",
-  "Some menus are missing on a restaurant page?",
-  "Does your pizza contain peanuts or peanut oil?",
-  "Are your menu prices the same as those at the restaurant?",
-  "Can I choose a specific cause to support?",
-  "Are your doughs vegan or vegetarian friendly?",
-];
+type FAQ = {
+  id: string;
+  question: string;
+  answer: string;
+};
 
-const delays = [".2s", ".4s", ".6s", ".8s", ".9s", ".2s", ".4s", ".6s", ".8s", ".9s"];
-const answer =
-  "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don’t look even slightly believable";
+const delays = [".2s", ".4s", ".6s", ".8s", ".9s"];
 
 export default function FAQAccordion() {
+  const [questions, setQuestions] = useState<FAQ[]>([]);
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void apiRequest<unknown>("faq")
+      .then((payload) => {
+        if (cancelled) return;
+
+        const rows = unwrapData<unknown[]>(payload);
+        const faqs = Array.isArray(rows)
+          ? rows.flatMap((value, index) => {
+              if (!value || typeof value !== "object") return [];
+              const faq = value as Record<string, unknown>;
+              const question = faq.question ?? faq.title;
+              const answer = faq.answer ?? faq.content;
+              if (typeof question !== "string" || typeof answer !== "string") {
+                return [];
+              }
+
+              return [{
+                id: String(faq.id ?? faq.slug ?? index),
+                question,
+                answer,
+              }];
+            })
+          : [];
+
+        setQuestions(faqs);
+      })
+      .catch((apiError: unknown) => {
+        if (!cancelled) {
+          setError(
+            apiError instanceof Error
+              ? apiError.message
+              : "Could not load frequently asked questions.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const toggleQuestion = (index: number) => {
     setOpenQuestion((current) => current === index ? null : index);
@@ -41,6 +82,11 @@ export default function FAQAccordion() {
           </div>
         </div>
         <div className="faq-items-style-1">
+          {error && <p role="alert">{error}</p>}
+          {loading && <p role="status">Loading frequently asked questions...</p>}
+          {!loading && !error && questions.length === 0 && (
+            <p>No published frequently asked questions are available.</p>
+          )}
           <ul className="accordion-box">
             {questions.map((question, index) => {
               const isOpen = openQuestion === index;
@@ -49,8 +95,8 @@ export default function FAQAccordion() {
               return (
                 <li
                   className={`accordion block${isOpen ? " active-block" : ""} wow fadeInUp`}
-                  data-wow-delay={delays[index]}
-                  key={`${question}-${index}`}
+                  data-wow-delay={delays[index % delays.length]}
+                  key={question.id}
                 >
                   <div
                     className={`acc-btn${isOpen ? " active" : ""}`}
@@ -66,7 +112,7 @@ export default function FAQAccordion() {
                       }
                     }}
                   >
-                    {question}
+                    {question.question}
                     <div className="icon fa-regular fa-plus" aria-hidden="true" />
                   </div>
                   <div
@@ -74,7 +120,7 @@ export default function FAQAccordion() {
                     id={contentId}
                   >
                     <div className="content">
-                      <div className="text">{answer}</div>
+                      <div className="text">{question.answer}</div>
                     </div>
                   </div>
                 </li>

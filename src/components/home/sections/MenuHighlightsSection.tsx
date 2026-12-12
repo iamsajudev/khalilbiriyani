@@ -39,7 +39,7 @@ export default function MenuHighlightsSection() {
   }, []);
 
   const featuredProducts = products.filter((product) => product.featured);
-  const visibleProducts = (featuredProducts.length ? featuredProducts : products).slice(0, 4);
+  const visibleProducts = (featuredProducts.length ? featuredProducts : products).slice(0, 10);
 
   return (
     <section className="menu-highlight-section section-padding bg-[#F9F8F6] relative overflow-hidden">

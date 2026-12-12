@@ -115,9 +115,9 @@ export default function Footer() {
                     At KhalilBiriyani, we serve freshly prepared meals with care. Contact us for your order.
                   </p>
                   <div className="contact-items">
-                    <a href="mailto:yordomain@gmial.com">
+                    <Link href="mailto:yordomain@gmial.com">
                       <i className="fa-regular fa-envelope" /> yordomain@gmial.com
-                    </a>
+                    </Link>
                   </div>
                   <div className="contact-items">
                     <p>
@@ -136,10 +136,10 @@ export default function Footer() {
           <div className="footer-bottom-wrapper">
             <p>Copyright © 2026 All Rights Reserved.</p>
             <div className="social-icon d-flex align-items-center">
-              <a href="#" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
-              <a href="#" aria-label="Twitter"><i className="fab fa-twitter" /></a>
-              <a href="#" aria-label="Vimeo"><i className="fab fa-vimeo-v" /></a>
-              <a href="#" aria-label="Pinterest"><i className="fab fa-pinterest-p" /></a>
+              <Link href="#" aria-label="Facebook"><i className="fab fa-facebook-f" /></Link>
+              <Link href="#" aria-label="Twitter"><i className="fab fa-twitter" /></Link>
+              <Link href="#" aria-label="Vimeo"><i className="fab fa-vimeo-v" /></Link>
+              <Link href="#" aria-label="Pinterest"><i className="fab fa-pinterest-p" /></Link>
             </div>
           </div>
         </div>

@@ -72,18 +72,18 @@ export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
           <div className="social-icon-list">
             <span className="follow-title">Follow us:</span>
             <div className="social-icon d-flex align-items-center">
-              <a href="#" aria-label="Facebook">
+              <Link href="#" aria-label="Facebook">
                 <i className="fab fa-facebook-f" />
-              </a>
-              <a href="#" aria-label="Twitter">
+              </Link>
+              <Link href="#" aria-label="Twitter">
                 <i className="fab fa-twitter" />
-              </a>
-              <a href="#" aria-label="Vimeo">
+              </Link>
+              <Link href="#" aria-label="Vimeo">
                 <i className="fab fa-vimeo-v" />
-              </a>
-              <a href="#" aria-label="Pinterest">
+              </Link>
+              <Link href="#" aria-label="Pinterest">
                 <i className="fab fa-pinterest-p" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

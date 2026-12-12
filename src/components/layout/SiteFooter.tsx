@@ -46,7 +46,7 @@ export default function SiteFooter() {
                 <p className="text">{mockData.company.description}</p>
                 <div className="social-icon d-flex align-items-center">
                   {mockData.company.socialLinks.map((socialLink) => (
-                    <a
+                    <Link
                       key={socialLink.name}
                       href={socialLink.url}
                       target="_blank"
@@ -54,7 +54,7 @@ export default function SiteFooter() {
                       aria-label={socialLink.name}
                     >
                       <i className={socialIcons[socialLink.name] ?? "fa-solid fa-link"} />
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -66,9 +66,9 @@ export default function SiteFooter() {
                 </div>
                 <div className="footer-top-items">
                   <h2>Bring authentic flavors to your table</h2>
-                  <a className="theme-btn" href={mockData.company.orderUrl} target="_blank" rel="noreferrer">
+                  <Link className="theme-btn" href={mockData.company.orderUrl} target="_blank" rel="noreferrer">
                     Order Online <i className="fa-regular fa-arrow-right" />
-                  </a>
+                  </Link>
                 </div>
                 <div className="footer-widget-area-10">
                   <div className="row g-4 justify-content-between">
@@ -100,15 +100,15 @@ export default function SiteFooter() {
                         <ul className="footer-contact">
                           <li>
                             <div className="icon"><i className="fa-regular fa-phone" /></div>
-                            <div className="content"><p><a href={`tel:${mockData.company.phone}`}>{mockData.company.phoneDisplay}</a></p></div>
+                            <div className="content"><p><Link href={`tel:${mockData.company.phone}`}>{mockData.company.phoneDisplay}</Link></p></div>
                           </li>
                           <li>
                             <div className="icon"><i className="fa-regular fa-envelope" /></div>
-                            <div className="content"><p><a href={mockData.company.website} target="_blank" rel="noreferrer">Visit our website</a></p></div>
+                            <div className="content"><p><Link href={mockData.company.website} target="_blank" rel="noreferrer">Visit our website</Link></p></div>
                           </li>
                           <li>
                             <div className="icon"><i className="fa-solid fa-utensils" /></div>
-                            <div className="content"><p><a href={mockData.company.menuUrl} target="_blank" rel="noreferrer">Official menu</a></p></div>
+                            <div className="content"><p><Link href={mockData.company.menuUrl} target="_blank" rel="noreferrer">Official menu</Link></p></div>
                           </li>
                         </ul>
                       </div>

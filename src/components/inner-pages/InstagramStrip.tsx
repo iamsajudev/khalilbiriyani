@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const photos = Array.from({ length: 9 }, (_, index) => `instagram-image-${index + 1}.jpg`);
 const groups = ["first", "second", "third"];
 
@@ -19,9 +21,9 @@ export default function InstagramStrip() {
                   alt="img"
                   className="hover-img"
                 />
-                <a href="#" className="icon" aria-label="View on Instagram">
+                <Link href="#" className="icon" aria-label="View on Instagram">
                   <img src="/assets/img/home-2/instagram.png" alt="img" />
-                </a>
+                </Link>
               </div>
             ))}
           </div>
