@@ -507,7 +507,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   const wishlisted = isWishlisted(product.id);
 
   const dishName = detail?.name?.trim() || product.name;
-  const dishSlug = detail?.slug?.trim() || String(product.slug || product.id);
+  const dishSlug = detail?.slug?.trim() || String(product.id);
   const categoryLabel =
     product.category ||
     detail?.categories
