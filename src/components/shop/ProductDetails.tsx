@@ -324,7 +324,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     setAdded(true);
     router.push(destination);
   };
-
+console.log("asdasds",product)
   return (
     <section className="shop-details-section section-padding">
       <div className="container">
@@ -491,7 +491,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                 <div className="description-items">
                   <div className="description-content">
                     <h3>{product.name}</h3>
-                    <p>{product.description}</p>
+                    <p>{product.description_html}</p>
                   </div>
                 </div>
               </div>

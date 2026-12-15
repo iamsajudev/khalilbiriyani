@@ -31,7 +31,7 @@ export default function ProductCard({
   const { addToCart, toggleWishlist, isWishlisted } = useShop();
   const [quantity, setQuantity] = useState(1);
 
-  const productHref = `/shop/${encodeURIComponent(String(product.slug || product.id))}`;
+  const productHref = `/shop/${encodeURIComponent(product.id)}`;
   const wishlisted = isWishlisted(product.id);
 
   const handleAdd = (amount = 1) => {
