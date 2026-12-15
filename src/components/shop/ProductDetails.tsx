@@ -8,11 +8,176 @@ import { formatPrice, mapApiProduct } from "./products";
 import { apiRequest, unwrapData } from "@/lib/api";
 import type { CatalogProduct } from "./products";
 
+export type ApiProductCategory = {
+  id: number | string;
+  name: string;
+  slug: string;
+};
+
+export type ApiProductVariant = {
+  id: number;
+  sku?: string | null;
+  regular_price_minor?: string | number | null;
+  sale_price_minor?: string | number | null;
+  effective_price_minor?: string | number | null;
+  weight_grams?: number | null;
+  barcode?: string | null;
+  image_media_id?: number | null;
+  image_url?: string | null;
+  in_stock?: boolean;
+  attributes?: Array<{ name?: string; value?: string }>;
+  components?: unknown[];
+};
+
+export type ApiProductImage = {
+  id?: number | string;
+  url: string;
+  alt?: string | null;
+  is_primary?: boolean;
+  sort_order?: number;
+};
+
+export type ApiProductShipping = {
+  weight_grams?: number | null;
+  length_mm?: number | null;
+  width_mm?: number | null;
+  height_mm?: number | null;
+  free_shipping?: boolean;
+};
+
+export type ApiProductSeo = {
+  meta_title?: string | null;
+  meta_description?: string | null;
+  og_title?: string | null;
+  og_description?: string | null;
+  canonical_url?: string | null;
+  robots?: string | null;
+};
+
+export type ApiProductDetail = {
+  id: number | string;
+  name: string;
+  slug?: string;
+  type?: string;
+  short_description?: string | null;
+  description_html?: string | null;
+  description?: string | null;
+  is_featured?: boolean;
+  product_template?: string | null;
+  primary_category_id?: number | null;
+  badges?: unknown[];
+  collections?: unknown[];
+  available_from?: string | null;
+  available_until?: string | null;
+  minimum_age?: number | null;
+  min_order_quantity?: number | null;
+  max_order_quantity?: number | null;
+  price_display?: string | null;
+  translations?: {
+    bn?: {
+      name?: string | null;
+      description?: string | null;
+    };
+  };
+  specifications?: Array<{ label?: string; name?: string; value?: string }>;
+  video_url?: string | null;
+  ar_asset_url?: string | null;
+  shipping?: ApiProductShipping | null;
+  alternative_products?: unknown[];
+  related_products?: unknown[];
+  brand?: { id?: number | string; name?: string; slug?: string } | null;
+  categories?: ApiProductCategory[];
+  variants?: ApiProductVariant[];
+  primary_image?: ApiProductImage | null;
+  gallery?: ApiProductImage[];
+  tags?: string[];
+};
+
+export type ApiProductDetailResponse = {
+  data?: ApiProductDetail;
+  seo?: ApiProductSeo;
+} & ApiProductDetail;
+
 const tabs = [
   { id: "description", label: "Description" },
   { id: "information", label: "Product information" },
   { id: "reviews", label: "Reviews" },
 ] as const;
+
+function sanitizeHtml(rawHtml: string): string {
+  return rawHtml
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
+    .replace(/\son\w+="[^"]*"/gi, "")
+    .replace(/\son\w+='[^']*'/gi, "");
+}
+
+function extractApiDetail(payload: unknown): {
+  detail?: ApiProductDetail;
+  seo?: ApiProductSeo;
+} {
+  const root =
+    payload && typeof payload === "object"
+      ? (payload as ApiProductDetailResponse)
+      : undefined;
+  const unwrapped = unwrapData<unknown>(payload);
+  const candidate = Array.isArray(unwrapped) ? unwrapped[0] : unwrapped;
+
+  if (candidate && typeof candidate === "object") {
+    const rec = candidate as Record<string, unknown>;
+    if (rec.data && typeof rec.data === "object") {
+      return {
+        detail: rec.data as ApiProductDetail,
+        seo: (rec.seo as ApiProductSeo | undefined) ?? root?.seo,
+      };
+    }
+    return {
+      detail: candidate as ApiProductDetail,
+      seo: (rec.seo as ApiProductSeo | undefined) ?? root?.seo,
+    };
+  }
+
+  if (root?.data && typeof root.data === "object") {
+    return { detail: root.data, seo: root.seo };
+  }
+
+  return { detail: undefined, seo: root?.seo };
+}
+
+function getGalleryImages(
+  product: CatalogProduct,
+  detail?: ApiProductDetail,
+): Array<{ url: string; alt: string }> {
+  const list: Array<{ url: string; alt: string }> = [];
+  const seen = new Set<string>();
+
+  const pushUrl = (url?: unknown, alt?: unknown) => {
+    if (typeof url !== "string") return;
+    const trimmed = url.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    list.push({
+      url: trimmed,
+      alt:
+        typeof alt === "string" && alt.trim()
+          ? alt.trim()
+          : detail?.name || product.name || "Dish image",
+    });
+  };
+
+  pushUrl(detail?.primary_image?.url, detail?.primary_image?.alt);
+  pushUrl(product.image, product.name);
+  pushUrl(product.gridImage, product.name);
+  pushUrl(product.listImage, product.name);
+
+  if (Array.isArray(detail?.gallery)) {
+    for (const item of detail.gallery) {
+      pushUrl(item?.url, item?.alt);
+    }
+  }
+
+  return list;
+}
 
 export default function ProductDetails({ productId }: { productId?: string }) {
   const { addToCart, toggleWishlist, isWishlisted } = useShop();
@@ -23,32 +188,50 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   const [added, setAdded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [selectedVariantId, setSelectedVariantId] = useState<number>();
+  const [activeImageUrl, setActiveImageUrl] = useState<string>("");
   const [productResult, setProductResult] = useState<{
     key: string;
     product?: CatalogProduct;
+    detail?: ApiProductDetail;
+    seo?: ApiProductSeo;
     error?: string;
   }>();
+
   const requestKey = productId ?? "";
   const loading = productResult?.key !== requestKey;
   const product = loading ? undefined : productResult?.product;
+  const detail = loading ? undefined : productResult?.detail;
+  const seo = loading ? undefined : productResult?.seo;
   const apiError = loading ? "" : productResult?.error ?? "";
 
   useEffect(() => {
     let cancelled = false;
+    setActiveImageUrl("");
+
     const request = productId
-      ? apiRequest<unknown>(`products/${encodeURIComponent(productId)}`)
-      : apiRequest<unknown>("products?per_page=1&include=variants");
+      ? apiRequest<ApiProductDetailResponse>(
+          `products/${encodeURIComponent(productId)}`,
+        )
+      : apiRequest<ApiProductDetailResponse>(
+          "products?per_page=1&include=variants",
+        );
+
     void request
       .then((payload) => {
         if (cancelled) return;
-        const unwrapped = unwrapData<unknown>(payload);
-        const row = Array.isArray(unwrapped) ? unwrapped[0] : unwrapped;
-        if (!row) {
+        const { detail: parsedDetail, seo: parsedSeo } =
+          extractApiDetail(payload);
+        if (!parsedDetail) {
           setProductResult({ key: requestKey });
           return;
         }
-        const mappedProduct = mapApiProduct(row);
-        setProductResult({ key: requestKey, product: mappedProduct });
+        const mappedProduct = mapApiProduct(parsedDetail);
+        setProductResult({
+          key: requestKey,
+          product: mappedProduct,
+          detail: parsedDetail,
+          seo: parsedSeo,
+        });
         setSelectedVariantId(mappedProduct.variants[0]?.id);
       })
       .catch((error: unknown) => {
@@ -62,10 +245,12 @@ export default function ProductDetails({ productId }: { productId?: string }) {
           });
         }
       });
+
     return () => {
       cancelled = true;
     };
   }, [productId, requestKey]);
+
   if (!product) {
     if (loading) {
       return (
@@ -297,20 +482,72 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     );
   }
 
+  const gallery = getGalleryImages(product, detail);
+  const currentImage =
+    activeImageUrl || gallery[0]?.url || product.gridImage || product.listImage;
+
   const selectedVariant =
     product.variants.find((variant) => variant.id === selectedVariantId) ??
     product.variants[0];
+
   const displayedProduct: CatalogProduct = selectedVariant
     ? {
-      ...product,
-      variantId: selectedVariant.id,
-      price: selectedVariant.price,
-      sku: selectedVariant.sku,
-      available: selectedVariant.inStock,
-    }
-    : product;
+        ...product,
+        variantId: selectedVariant.id,
+        price: selectedVariant.price,
+        sku: selectedVariant.sku,
+        available: selectedVariant.inStock,
+        image: currentImage,
+      }
+    : {
+        ...product,
+        image: currentImage,
+      };
+
   const wishlisted = isWishlisted(product.id);
-  const brandName = product.brandName || "Not specified";
+
+  const dishName = detail?.name?.trim() || product.name;
+  const dishSlug = detail?.slug?.trim() || String(product.slug || product.id);
+  const categoryLabel =
+    product.category ||
+    detail?.categories
+      ?.map((cat) => cat.name)
+      .filter(Boolean)
+      .join(", ") ||
+    "Menu";
+
+  const shortDesc =
+    detail?.short_description?.trim() || product.description || "";
+
+  const fullHtmlDesc =
+    detail?.description_html?.trim() ||
+    detail?.description?.trim() ||
+    shortDesc;
+
+  const brandName =
+    product.brandName || detail?.brand?.name?.trim() || "Not specified";
+
+  const minOrderQty = detail?.min_order_quantity ?? 1;
+  const maxOrderQty = detail?.max_order_quantity ?? 50;
+  const isFeatured = Boolean(detail?.is_featured);
+  const productType = detail?.type || "simple";
+  const productTemplate = detail?.product_template || "physical";
+  const priceDisplay = detail?.price_display || "standard";
+
+  const matchedRawVariant = detail?.variants?.find(
+    (v) => Number(v.id) === Number(selectedVariant?.id),
+  ) ?? detail?.variants?.[0];
+
+  const regularPriceVal = matchedRawVariant?.regular_price_minor;
+  const salePriceVal = matchedRawVariant?.sale_price_minor;
+
+  const tagsList =
+    Array.isArray(product.tags) && product.tags.length > 0
+      ? product.tags
+      : Array.isArray(detail?.tags)
+        ? detail.tags
+        : [];
+
   const handlePurchase = async (destination: "/shop-cart" | "/checkout") => {
     if (submitting) return;
     setSubmitting(true);
@@ -324,29 +561,175 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     setAdded(true);
     router.push(destination);
   };
-console.log("asdasds",product)
+
   return (
-    <section className="shop-details-section section-padding">
+    <section className="shop-details-section section-padding kbh-details-section">
+      <style jsx>{`
+        .kbh-details-section {
+          background-color: #f9f8f6;
+        }
+
+        .kbh-cat-pill {
+          display: inline-block;
+          font-size: 12px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: #e64103;
+          background: #fff3ed;
+          border: 1px solid #ffd8c4;
+          padding: 5px 12px;
+          border-radius: 999px;
+          margin-bottom: 12px;
+        }
+
+        .kbh-dish-title {
+          font-size: 32px;
+          font-weight: 800;
+          color: #111827;
+          line-height: 1.25;
+          margin: 0 0 14px;
+        }
+
+        .kbh-price-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 16px;
+          flex-wrap: wrap;
+        }
+
+        .kbh-current-price {
+          font-size: 26px;
+          font-weight: 800;
+          color: #0f8f43;
+        }
+
+        .kbh-compare-price {
+          font-size: 17px;
+          color: #9ca3af;
+          text-decoration: line-through;
+        }
+
+        .kbh-short-desc {
+          font-size: 15px;
+          line-height: 1.65;
+          color: #4b5563;
+          margin: 0 0 22px;
+        }
+
+        .kbh-gallery-thumbs {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: 14px;
+          flex-wrap: wrap;
+        }
+
+        .kbh-gallery-thumb-btn {
+          width: 72px;
+          height: 72px;
+          padding: 0;
+          border-radius: 12px;
+          border: 2px solid transparent;
+          overflow: hidden;
+          background: #ffffff;
+          cursor: pointer;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .kbh-gallery-thumb-btn.active {
+          border-color: #e64103;
+          transform: translateY(-2px);
+        }
+
+        .kbh-gallery-thumb-btn img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .kbh-rich-desc {
+          font-size: 15px;
+          line-height: 1.8;
+          color: #374151;
+        }
+
+        .kbh-rich-desc :global(p) {
+          margin-bottom: 14px;
+        }
+
+        .kbh-rich-desc :global(p:last-child) {
+          margin-bottom: 0;
+        }
+
+        .kbh-info-table {
+          background: #ffffff;
+          border-radius: 14px;
+          overflow: hidden;
+        }
+
+        .kbh-info-table td:first-child {
+          width: 220px;
+          font-weight: 700;
+          color: #111827;
+          background: #faf9f6;
+        }
+
+        .kbh-info-table td:last-child {
+          color: #374151;
+        }
+      `}</style>
+
       <div className="container">
         <div className="shop-details-wrapper">
-          <div className="row">
+          <div className="row align-items-start g-4">
             <div className="col-lg-6">
               <div className="shop-details-image">
                 <div className="shop-thumb">
-                  <img src={product.image} alt={product.name} />
+                  <img src={currentImage} alt={dishName} />
                 </div>
+                {gallery.length > 1 && (
+                  <div className="kbh-gallery-thumbs">
+                    {gallery.map((item, index) => (
+                      <button
+                        key={`${item.url}-${index}`}
+                        type="button"
+                        aria-label={`View image ${index + 1} of ${dishName}`}
+                        onClick={() => setActiveImageUrl(item.url)}
+                        className={`kbh-gallery-thumb-btn${
+                          currentImage === item.url ? " active" : ""
+                        }`}
+                      >
+                        <img src={item.url} alt={item.alt} />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
+
             <div className="col-lg-6">
               <div className="product-details-content">
-                <span className="des-sub">{product.category}</span>
-                <h2 className="pb-3 text-anim">{product.name}</h2>
-                <div className="price-list">
-                  <ul>
-                    <li>{formatPrice(displayedProduct.price)}</li>
-                  </ul>
+                <span className="kbh-cat-pill">{categoryLabel}</span>
+                <h2 className="kbh-dish-title">{dishName}</h2>
+
+                <div className="kbh-price-row">
+                  <span className="kbh-current-price">
+                    {formatPrice(displayedProduct.price)}
+                  </span>
+                  {regularPriceVal != null &&
+                    salePriceVal != null &&
+                    Number(regularPriceVal) > Number(salePriceVal) && (
+                      <span className="kbh-compare-price">
+                        ${Number(regularPriceVal).toFixed(2)}
+                      </span>
+                    )}
                 </div>
-                <p className="details-text mb-3">{product.description}</p>
+
+                {shortDesc && <p className="kbh-short-desc">{shortDesc}</p>}
+
                 {product.variants.length > 1 && (
                   <label className="d-block mb-3">
                     Choose an option
@@ -358,11 +741,20 @@ console.log("asdasds",product)
                       }
                     >
                       {product.variants.map((variant) => (
-                        <option key={variant.id} value={variant.id} disabled={!variant.inStock}>
+                        <option
+                          key={variant.id}
+                          value={variant.id}
+                          disabled={!variant.inStock}
+                        >
                           {variant.attributes
-                            .map((attribute) => `${attribute.name}: ${attribute.value}`)
+                            .map(
+                              (attribute) =>
+                                `${attribute.name}: ${attribute.value}`,
+                            )
                             .filter(Boolean)
-                            .join(", ") || variant.sku || `Option ${variant.id}`}
+                            .join(", ") ||
+                            variant.sku ||
+                            `Option ${variant.id}`}
                           {" — "}
                           {formatPrice(variant.price)}
                           {!variant.inStock ? " (Out of stock)" : ""}
@@ -371,9 +763,11 @@ console.log("asdasds",product)
                     </select>
                   </label>
                 )}
+
                 {!displayedProduct.available && (
                   <p role="status">This product is currently out of stock.</p>
                 )}
+
                 <div className="cart-quantity">
                   <p className="qty">
                     <button
@@ -381,7 +775,9 @@ console.log("asdasds",product)
                       type="button"
                       aria-label="Decrease quantity"
                       onClick={() =>
-                        setQuantity((current) => Math.max(1, current - 1))
+                        setQuantity((current) =>
+                          Math.max(minOrderQty, current - 1),
+                        )
                       }
                     >
                       −
@@ -389,14 +785,19 @@ console.log("asdasds",product)
                     <input
                       type="number"
                       name="qty"
-                      min="1"
-                      max="10"
+                      min={minOrderQty}
+                      max={maxOrderQty}
                       step="1"
                       value={quantity}
                       aria-label="Quantity"
                       onChange={(event) => {
                         const nextValue = Number(event.target.value);
-                        setQuantity(Math.min(10, Math.max(1, nextValue || 1)));
+                        setQuantity(
+                          Math.min(
+                            maxOrderQty,
+                            Math.max(minOrderQty, nextValue || minOrderQty),
+                          ),
+                        );
                       }}
                     />
                     <button
@@ -404,15 +805,20 @@ console.log("asdasds",product)
                       type="button"
                       aria-label="Increase quantity"
                       onClick={() =>
-                        setQuantity((current) => Math.min(10, current + 1))
+                        setQuantity((current) =>
+                          Math.min(maxOrderQty, current + 1),
+                        )
                       }
                     >
                       +
                     </button>
                   </p>
+
                   <button
                     type="button"
-                    className={`shop-btn theme-btn${!displayedProduct.available ? " disabled" : ""}`}
+                    className={`shop-btn theme-btn${
+                      !displayedProduct.available ? " disabled" : ""
+                    }`}
                     disabled={
                       !displayedProduct.available ||
                       !displayedProduct.variantId ||
@@ -422,6 +828,7 @@ console.log("asdasds",product)
                   >
                     {submitting ? "Adding..." : "Add to cart"}
                   </button>
+
                   <button
                     type="button"
                     className="theme-btn alt-color radius-xs"
@@ -434,6 +841,7 @@ console.log("asdasds",product)
                   >
                     Buy now
                   </button>
+
                   <div className="icon-item">
                     <button
                       type="button"
@@ -445,27 +853,34 @@ console.log("asdasds",product)
                       onClick={() => toggleWishlist(product)}
                     >
                       <i
-                        className={`far fa-heart${wishlisted ? " text-danger" : ""}`}
+                        className={`far fa-heart${
+                          wishlisted ? " text-danger" : ""
+                        }`}
                       />
                     </button>
                   </div>
                 </div>
+
                 {added && (
                   <p className="visually-hidden" role="status">
-                    Added {quantity} {product.name} to cart.
+                    Added {quantity} {dishName} to cart.
                   </p>
                 )}
-                <a
-                  href={product.officialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-btn"
-                >
-                  View on the official menu
-                </a>
+
+                {product.officialUrl && (
+                  <a
+                    href={product.officialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-btn"
+                  >
+                    View on the official menu
+                  </a>
+                )}
               </div>
             </div>
           </div>
+
           <div className="single-tab">
             <ul className="nav mb-5" role="tablist">
               {tabs.map((tab) => (
@@ -482,30 +897,49 @@ console.log("asdasds",product)
                 </li>
               ))}
             </ul>
+
             <div className="tab-content">
               <div
                 id="description"
-                className={`tab-pane fade${activeTab === "description" ? " show active" : ""}`}
+                className={`tab-pane fade${
+                  activeTab === "description" ? " show active" : ""
+                }`}
                 role="tabpanel"
               >
                 <div className="description-items">
                   <div className="description-content">
-                    <h3>{product.name}</h3>
-                    <p>{product.description_html}</p>
+                    <h3 className="mb-3">{dishName}</h3>
+                    <div
+                      className="kbh-rich-desc"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeHtml(fullHtmlDesc),
+                      }}
+                    />
                   </div>
                 </div>
               </div>
+
               <div
                 id="information"
-                className={`tab-pane fade${activeTab === "information" ? " show active" : ""}`}
+                className={`tab-pane fade${
+                  activeTab === "information" ? " show active" : ""
+                }`}
                 role="tabpanel"
               >
                 <div className="table-responsive mb-15">
-                  <table className="table table-bordered">
+                  <table className="table table-bordered kbh-info-table">
                     <tbody>
                       <tr>
+                        <td>Product ID</td>
+                        <td>{String(detail?.id ?? product.id)}</td>
+                      </tr>
+                      <tr>
+                        <td>Slug</td>
+                        <td>{dishSlug}</td>
+                      </tr>
+                      <tr>
                         <td>Category</td>
-                        <td>{product.category}</td>
+                        <td>{categoryLabel}</td>
                       </tr>
                       <tr>
                         <td>Brand</td>
@@ -516,16 +950,70 @@ console.log("asdasds",product)
                         <td>{displayedProduct.sku || "Not listed"}</td>
                       </tr>
                       <tr>
-                        <td>Tags</td>
-                        <td>{product.tags.join(", ")}</td>
+                        <td>Regular / Sale Price</td>
+                        <td>
+                          {regularPriceVal != null && salePriceVal != null
+                            ? `$${Number(regularPriceVal).toFixed(2)} / $${Number(salePriceVal).toFixed(2)}`
+                            : formatPrice(displayedProduct.price)}
+                        </td>
                       </tr>
+                      <tr>
+                        <td>Availability</td>
+                        <td>
+                          {displayedProduct.available
+                            ? "In stock"
+                            : "Out of stock"}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Order Quantity</td>
+                        <td>
+                          Min: {minOrderQty}
+                          {detail?.max_order_quantity != null
+                            ? `, Max: ${detail.max_order_quantity}`
+                            : ", Max: Unlimited"}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Product Type &amp; Template</td>
+                        <td style={{ textTransform: "capitalize" }}>
+                          {productType} / {productTemplate} ({priceDisplay})
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Featured</td>
+                        <td>
+                          {isFeatured ? "Chef's Pick / Featured" : "Standard"}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Gallery Images</td>
+                        <td>{gallery.length}</td>
+                      </tr>
+                      <tr>
+                        <td>Tags</td>
+                        <td>
+                          {tagsList.length > 0
+                            ? tagsList.join(", ")
+                            : "Not listed"}
+                        </td>
+                      </tr>
+                      {seo?.meta_description && (
+                        <tr>
+                          <td>SEO Summary</td>
+                          <td>{seo.meta_description}</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
               </div>
+
               <div
                 id="reviews"
-                className={`tab-pane fade${activeTab === "reviews" ? " show active" : ""}`}
+                className={`tab-pane fade${
+                  activeTab === "reviews" ? " show active" : ""
+                }`}
                 role="tabpanel"
               >
                 <p>No reviews have been published for this product.</p>
