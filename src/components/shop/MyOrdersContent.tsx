@@ -359,10 +359,7 @@ export default function MyOrdersContent() {
                   <span className="text-muted small d-block mb-1">Total Amount</span>
                   <strong className="text-dark">
                     {typeof selectedOrder.total_minor === "number"
-                      ? formatPrice(
-                        selectedOrder.total_minor / 100,
-                        String(selectedOrder.currency_code ?? "BDT"),
-                      )
+                      ? `$${(selectedOrder.total_minor / 100).toFixed(2)}`
                       : "—"}
                   </strong>
                 </div>
@@ -408,10 +405,7 @@ export default function MyOrdersContent() {
                         </div>
                         {typeof item.total_minor === "number" && (
                           <span className="fw-semibold text-dark">
-                            {formatPrice(
-                              item.total_minor / 100,
-                              String(selectedOrder.currency_code ?? "BDT"),
-                            )}
+                            {`$${(item.total_minor / 100).toFixed(2)}`}
                           </span>
                         )}
                       </div>
@@ -525,17 +519,11 @@ export default function MyOrdersContent() {
                         )}
                       </div>
                     </div>
-
                     {typeof order.total_minor === "number" && (
                       <div className="text-sm-end">
-                        <span className="text-muted small d-block">
-                          Order Total
-                        </span>
+                        <span className="text-muted small d-block">Order Total</span>
                         <strong className="h5 fw-bold text-dark mb-0">
-                          {formatPrice(
-                            order.total_minor / 100,
-                            String(order.currency_code ?? "BDT"),
-                          )}
+                          {`$${order.total_minor.toFixed(2)}`}
                         </strong>
                       </div>
                     )}

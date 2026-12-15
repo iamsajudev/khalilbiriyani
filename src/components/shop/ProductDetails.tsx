@@ -232,11 +232,11 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
     const request = productId
       ? apiRequest<ApiProductDetailResponse>(
-          `products/${encodeURIComponent(productId)}`,
-        )
+        `products/${encodeURIComponent(productId)}`,
+      )
       : apiRequest<ApiProductDetailResponse>(
-          "products?per_page=1&include=variants",
-        );
+        "products?per_page=1&include=variants",
+      );
 
     void request
       .then((payload) => {
@@ -811,16 +811,34 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                         type="button"
                         aria-label={`View image ${index + 1} of ${dishName}`}
                         onClick={() => setActiveImageUrl(item.url)}
-                        className={`kbh-gallery-thumb-btn${
-                          currentImage === item.url ? " active" : ""
-                        }`}
+                        className={`kbh-gallery-thumb-btn${currentImage === item.url ? " active" : ""
+                          }`}
                       >
                         <img src={item.url} alt={item.alt} />
                       </button>
                     ))}
                   </div>
                 )}
+              </div>
+            </div>
 
+            <div className="col-lg-6">
+              <div className="product-details-content">
+                <span className="kbh-cat-pill">{categoryLabel}</span>
+                <h2 className="kbh-dish-title">{dishName}</h2>
+
+                <div className="kbh-price-row">
+                  <span className="kbh-current-price">
+                    {formatUsd(effectiveUsdNum)}
+                  </span>
+                  {hasDiscount && (
+                    <span className="kbh-compare-price">
+                      {formatUsd(regularUsdNum)}
+                    </span>
+                  )}
+                </div>
+
+                {shortDesc && <p className="kbh-short-desc">{shortDesc}</p>}
                 <div className="kbh-left-meta-card">
                   <h3 className="kbh-left-meta-title">Dish Highlights</h3>
                   <div className="kbh-left-meta-grid">
@@ -857,27 +875,6 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="col-lg-6">
-              <div className="product-details-content">
-                <span className="kbh-cat-pill">{categoryLabel}</span>
-                <h2 className="kbh-dish-title">{dishName}</h2>
-
-                <div className="kbh-price-row">
-                  <span className="kbh-current-price">
-                    {formatUsd(effectiveUsdNum)}
-                  </span>
-                  {hasDiscount && (
-                    <span className="kbh-compare-price">
-                      {formatUsd(regularUsdNum)}
-                    </span>
-                  )}
-                </div>
-
-                {shortDesc && <p className="kbh-short-desc">{shortDesc}</p>}
-
                 {product.variants.length > 1 && (
                   <label className="d-block mb-3">
                     Choose an option
@@ -964,9 +961,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
                   <button
                     type="button"
-                    className={`shop-btn theme-btn${
-                      !displayedProduct.available ? " disabled" : ""
-                    }`}
+                    className={`shop-btn theme-btn${!displayedProduct.available ? " disabled" : ""
+                      }`}
                     disabled={
                       !displayedProduct.available ||
                       !displayedProduct.variantId ||
@@ -1002,9 +998,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                       onClick={handleWishlistClick}
                     >
                       <i
-                        className={`${wishlisted ? "fas" : "far"} fa-heart${
-                          wishlisted ? " text-danger" : ""
-                        }`}
+                        className={`${wishlisted ? "fas" : "far"} fa-heart${wishlisted ? " text-danger" : ""
+                          }`}
                       />
                     </button>
                   </div>
@@ -1056,9 +1051,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
             <div className="tab-content">
               <div
                 id="description"
-                className={`tab-pane fade${
-                  activeTab === "description" ? " show active" : ""
-                }`}
+                className={`tab-pane fade${activeTab === "description" ? " show active" : ""
+                  }`}
                 role="tabpanel"
               >
                 <div className="description-items">
@@ -1076,9 +1070,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
               <div
                 id="information"
-                className={`tab-pane fade${
-                  activeTab === "information" ? " show active" : ""
-                }`}
+                className={`tab-pane fade${activeTab === "information" ? " show active" : ""
+                  }`}
                 role="tabpanel"
               >
                 <div className="table-responsive mb-15">
@@ -1152,7 +1145,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                             ? tagsList.join(", ")
                             : "Not listed"}
                         </td>
-                    </tr>
+                      </tr>
                       {seo?.meta_description && (
                         <tr>
                           <td>SEO Summary</td>
@@ -1166,9 +1159,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
               <div
                 id="reviews"
-                className={`tab-pane fade${
-                  activeTab === "reviews" ? " show active" : ""
-                }`}
+                className={`tab-pane fade${activeTab === "reviews" ? " show active" : ""
+                  }`}
                 role="tabpanel"
               >
                 <p>No reviews have been published for this product.</p>

@@ -257,7 +257,7 @@ export default function DashboardContent() {
                     ? "—"
                     : formatPrice(
                       totalSpentMinor / 100,
-                      orders[0]?.currency_code ?? "BDT",
+                      orders[0]?.currency_code ?? "$",
                     )}
                 </h2>
               </div>
@@ -388,10 +388,7 @@ export default function DashboardContent() {
                         </td>
                         <td className="py-3 fw-semibold text-dark">
                           {typeof order.total_minor === "number"
-                            ? formatPrice(
-                              order.total_minor / 100,
-                              order.currency_code ?? "BDT",
-                            )
+                            ? `$${order.total_minor.toFixed(2)}`
                             : "—"}
                         </td>
                         <td className="py-3 pe-4 text-end">

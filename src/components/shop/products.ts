@@ -52,17 +52,18 @@ function record(value: unknown): Record<string, unknown> {
     : {};
 }
 
-function minorToMajor(value: unknown): number {
+function toUsdAmount(value: unknown): number {
   const amount = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(amount) ? amount / 100 : 0;
+  return Number.isFinite(amount) ? amount : 0;
 }
 
 function getVariantPrice(variant: Record<string, unknown>) {
-  return minorToMajor(
+  return toUsdAmount(
     variant.effective_price_minor ??
-      variant.sale_price_minor ??
-      variant.regular_price_minor ??
-      variant.price_minor,
+    variant.sale_price_minor ??
+    variant.regular_price_minor ??
+    variant.price_minor ??
+    variant.price,
   );
 }
 
@@ -81,20 +82,20 @@ export function mapApiProduct(
   const gallery = Array.isArray(product.gallery) ? record(product.gallery[0]) : {};
   const image = String(
     firstVariant.image_url ??
-      primaryImage.url ??
-      gallery.url ??
-      product.image_url ??
-      product.image ??
-      fallbackImage,
+    primaryImage.url ??
+    gallery.url ??
+    product.image_url ??
+    product.image ??
+    fallbackImage,
   );
   const productCategories = Array.isArray(product.categories)
     ? product.categories.map(record)
     : [];
   const categoryId = String(
     product.primary_category_id ??
-      product.category_id ??
-      productCategories[0]?.id ??
-      "",
+    product.category_id ??
+    productCategories[0]?.id ??
+    "",
   );
   const category =
     productCategories.find((item) => String(item.id) === categoryId) ??
@@ -115,12 +116,12 @@ export function mapApiProduct(
       inStock: Boolean(variant.in_stock ?? true),
       attributes: Array.isArray(variant.attributes)
         ? variant.attributes.map((attribute) => {
-            const item = record(attribute);
-            return {
-              name: String(item.name ?? item.attribute ?? ""),
-              value: String(item.value ?? item.label ?? ""),
-            };
-          })
+          const item = record(attribute);
+          return {
+            name: String(item.name ?? item.attribute ?? ""),
+            value: String(item.value ?? item.label ?? ""),
+          };
+        })
         : [],
     }));
 
@@ -131,7 +132,11 @@ export function mapApiProduct(
     name: String(product.name ?? product.title ?? "Product"),
     price:
       mappedVariants[0]?.price ??
-      minorToMajor(product.effective_price_minor ?? product.price_minor),
+      toUsdAmount(
+        product.effective_price_minor ??
+        product.price_minor ??
+        product.price,
+      ),
     image,
     gridImage: image,
     listImage: image,
@@ -159,8 +164,12 @@ export const listProducts = catalogProducts;
 export const cartSeed: Array<{ product: ShopProduct; quantity: number }> = [];
 export const wishlistSeed: ShopProduct[] = [];
 
-export const formatPrice = (price: number, currency = "BDT") =>
-  new Intl.NumberFormat("en-BD", {
+export const formatPrice = (price: number) => {
+  const safePrice = Number.isFinite(price) ? price : 0;
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency,
-  }).format(price);
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(safePrice);
+};

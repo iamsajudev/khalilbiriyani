@@ -116,11 +116,11 @@ export default function OrderSuccessContent() {
             requestError instanceof ApiError && requestError.status === 404
               ? "Your order is confirmed, but its details are not available yet. You can check your order history or try again shortly."
               : requestError instanceof ApiError &&
-                  (requestError.status >= 500 || requestError.message === "Request failed.")
+                (requestError.status >= 500 || requestError.message === "Request failed.")
                 ? "Your order is confirmed, but we could not retrieve its details right now. Check your order history or try again shortly."
-              : requestError instanceof Error
-                ? requestError.message
-                : "Your order is confirmed, but we could not load its details.",
+                : requestError instanceof Error
+                  ? requestError.message
+                  : "Your order is confirmed, but we could not load its details.",
           );
         }
       })
@@ -197,9 +197,7 @@ export default function OrderSuccessContent() {
               {typeof order.total_minor === "number" && (
                 <div>
                   <span>Order total</span>
-                  <strong>
-                    {formatPrice(order.total_minor / 100, order.currency_code ?? "BDT")}
-                  </strong>
+                  <strong>{`$${(order.total_minor / 100).toFixed(2)}`}</strong>
                 </div>
               )}
               {Array.isArray(order.items) && order.items.length > 0 && (
