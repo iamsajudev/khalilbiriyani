@@ -1,8 +1,8 @@
 export default function HowItWorksSection() {
   return (
     <section className="how-we-section-9 section-padding fix bg-white">
-      <div className="left-shape">
-        <img src="/assets/img/home-9/shape-1.png" alt="img" />
+      <div className="left-shape ">
+        <img src="/khachi-biriyani-pot.webp" width="200px" alt="img" />
       </div>
       <div className="left-shape-2">
         <img src="/assets/img/home-9/shape-2.png" alt="img" />
@@ -14,7 +14,7 @@ export default function HowItWorksSection() {
         <img src="/assets/img/home-9/shape-3.png" alt="img" />
       </div>
       <div className="right-shape-2">
-        <img src="/assets/img/home-9/shape-4.png" alt="img" />
+        <img src="/pngtree-a-plate-of-beef-or-mutton-biryani-png-image_13300374.png" width="200px" alt="img" />
       </div>
       <div className="right-shape-3 float-bob-y">
         <img src="/assets/img/home-9/shape-6.png" alt="img" />

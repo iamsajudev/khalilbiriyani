@@ -66,19 +66,232 @@ export default function ProductDetails({ productId }: { productId?: string }) {
       cancelled = true;
     };
   }, [productId, requestKey]);
-
   if (!product) {
+    if (loading) {
+      return (
+        <section className="shop-details-section section-padding kbh-details-loader-wrap">
+          <style jsx>{`
+            @keyframes kbhShimmer {
+              0% {
+                background-position: -200% 0;
+              }
+              100% {
+                background-position: 200% 0;
+              }
+            }
+
+            .kbh-skeleton-card {
+              background: #ffffff;
+              border: 1px solid #eceae4;
+              border-radius: 28px;
+              padding: 32px;
+              box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+            }
+
+            .kbh-skel {
+              background: linear-gradient(
+                90deg,
+                #f2efe9 25%,
+                #e6e1d6 50%,
+                #f2efe9 75%
+              );
+              background-size: 200% 100%;
+              animation: kbhShimmer 1.45s ease-in-out infinite;
+              border-radius: 12px;
+            }
+
+            .kbh-skel-img {
+              width: 100%;
+              min-height: 360px;
+              border-radius: 20px;
+            }
+
+            .kbh-skel-badge {
+              width: 120px;
+              height: 26px;
+              border-radius: 999px;
+              margin-bottom: 16px;
+            }
+
+            .kbh-skel-title {
+              width: 78%;
+              height: 36px;
+              margin-bottom: 16px;
+            }
+
+            .kbh-skel-price {
+              width: 130px;
+              height: 28px;
+              margin-bottom: 20px;
+            }
+
+            .kbh-skel-line {
+              width: 100%;
+              height: 15px;
+              margin-bottom: 10px;
+            }
+
+            .kbh-skel-line.short {
+              width: 68%;
+              margin-bottom: 24px;
+            }
+
+            .kbh-skel-actions {
+              display: flex;
+              align-items: center;
+              gap: 14px;
+              flex-wrap: wrap;
+              margin-top: 8px;
+            }
+
+            .kbh-skel-btn {
+              height: 46px;
+              border-radius: 999px;
+            }
+
+            .kbh-skel-btn.primary {
+              width: 150px;
+            }
+
+            .kbh-skel-btn.secondary {
+              width: 120px;
+            }
+
+            .kbh-loader-caption {
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              margin-top: 24px;
+              font-size: 13px;
+              font-weight: 600;
+              color: #6b7280;
+            }
+
+            .kbh-spinner-dot {
+              width: 16px;
+              height: 16px;
+              border-radius: 999px;
+              border: 2.5px solid rgba(230, 65, 3, 0.22);
+              border-top-color: #e64103;
+              animation: kbhSpin 0.75s linear infinite;
+            }
+
+            @keyframes kbhSpin {
+              to {
+                transform: rotate(360deg);
+              }
+            }
+
+            @media (max-width: 991px) {
+              .kbh-skeleton-card {
+                padding: 20px;
+                border-radius: 22px;
+              }
+              .kbh-skel-img {
+                min-height: 250px;
+                margin-bottom: 20px;
+              }
+            }
+          `}</style>
+
+          <div className="container">
+            <div className="kbh-skeleton-card" role="status" aria-live="polite">
+              <div className="row align-items-center g-4">
+                <div className="col-lg-6">
+                  <div className="kbh-skel kbh-skel-img" />
+                </div>
+                <div className="col-lg-6">
+                  <div className="kbh-skel kbh-skel-badge" />
+                  <div className="kbh-skel kbh-skel-title" />
+                  <div className="kbh-skel kbh-skel-price" />
+                  <div className="kbh-skel kbh-skel-line" />
+                  <div className="kbh-skel kbh-skel-line" />
+                  <div className="kbh-skel kbh-skel-line short" />
+                  <div className="kbh-skel-actions">
+                    <div className="kbh-skel kbh-skel-btn primary" />
+                    <div className="kbh-skel kbh-skel-btn secondary" />
+                  </div>
+                  <div className="kbh-loader-caption">
+                    <span className="kbh-spinner-dot" aria-hidden="true" />
+                    <span>Loading product details...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
     return (
       <section className="shop-details-section section-padding">
+        <style jsx>{`
+          .kbh-empty-state {
+            max-width: 540px;
+            margin: 0 auto;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #eceae4;
+            border-radius: 24px;
+            padding: 40px 28px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+          }
+
+          .kbh-empty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: #fff3ed;
+            color: #e64103;
+          }
+
+          .kbh-empty-icon.error {
+            background: #fef2f2;
+            color: #dc2626;
+          }
+
+          .kbh-empty-title {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+          }
+
+          .kbh-empty-text {
+            margin: 0 0 24px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #6b7280;
+          }
+        `}</style>
+
         <div className="container">
-          <p role={apiError ? "alert" : "status"}>
-            {loading
-              ? "Loading product details..."
-              : apiError || "This product is not available in the storefront catalog."}
-          </p>
-          <Link href="/shop" className="theme-btn small-btn">
-            Browse the menu
-          </Link>
+          <div className="kbh-empty-state" role={apiError ? "alert" : "status"}>
+            <div className={`kbh-empty-icon${apiError ? " error" : ""}`}>
+              <i
+                className={
+                  apiError
+                    ? "fa-solid fa-triangle-exclamation"
+                    : "fa-solid fa-utensils"
+                }
+              />
+            </div>
+            <h3 className="kbh-empty-title">
+              {apiError ? "Could not load dish" : "Dish not found"}
+            </h3>
+            <p className="kbh-empty-text">
+              {apiError ||
+                "This product is not available in the storefront catalog."}
+            </p>
+            <Link href="/shop" className="theme-btn small-btn">
+              Browse the menu
+            </Link>
+          </div>
         </div>
       </section>
     );
@@ -89,12 +302,12 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     product.variants[0];
   const displayedProduct: CatalogProduct = selectedVariant
     ? {
-        ...product,
-        variantId: selectedVariant.id,
-        price: selectedVariant.price,
-        sku: selectedVariant.sku,
-        available: selectedVariant.inStock,
-      }
+      ...product,
+      variantId: selectedVariant.id,
+      price: selectedVariant.price,
+      sku: selectedVariant.sku,
+      available: selectedVariant.inStock,
+    }
     : product;
   const wishlisted = isWishlisted(product.id);
   const brandName = product.brandName || "Not specified";

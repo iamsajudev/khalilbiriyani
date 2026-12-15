@@ -5,6 +5,7 @@ import AuthHydrator from "@/components/auth/AuthHydrator";
 import { ShopProvider } from "@/components/shop/ShopProvider";
 import mockData from "@/data/mock-data.json";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: `${mockData.company.name} | ${mockData.company.tagline}`,
@@ -87,7 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script
+        <Script
           dangerouslySetInnerHTML={{ __html: extensionAttributeCleanupScript }}
         />
         {stylesheets.map((stylesheet) => (

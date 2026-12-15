@@ -825,3 +825,12 @@
     max-width: 340px;
   }
 }
+
+.thumb{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb img{
+  width: 300px
+}

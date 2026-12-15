@@ -35,20 +35,18 @@ function NavigationLinks() {
             <li key={item.href} className="relative group">
               <Link
                 href={item.href}
-                className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${
-                  isActive
-                    ? "text-[#E64103]"
-                    : "text-gray-800 hover:text-[#E64103]"
-                }`}
+                className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${isActive
+                  ? "text-[#E64103]"
+                  : "text-gray-800 hover:text-[#E64103]"
+                  }`}
               >
                 {item.label}
               </Link>
               <span
-                className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${
-                  isActive
-                    ? "scale-x-100"
-                    : "scale-x-0 group-hover:scale-x-100"
-                }`}
+                className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${isActive
+                  ? "scale-x-100"
+                  : "scale-x-0 group-hover:scale-x-100"
+                  }`}
               />
             </li>
           );
@@ -112,11 +110,10 @@ export default function SiteHeader() {
       <Offcanvas isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <header
-        className={`site-header-root ${
-          isHome
-            ? "site-header-home"
-            : "site-header-inner-page"
-        }`}
+        className={`site-header-root ${isHome
+          ? "site-header-home"
+          : "site-header-inner-page"
+          }`}
       >
         {/* Top Bar */}
         <div className="site-header-topbar">
@@ -166,11 +163,10 @@ export default function SiteHeader() {
         {/* Main Header */}
         <div
           id="header-sticky"
-          className={`site-header-main ${
-            isHome
-              ? "site-header-main-home"
-              : "site-header-main-inner"
-          }`}
+          className={`site-header-main ${isHome
+            ? "site-header-main-home"
+            : "site-header-main-inner"
+            }`}
         >
           <div className="site-header-container">
             {authError && (
@@ -196,12 +192,10 @@ export default function SiteHeader() {
                     className="site-header-logo-image"
                   />
                 </Link>
-
-                <div className="site-header-desktop-nav">
-                  <NavigationLinks />
-                </div>
               </div>
-
+              <div className="site-header-desktop-nav">
+                <NavigationLinks />
+              </div>
               {/* Right: Actions */}
               <div className="site-header-right-actions">
                 <div className="site-header-action-icons">

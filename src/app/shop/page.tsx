@@ -9,14 +9,13 @@ type ShopPageProps = {
   searchParams: Promise<{ category?: string | string[] }>;
 };
 
-async function ShopCatalogWithCategory({
-  searchParams,
-}: ShopPageProps) {
+async function ShopCatalogWithCategory({ searchParams }: ShopPageProps) {
   const { category } = await searchParams;
   const initialCategory = Array.isArray(category) ? category[0] : category;
+
   return (
     <ShopCatalog
-      key={initialCategory ?? ""}
+      key={initialCategory ?? "all"}
       initialView="grid"
       sidebar
       initialCategory={initialCategory}
@@ -30,7 +29,9 @@ export default function ShopPage({ searchParams }: ShopPageProps) {
       <InnerPageInteractions />
       <main>
         <PageBreadcrumb title="SHOP" />
-        <Suspense fallback={<p className="section-padding text-center">Loading menu...</p>}>
+        <Suspense
+          fallback={<p className="section-padding text-center">Loading menu...</p>}
+        >
           <ShopCatalogWithCategory searchParams={searchParams} />
         </Suspense>
         <InstagramStrip />
