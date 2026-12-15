@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -103,7 +104,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <ShopProvider>
           <div className="page-wrapper">
             <AuthHydrator />
-            <SiteHeader />
+            <Suspense fallback={null}>
+              <SiteHeader />
+            </Suspense>
             {children}
           </div>
           <script
