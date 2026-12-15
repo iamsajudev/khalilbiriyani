@@ -534,7 +534,6 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   const displayedProduct: CatalogProduct = {
     ...product,
     id: product.id ?? normalizedId,
-    slug: detail?.slug?.trim() || product.slug,
     variantId: selectedVariant?.id ?? product.variantId,
     price: effectiveUsdNum,
     sku: matchedRawVariant?.sku || selectedVariant?.sku || product.sku,
@@ -545,10 +544,12 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
   const wishlisted =
     isWishlisted(product.id) ||
-    isWishlisted(normalizedId as unknown as number);
+    isWishlisted(normalizedId);
 
   const dishName = detail?.name?.trim() || product.name;
-  const dishSlug = detail?.slug?.trim() || String(product.slug || product.id);
+  const dishSlug =
+    detail?.slug?.trim() ||
+    String((product as CatalogProduct & { slug?: string }).slug || product.id);
   const categoryLabel =
     product.category ||
     detail?.categories
