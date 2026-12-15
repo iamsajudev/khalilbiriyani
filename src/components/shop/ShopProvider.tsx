@@ -99,6 +99,16 @@ function cartLinesFrom(payload: unknown): CartLine[] {
   });
 }
 
+function findCartLine(cartItems: CartLine[], itemId: string): CartLine | undefined {
+  return (
+    cartItems.find(
+      (item) =>
+        item.product.variantId !== undefined &&
+        String(item.product.variantId) === itemId,
+    ) ?? cartItems.find((item) => item.product.id === itemId)
+  );
+}
+
 function wishlistProductsFrom(payload: unknown): ShopProduct[] {
   const data = unwrapData<unknown[]>(payload);
   if (!Array.isArray(data)) return [];
@@ -256,7 +266,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
     const updateCartQuantity = (productId: string, quantity: number) =>
       runAction(async () => {
-        const line = cartItems.find((item) => item.product.id === productId);
+        const line = findCartLine(cartItems, productId);
         if (!line?.product.variantId) {
           throw new Error("The cart item has no valid product variant.");
         }
@@ -271,7 +281,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
     const removeFromCart = (productId: string) =>
       runAction(async () => {
-        const line = cartItems.find((item) => item.product.id === productId);
+        const line = findCartLine(cartItems, productId);
         if (!line?.product.variantId) {
           throw new Error("The cart item has no valid product variant.");
         }

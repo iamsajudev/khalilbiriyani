@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useShop } from "./ShopProvider";
-import { formatPrice, mapApiProduct } from "./products";
+import { mapApiProduct } from "./products";
 import { apiRequest, unwrapData } from "@/lib/api";
 import type { CatalogProduct } from "./products";
 
@@ -104,6 +104,25 @@ const tabs = [
   { id: "reviews", label: "Reviews" },
 ] as const;
 
+function parseUsdNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
+  if (typeof value === "string") {
+    const cleaned = value.replace(/[^0-9.-]/g, "");
+    if (!cleaned) return null;
+    const parsed = Number(cleaned);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+function formatUsd(value: unknown): string {
+  const num = parseUsdNumber(value);
+  if (num === null) return "$0.00";
+  return `$${num.toFixed(2)}`;
+}
+
 function sanitizeHtml(rawHtml: string): string {
   return rawHtml
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
@@ -187,6 +206,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [wishlistBusy, setWishlistBusy] = useState(false);
+  const [wishlistMessage, setWishlistMessage] = useState("");
   const [selectedVariantId, setSelectedVariantId] = useState<number>();
   const [activeImageUrl, setActiveImageUrl] = useState<string>("");
   const [productResult, setProductResult] = useState<{
@@ -207,6 +228,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   useEffect(() => {
     let cancelled = false;
     setActiveImageUrl("");
+    setWishlistMessage("");
 
     const request = productId
       ? apiRequest<ApiProductDetailResponse>(
@@ -490,24 +512,43 @@ export default function ProductDetails({ productId }: { productId?: string }) {
     product.variants.find((variant) => variant.id === selectedVariantId) ??
     product.variants[0];
 
-  const displayedProduct: CatalogProduct = selectedVariant
-    ? {
-        ...product,
-        variantId: selectedVariant.id,
-        price: selectedVariant.price,
-        sku: selectedVariant.sku,
-        available: selectedVariant.inStock,
-        image: currentImage,
-      }
-    : {
-        ...product,
-        image: currentImage,
-      };
+  const matchedRawVariant =
+    detail?.variants?.find(
+      (v) => Number(v.id) === Number(selectedVariant?.id),
+    ) ?? detail?.variants?.[0];
 
-  const wishlisted = isWishlisted(product.id);
+  const effectiveUsdNum =
+    parseUsdNumber(matchedRawVariant?.effective_price_minor) ??
+    parseUsdNumber(matchedRawVariant?.sale_price_minor) ??
+    parseUsdNumber(selectedVariant?.price) ??
+    parseUsdNumber(product.price) ??
+    0;
+
+  const regularUsdNum = parseUsdNumber(matchedRawVariant?.regular_price_minor);
+  const hasDiscount =
+    regularUsdNum !== null && regularUsdNum > effectiveUsdNum;
+
+  const normalizedId =
+    detail?.id != null ? String(detail.id) : String(product.id);
+
+  const displayedProduct: CatalogProduct = {
+    ...product,
+    id: product.id ?? normalizedId,
+    slug: detail?.slug?.trim() || product.slug,
+    variantId: selectedVariant?.id ?? product.variantId,
+    price: effectiveUsdNum,
+    sku: matchedRawVariant?.sku || selectedVariant?.sku || product.sku,
+    available:
+      matchedRawVariant?.in_stock ?? selectedVariant?.inStock ?? product.available ?? true,
+    image: currentImage,
+  };
+
+  const wishlisted =
+    isWishlisted(product.id) ||
+    isWishlisted(normalizedId as unknown as number);
 
   const dishName = detail?.name?.trim() || product.name;
-  const dishSlug = detail?.slug?.trim() || String(product.id);
+  const dishSlug = detail?.slug?.trim() || String(product.slug || product.id);
   const categoryLabel =
     product.category ||
     detail?.categories
@@ -534,19 +575,28 @@ export default function ProductDetails({ productId }: { productId?: string }) {
   const productTemplate = detail?.product_template || "physical";
   const priceDisplay = detail?.price_display || "standard";
 
-  const matchedRawVariant = detail?.variants?.find(
-    (v) => Number(v.id) === Number(selectedVariant?.id),
-  ) ?? detail?.variants?.[0];
-
-  const regularPriceVal = matchedRawVariant?.regular_price_minor;
-  const salePriceVal = matchedRawVariant?.sale_price_minor;
-
   const tagsList =
     Array.isArray(product.tags) && product.tags.length > 0
       ? product.tags
       : Array.isArray(detail?.tags)
         ? detail.tags
         : [];
+
+  const handleWishlistClick = async () => {
+    if (wishlistBusy) return;
+    setWishlistBusy(true);
+    setWishlistMessage("");
+    try {
+      await Promise.resolve(toggleWishlist(displayedProduct));
+      setWishlistMessage(
+        wishlisted ? "Removed from wishlist." : "Saved to wishlist.",
+      );
+    } catch {
+      setWishlistMessage("Could not update wishlist.");
+    } finally {
+      setWishlistBusy(false);
+    }
+  };
 
   const handlePurchase = async (destination: "/shop-cart" | "/checkout") => {
     if (submitting) return;
@@ -650,6 +700,61 @@ export default function ProductDetails({ productId }: { productId?: string }) {
           display: block;
         }
 
+        .kbh-left-meta-card {
+          margin-top: 18px;
+          background: #ffffff;
+          border: 1px solid #eceae4;
+          border-radius: 18px;
+          padding: 18px 20px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+
+        .kbh-left-meta-title {
+          font-size: 14px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: #111827;
+          margin: 0 0 12px;
+        }
+
+        .kbh-left-meta-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px 14px;
+        }
+
+        .kbh-meta-cell {
+          background: #faf9f6;
+          border: 1px solid #f0ede6;
+          border-radius: 12px;
+          padding: 10px 12px;
+        }
+
+        .kbh-meta-label {
+          display: block;
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #6b7280;
+          margin-bottom: 3px;
+        }
+
+        .kbh-meta-value {
+          display: block;
+          font-size: 13px;
+          font-weight: 700;
+          color: #111827;
+          word-break: break-word;
+        }
+
+        .kbh-wishlist-feedback {
+          margin-top: 10px;
+          font-size: 13px;
+          font-weight: 600;
+          color: #0f8f43;
+        }
+
         .kbh-rich-desc {
           font-size: 15px;
           line-height: 1.8;
@@ -680,6 +785,12 @@ export default function ProductDetails({ productId }: { productId?: string }) {
         .kbh-info-table td:last-child {
           color: #374151;
         }
+
+        @media (max-width: 575px) {
+          .kbh-left-meta-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
       `}</style>
 
       <div className="container">
@@ -690,6 +801,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                 <div className="shop-thumb">
                   <img src={currentImage} alt={dishName} />
                 </div>
+
                 {gallery.length > 1 && (
                   <div className="kbh-gallery-thumbs">
                     {gallery.map((item, index) => (
@@ -707,6 +819,43 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                     ))}
                   </div>
                 )}
+
+                <div className="kbh-left-meta-card">
+                  <h3 className="kbh-left-meta-title">Dish Highlights</h3>
+                  <div className="kbh-left-meta-grid">
+                    <div className="kbh-meta-cell">
+                      <span className="kbh-meta-label">SKU</span>
+                      <span className="kbh-meta-value">
+                        {displayedProduct.sku || "Not listed"}
+                      </span>
+                    </div>
+                    <div className="kbh-meta-cell">
+                      <span className="kbh-meta-label">Availability</span>
+                      <span
+                        className="kbh-meta-value"
+                        style={{
+                          color: displayedProduct.available
+                            ? "#0f8f43"
+                            : "#dc2626",
+                        }}
+                      >
+                        {displayedProduct.available
+                          ? "In stock"
+                          : "Out of stock"}
+                      </span>
+                    </div>
+                    <div className="kbh-meta-cell">
+                      <span className="kbh-meta-label">Category</span>
+                      <span className="kbh-meta-value">{categoryLabel}</span>
+                    </div>
+                    <div className="kbh-meta-cell">
+                      <span className="kbh-meta-label">Selection</span>
+                      <span className="kbh-meta-value">
+                        {isFeatured ? "Chef's Pick" : "Menu Dish"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -717,15 +866,13 @@ export default function ProductDetails({ productId }: { productId?: string }) {
 
                 <div className="kbh-price-row">
                   <span className="kbh-current-price">
-                    {formatPrice(displayedProduct.price)}
+                    {formatUsd(effectiveUsdNum)}
                   </span>
-                  {regularPriceVal != null &&
-                    salePriceVal != null &&
-                    Number(regularPriceVal) > Number(salePriceVal) && (
-                      <span className="kbh-compare-price">
-                        ${Number(regularPriceVal).toFixed(2)}
-                      </span>
-                    )}
+                  {hasDiscount && (
+                    <span className="kbh-compare-price">
+                      {formatUsd(regularUsdNum)}
+                    </span>
+                  )}
                 </div>
 
                 {shortDesc && <p className="kbh-short-desc">{shortDesc}</p>}
@@ -756,7 +903,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                             variant.sku ||
                             `Option ${variant.id}`}
                           {" — "}
-                          {formatPrice(variant.price)}
+                          {formatUsd(variant.price)}
                           {!variant.inStock ? " (Out of stock)" : ""}
                         </option>
                       ))}
@@ -846,20 +993,27 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                     <button
                       type="button"
                       className="icon"
+                      disabled={wishlistBusy}
                       aria-label={
                         wishlisted ? "Remove from wishlist" : "Add to wishlist"
                       }
                       aria-pressed={wishlisted}
-                      onClick={() => toggleWishlist(product)}
+                      onClick={handleWishlistClick}
                     >
                       <i
-                        className={`far fa-heart${
+                        className={`${wishlisted ? "fas" : "far"} fa-heart${
                           wishlisted ? " text-danger" : ""
                         }`}
                       />
                     </button>
                   </div>
                 </div>
+
+                {wishlistMessage && (
+                  <p className="kbh-wishlist-feedback" role="status">
+                    {wishlistMessage}
+                  </p>
+                )}
 
                 {added && (
                   <p className="visually-hidden" role="status">
@@ -952,9 +1106,9 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                       <tr>
                         <td>Regular / Sale Price</td>
                         <td>
-                          {regularPriceVal != null && salePriceVal != null
-                            ? `$${Number(regularPriceVal).toFixed(2)} / $${Number(salePriceVal).toFixed(2)}`
-                            : formatPrice(displayedProduct.price)}
+                          {regularUsdNum !== null && hasDiscount
+                            ? `${formatUsd(regularUsdNum)} / ${formatUsd(effectiveUsdNum)}`
+                            : formatUsd(effectiveUsdNum)}
                         </td>
                       </tr>
                       <tr>
@@ -997,7 +1151,7 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                             ? tagsList.join(", ")
                             : "Not listed"}
                         </td>
-                      </tr>
+                    </tr>
                       {seo?.meta_description && (
                         <tr>
                           <td>SEO Summary</td>

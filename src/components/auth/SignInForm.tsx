@@ -1,12 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState, type FormEvent } from "react";
 import PasswordField from "./PasswordField";
 import { useAuthStore } from "@/stores/auth-store";
 import { ApiError } from "@/lib/api";
 
-export default function SignInForm() {
+function getSafeRedirectPath(rawTarget: string | null): string {
+  if (!rawTarget) return "/my-account";
+  if (rawTarget.startsWith("/") && !rawTarget.startsWith("//")) {
+    return rawTarget;
+  }
+  return "/my-account";
+}
+
+function SignInFormContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -17,14 +28,23 @@ export default function SignInForm() {
     setError("");
     setSubmitting(true);
     const formData = new FormData(event.currentTarget);
+
     try {
       await signIn(
         String(formData.get("email") ?? ""),
         String(formData.get("password") ?? ""),
       );
       setSubmitted(true);
+
+      const targetPath = getSafeRedirectPath(
+        searchParams.get("next") || searchParams.get("redirect"),
+      );
+      router.replace(targetPath);
+      router.refresh();
     } catch (apiError) {
-      setError(apiError instanceof ApiError ? apiError.message : "Sign-in failed.");
+      setError(
+        apiError instanceof ApiError ? apiError.message : "Sign-in failed.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -63,8 +83,18 @@ export default function SignInForm() {
           {submitting ? "Signing in..." : "Sign In"}
         </button>
       </form>
-      {submitted && <p role="status">Signed in successfully.</p>}
+      {submitted && (
+        <p role="status">Signed in successfully. Redirecting to your account...</p>
+      )}
       {error && <p role="alert">{error}</p>}
     </>
+  );
+}
+
+export default function SignInForm() {
+  return (
+    <Suspense fallback={null}>
+      <SignInFormContent />
+    </Suspense>
   );
 }
