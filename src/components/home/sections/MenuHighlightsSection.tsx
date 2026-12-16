@@ -54,9 +54,9 @@ function MenuProductCard({ product, index = 0 }: CardProps) {
             <img src={imageSrc} alt={name} className="w-100 d-block" />
 
 
-            <Link href="/wishlist" className="popular-tag">
+            <div className="popular-tag">
               <i className="fa-solid fa-bolt" /> {categoryLabel}
-            </Link>
+            </div>
 
             <button
               type="button"
@@ -173,6 +173,7 @@ export default function MenuHighlightsSection() {
           background-color: #f9f8f6;
           position: relative;
           overflow: hidden;
+          margin-top: -5px;
         }
 
         .kbh-menu-eyebrow {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { useShop } from "./ShopProvider";
 import { formatPrice, type CatalogProduct } from "./products";
 
@@ -39,6 +39,18 @@ export default function ProductCard({
       { ...product, image: list ? product.listImage : product.gridImage },
       amount,
     );
+  };
+
+  const handleWishlistClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleWishlist(product);
+  };
+
+  const handleCartClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    handleAdd();
   };
 
   if (list) {
@@ -318,10 +330,32 @@ export default function ProductCard({
           position: absolute;
           top: 16px;
           right: 16px;
-          z-index: 3;
+          z-index: 4;
           display: flex;
           flex-direction: column;
           gap: 8px;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-6px);
+          pointer-events: none;
+          transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        }
+
+        .kbh-pcard-grid:hover .kbh-pcard-actions,
+        .kbh-pcard-grid:focus-within .kbh-pcard-actions {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        @media (hover: none) {
+          .kbh-pcard-actions {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
+          }
         }
 
         .kbh-circle-btn {
@@ -445,7 +479,7 @@ export default function ProductCard({
       <div className="kbh-pcard-actions">
         <button
           type="button"
-          onClick={() => toggleWishlist(product)}
+          onClick={handleWishlistClick}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           className={`kbh-circle-btn kbh-wish-circle${wishlisted ? " active" : ""}`}
         >
@@ -457,7 +491,7 @@ export default function ProductCard({
 
         <button
           type="button"
-          onClick={() => handleAdd()}
+          onClick={handleCartClick}
           disabled={!product.available}
           aria-label={`Add ${product.name} to cart`}
           className="kbh-circle-btn kbh-cart-circle"
@@ -466,23 +500,42 @@ export default function ProductCard({
         </button>
       </div>
 
-      <div className="kbh-pcard-thumb">
-        <Link href={productHref} style={{ display: "block", width: "100%", height: "100%" }}>
-          <img src={product.gridImage} alt={product.name} />
-        </Link>
-      </div>
-
-      <div className="kbh-pcard-content">
-        <h2 className="kbh-pcard-title" title={product.name}>
-          <Link href={productHref}>{product.name}</Link>
-        </h2>
-
-        <p className="kbh-pcard-desc">{product.description}</p>
-
-        <div className="kbh-pcard-price-wrap">
-          <span className="kbh-pcard-price">{formatPrice(product.price)}</span>
+      <Link
+        href={productHref}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          textDecoration: "none",
+          color: "inherit",
+        }}
+      >
+        <div className="kbh-pcard-thumb">
+          <img
+            src={product.gridImage}
+            alt={product.name}
+            className="kbh-pcard-img"
+            style={{
+              width: "100%",
+              height: "200px",
+              objectFit: "cover",
+              borderRadius: "10px",
+            }}
+          />
         </div>
-      </div>
+
+        <div className="kbh-pcard-content mt-5">
+          <h2 className="kbh-pcard-title" title={product.name}>
+            {product.name}
+          </h2>
+
+          <p className="kbh-pcard-desc">{product.description}</p>
+
+          <div className="kbh-pcard-price-wrap">
+            <span className="kbh-pcard-price">{formatPrice(product.price)}</span>
+          </div>
+        </div>
+      </Link>
     </article>
   );
 }

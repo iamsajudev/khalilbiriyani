@@ -3,12 +3,12 @@ import Link from "next/link";
 export default function CallToActionSection() {
   return (
     <section className="cta-section-9 section-padding fix">
-      <div className="top-shape">
+      {/* <div className="top-shape">
         <img src="/assets/img/home-9/cta-overlay-1.png" alt="shape" />
-      </div>
-      <div className="bottom-shape">
+      </div> */}
+      {/* <div className="bottom-shape">
         <img src="/assets/img/home-9/cta-overlay-2.png" alt="shape" />
-      </div>
+      </div> */}
       <div className="left-shape">
         <img src="/assets/img/home-9/cta-shape-1.png" alt="shape" />
       </div>

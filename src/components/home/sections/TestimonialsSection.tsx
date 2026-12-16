@@ -2,7 +2,7 @@ export default function TestimonialsSection() {
   return (
     <section className={"testimonial-section-9 fix bg-white section-padding"}>
       <div className={"shape-1 d-none d-xxl-block"}>
-        <img src={"/assets/img/home-9/testi-shape-1.png"} alt={""} />
+        <img src={"/category/Kebab-&-Grill-Photoroom.png"} className={"img-fluid"} style={{ width: "100%", height: "200px", objectFit: "cover" }} alt={""} />
       </div>
       <div className={"shape-2 d-none d-xxl-block"}>
         <img src={"/assets/img/home-9/testi-shape-2.png"} alt={""} />
@@ -11,7 +11,7 @@ export default function TestimonialsSection() {
         <img src={"/assets/img/home-9/testi-shape-3.png"} alt={""} />
       </div>
       <div className={"shape-4 d-none d-xxl-block"}>
-        <img src={"/assets/img/home-9/testi-shape-4.png"} alt={""} />
+        <img src={"/category/Mutton Rezala-Photoroom.png"} className={"img-fluid"} style={{ width: "100%", height: "200px", objectFit: "cover" }} alt={""} />
       </div>
       <div className={"shape-5 d-none d-xxl-block"}>
         <img src={"/assets/img/home-9/testi-vec-1.png"} alt={""} />

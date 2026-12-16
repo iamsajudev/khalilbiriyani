@@ -32693,20 +32693,20 @@ span {
 }
 
 .food-category-items-4 {
-  margin-top: 30px;
+  margin-top: 0px;
   background: var(--white);
-  padding: 40px 25px;
+  padding: 48px 25px 0px;
   position: relative;
   z-index: 1;
   border-radius: 20px;
-  margin-top: 30px;
+  margin-top: 0px;
 }
 
 @media (max-width: 767px) {
   .food-category-items-4 {
     max-width: 306px;
     margin: 0 auto;
-    margin-top: 30px;
+    margin-top: 0px;
   }
 }
 

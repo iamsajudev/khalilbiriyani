@@ -257,7 +257,7 @@ export default function DashboardContent() {
                     ? "—"
                     : formatPrice(
                       totalSpentMinor / 100,
-                      orders[0]?.currency_code ?? "$",
+                      orders[0]?.currency_code ?? "USD",
                     )}
                 </h2>
               </div>

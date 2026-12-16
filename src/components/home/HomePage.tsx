@@ -14,6 +14,7 @@ import NewsSection from "@/components/home/sections/NewsSection";
 import BookingSection from "@/components/home/sections/BookingSection";
 import FAQSection from "@/components/home/sections/FAQSection";
 import DeliveryFeaturesSection from "@/components/home/sections/DeliveryFeaturesSection";
+import CustomBanner from "./sections/CustomBanner";
 
 const scripts: OriginalScript[] = [
   { src: "/assets/js/jquery-3.7.1.min.js" },
@@ -39,6 +40,7 @@ export default function HomePage() {
               <CategorySection />
               <PromotionBannersSection />
               <HowItWorksSection />
+              <CustomBanner />
               <PremiumFeaturesSection />
               <MenuHighlightsSection />
               <CallToActionSection />

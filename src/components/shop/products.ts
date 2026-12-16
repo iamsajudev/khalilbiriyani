@@ -164,11 +164,11 @@ export const listProducts = catalogProducts;
 export const cartSeed: Array<{ product: ShopProduct; quantity: number }> = [];
 export const wishlistSeed: ShopProduct[] = [];
 
-export const formatPrice = (price: number) => {
+export const formatPrice = (price: number, currencyCode = "USD") => {
   const safePrice = Number.isFinite(price) ? price : 0;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: currencyCode,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(safePrice);
