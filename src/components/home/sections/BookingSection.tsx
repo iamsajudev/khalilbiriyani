@@ -1,8 +1,8 @@
 "use client";
 
+import { SiteInformationResponse } from "@/lib/site-information";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import type { SiteInformationResponse } from "@/lib/siteinformation";
 
 type SiteSettings = SiteInformationResponse["settings"];
 
