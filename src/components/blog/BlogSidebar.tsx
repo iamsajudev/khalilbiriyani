@@ -72,7 +72,7 @@ export default function BlogSidebar({
         <ul className="category-list">
           {blogCategories.map(([category, count]) => (
             <li key={category}>
-              <a
+              <Link
                 href="#news-posts"
                 aria-current={filters.category === category ? "true" : undefined}
                 onClick={(event) => {
@@ -85,7 +85,7 @@ export default function BlogSidebar({
                 }}
               >
                 {category}
-              </a>
+              </Link>
               <span>({count})</span>
             </li>
           ))}
@@ -122,7 +122,7 @@ export default function BlogSidebar({
         </div>
         <div className="tagcloud">
           {blogTags.map((tag) => (
-            <a
+            <Link
               href="#news-posts"
               key={tag}
               aria-current={filters.tag === tag ? "true" : undefined}
@@ -136,7 +136,7 @@ export default function BlogSidebar({
               }}
             >
               {tag}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

@@ -28,7 +28,7 @@ export default function AboutBooking() {
             events. Contact {mockData.company.name} to discuss catering.
           </p>
 
-          <a
+          <Link
             href={mockData.company.cateringUrl}
             target="_blank"
             rel="noreferrer"
@@ -36,7 +36,7 @@ export default function AboutBooking() {
           >
             View catering information
             <i className="fa-regular fa-arrow-up-right" />
-          </a>
+         </Link>
 
           <p className="relative z-10 mt-6 text-white/80 font-medium">
             Call us:{" "}

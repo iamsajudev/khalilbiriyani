@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const pages = ["01", "02", "03", "next"] as const;
@@ -13,7 +14,7 @@ export default function BlogPagination() {
       <ul>
         {pages.map((page) => (
           <li className={activePage === page ? "active" : undefined} key={page}>
-            <a
+            <Link
               className="page-numbers"
               href="#news-posts"
               aria-current={activePage === page ? "page" : undefined}
@@ -23,7 +24,7 @@ export default function BlogPagination() {
               }}
             >
               {page}
-            </a>
+            </Link>Link
           </li>
         ))}
       </ul>

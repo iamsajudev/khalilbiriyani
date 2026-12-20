@@ -154,23 +154,23 @@ export default function SiteHeader({
             <ul className="site-header-topbar-left">
               <li className="flex items-center gap-2">
                 <i className="fa-regular fa-phone" aria-hidden="true" />
-                <a
+                <Link
                   href={`tel:${phone}`}
                   className="hover:text-[#E64103] transition-colors"
                 >
                   {phoneDisplay}
-                </a>
+                </Link>
               </li>
               <li className="flex items-center gap-2">
                 <i className="fa-regular fa-utensils" aria-hidden="true" />
-                <a
+                <Link
                   href={menuUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#E64103] transition-colors"
                 >
                   {siteMotto}
-                </a>
+                </Link>
               </li>
             </ul>
 
@@ -181,14 +181,14 @@ export default function SiteHeader({
               >
                 Track Orders
               </Link>
-              <a
+              <Link
                 href={orderUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#E64103] transition-colors"
               >
                 Order Online
-              </a>
+              </Link>
             </div>
           </div>
         </div>

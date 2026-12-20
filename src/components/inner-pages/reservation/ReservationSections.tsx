@@ -52,12 +52,12 @@ export function ReservationBookingSection() {
                 Ask the restaurant about catering for family celebrations,
                 office gatherings, weddings, and special events.
               </p>
-              <a
+              <Link
                 href={`tel:${mockData.company.phone}`}
                 className="number"
               >
                 {mockData.company.phoneDisplay}
-              </a>
+              </Link>
             </div>
           </div>
           <div className="col-lg-6">
@@ -73,14 +73,14 @@ export function ReservationBookingSection() {
                 For current availability and event details, contact the
                 restaurant directly.
               </p>
-              <a
+              <Link
                 href={mockData.company.cateringUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="theme-btn"
               >
                 View official catering information
-              </a>
+              </Link>
             </div>
           </div>
         </div>

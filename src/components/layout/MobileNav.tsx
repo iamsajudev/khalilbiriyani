@@ -50,14 +50,14 @@ function MobileNavItem({
           {item.label}
         </Link>
       ) : (
-        <a
+        <Link
           href={item.href ?? "#"}
           aria-haspopup={hasChildren ? "true" : undefined}
           aria-expanded={hasChildren ? expanded : undefined}
           onClick={handleClick}
         >
           {item.label}
-        </a>
+        </Link>
       )}
       {hasChildren && (
         <>

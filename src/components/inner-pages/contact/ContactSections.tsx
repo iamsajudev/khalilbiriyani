@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import ContactForm from "../ContactForm";
 import mockData from "@/data/mock-data.json";
 
@@ -22,12 +23,12 @@ export function ContactLocationsSection() {
               </p>
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Phone</span>
-                <a
+                <Link
                   href={`tel:${mockData.company.phone}`}
                   className="kbh-contact-link"
                 >
                   {mockData.company.phoneDisplay}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -46,7 +47,7 @@ export function ContactLocationsSection() {
               </p>
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Official ordering</span>
-                <a
+                <Link
                   href={mockData.company.orderUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -57,7 +58,7 @@ export function ContactLocationsSection() {
                     className="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -76,7 +77,7 @@ export function ContactLocationsSection() {
               </p>
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Ask about your event</span>
-                <a
+                <Link
                   href={mockData.company.cateringUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -87,7 +88,7 @@ export function ContactLocationsSection() {
                     className="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -234,7 +235,7 @@ export function ContactMapFormSection() {
                 </p>
 
                 <div className="kbh-dark-highlights">
-                  <a
+                  <Link
                     href={`tel:${mockData.company.phone}`}
                     className="kbh-dark-highlight-item"
                   >
@@ -249,9 +250,9 @@ export function ContactMapFormSection() {
                         {mockData.company.phoneDisplay}
                       </strong>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
+                  <Link
                     href={mockData.company.orderUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -268,7 +269,7 @@ export function ContactMapFormSection() {
                         Order Fresh Biriyani &amp; Platters
                       </strong>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

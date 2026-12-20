@@ -154,7 +154,7 @@ export function AboutFoodMenuSection() {
                 <ul className="nav">
                   {tabs.map(({ id, label, delay }) => (
                     <li className="nav-item wow fadeInUp" data-wow-delay={delay} key={id}>
-                      <a
+                      <Link
                         href={`#${id}`}
                         className={`nav-link${activeTab === id ? " active" : ""}`}
                         role="tab"
@@ -165,7 +165,7 @@ export function AboutFoodMenuSection() {
                         }}
                       >
                         {label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

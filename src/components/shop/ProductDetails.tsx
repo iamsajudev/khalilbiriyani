@@ -7,6 +7,7 @@ import { useShop } from "./ShopProvider";
 import { mapApiProduct } from "./products";
 import { apiRequest, unwrapData } from "@/lib/api";
 import type { CatalogProduct } from "./products";
+import OrderButtons from "./OrderButtons";
 
 export type ApiProductCategory = {
   id: number | string;
@@ -913,8 +914,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                   <p role="status">This product is currently out of stock.</p>
                 )}
 
-                <div className="cart-quantity">
-                  <p className="qty">
+                {/* Extra Details Buttons */}
+                {/* <p className="qty">
                     <button
                       className="qtyminus"
                       type="button"
@@ -1002,8 +1003,8 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                           }`}
                       />
                     </button>
-                  </div>
-                </div>
+                  </div> */}
+                <OrderButtons />
 
                 {wishlistMessage && (
                   <p className="kbh-wishlist-feedback" role="status">
@@ -1015,17 +1016,6 @@ export default function ProductDetails({ productId }: { productId?: string }) {
                   <p className="visually-hidden" role="status">
                     Added {quantity} {dishName} to cart.
                   </p>
-                )}
-
-                {product.officialUrl && (
-                  <a
-                    href={product.officialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-btn"
-                  >
-                    View on the official menu
-                  </a>
                 )}
               </div>
             </div>
@@ -1051,19 +1041,20 @@ export default function ProductDetails({ productId }: { productId?: string }) {
             <div className="tab-content">
               <div
                 id="description"
-                className={`tab-pane fade${activeTab === "description" ? " show active" : ""
-                  }`}
+                className={`tab-pane fade${activeTab === "description" ? " show active" : ""}`}
                 role="tabpanel"
               >
                 <div className="description-items">
                   <div className="description-content">
                     <h3 className="mb-3">{dishName}</h3>
-                    <div
-                      className="kbh-rich-desc"
-                      dangerouslySetInnerHTML={{
-                        __html: sanitizeHtml(fullHtmlDesc),
-                      }}
-                    />
+                    {fullHtmlDesc ? (
+                      <div
+                        className="kbh-rich-desc"
+                        dangerouslySetInnerHTML={{
+                          __html: sanitizeHtml(fullHtmlDesc),
+                        }}
+                      />
+                    ) : null}
                   </div>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import SiteFooter from "@/components/layout/SiteFooter";
 import mockData from "@/data/mock-data.json";
+import Link from "next/link";
 
 export function NewsletterSection() {
   return (
@@ -19,7 +20,7 @@ export function NewsletterSection() {
               </p>
             </div>
             <div className="content">
-              <a
+              <Link
                 href={mockData.company.cateringUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -27,7 +28,7 @@ export function NewsletterSection() {
               >
                 View catering information
                 <i className="fa-regular fa-arrow-right" />
-              </a>
+              </Link>Link
             </div>
           </div>
         </div>

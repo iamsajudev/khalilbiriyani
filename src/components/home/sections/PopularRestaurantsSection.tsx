@@ -43,14 +43,14 @@ export default function PopularRestaurantsSection() {
                   <Link href="/menu" className="theme-btn">
                     Browse menu
                   </Link>
-                  <a
+                  <Link
                     href={mockData.company.orderUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="theme-btn"
                   >
                     Order online
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div className="line-1">
