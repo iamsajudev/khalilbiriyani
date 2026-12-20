@@ -1,146 +1,225 @@
+import { SiteInformationResponse } from "@/lib/site-information";
 import Link from "next/link";
 
-export default function Footer() {
+type SiteSettings = SiteInformationResponse["settings"];
+
+function formatPhoneDisplay(rawPhone?: string | null): string {
+  if (!rawPhone) return "";
+  const digits = rawPhone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+  }
+  return rawPhone;
+}
+
+function getSocialIconClass(iconClass?: string, url = ""): string {
+  if (iconClass && iconClass.trim()) return iconClass;
+  const lower = url.toLowerCase();
+  if (lower.includes("facebook")) return "fab fa-facebook-f";
+  if (lower.includes("instagram")) return "fab fa-instagram";
+  if (lower.includes("twitter") || lower.includes("x.com")) {
+    return "fab fa-x-twitter";
+  }
+  if (lower.includes("youtube")) return "fab fa-youtube";
+  return "fa-solid fa-share-nodes";
+}
+
+export default function SiteFooter({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const companyName = settings?.website_name || "Khalil Biryani House";
+  const description =
+    settings?.footer_description ||
+    "Authentic Bangladeshi biryani and traditional Mughlai dishes prepared with fresh ingredients and signature spices.";
+
+  const logoSrc =
+    settings?.branding?.site_logo_white ||
+    settings?.branding?.site_logo_black ||
+    "/assets/img/logo/mainlogo.svg";
+
+  const phones = settings?.contact?.phones ?? [];
+  const emails = settings?.contact?.emails ?? [];
+  const addresses = settings?.contact?.addresses ?? [];
+
+  const footerSections = settings?.footer_sections ?? [];
+  const socialLinks = settings?.social_links ?? [];
+
+  const siteUrl = settings?.seo?.site_url?.replace(/\/+$/, "") || "";
+  const orderUrl = siteUrl ? `${siteUrl}/shop` : "/shop";
+  const isOrderExternal = orderUrl.startsWith("http");
+
+  const copyrightText =
+    settings?.copyright_text ||
+    `© 2026 ${companyName}. All Rights Reserved.`;
+
   return (
-    <footer className="footer-section p-relative footer-fix-padding-2 z-index-1">
-      <div className="ripple-image ripples position-absolute w-100 h-100 top-0 start-0 z-0">
-        <img src="/assets/img/home-1/footer-bg.jpg" alt="" />
-      </div>
-      <div className="footer-top-shape d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-top-shape.png" alt="" />
-      </div>
-      <div className="shape-1 float-bob-y d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-shape-1.png" alt="" />
-      </div>
-      <div className="shape-2 d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-shape-2.png" alt="" />
-      </div>
-      <div className="shape-3 d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-shape-3.png" alt="" />
-      </div>
-      <div className="shape-4 float-bob-x d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-shape-4.png" alt="" />
-      </div>
-      <div className="shape-5 float-bob-y d-none d-xl-block">
-        <img src="/assets/img/home-1/footer-shape-5.png" alt="" />
-      </div>
+    <footer className="site-footer-root bg-[#0f1712] text-white pt-16">
       <div className="container">
-        <div className="footer-top-wrapper">
-          <Link href="/" className="footer-logo">
-            <img src="/assets/img/logo/mainlogo.svg" className="w-30" alt="KhalilBiriyani" />
-          </Link>
-          <div className="content">
-            <span>NEWSLETTER</span>
-            <p>Sign up to our mailing list to benefit from new discounts and campaigns</p>
+        <div className="row g-4 pb-12 border-b border-white/10">
+          {/* Brand & Order CTA */}
+          <div className="col-xl-4 col-lg-6">
+            <div className="mb-4">
+              <Link href="/" className="inline-flex items-center">
+                <img
+                  src={logoSrc}
+                  alt={companyName}
+                  className="h-12 w-auto object-contain"
+                />
+              </Link>
+            </div>
+            <p className="text-sm text-white/75 leading-relaxed mb-5">
+              {description}
+            </p>
+            <Link
+              href={orderUrl}
+              target={isOrderExternal ? "_blank" : undefined}
+              rel={isOrderExternal ? "noreferrer" : undefined}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#ffc222] px-5 py-2.5 text-sm font-bold text-[#171717] no-underline hover:bg-[#f5b614] transition-colors"
+            >
+              <span>Order Online</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </Link>
           </div>
-          <form action="#">
-            <input type="text" placeholder="Enter your email" />
-            <button className="email-btn" type="submit">Subscribe</button>
-          </form>
-        </div>
-        <div className="footer-widget-wrapper">
-          <div className="row">
-            <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-              <div className="footer-widget-items">
-                <div className="widget-head">
-                  <span className="widget-title">Opening Hours</span>
-                  <div className="dashed" />
-                </div>
-                <ul className="opening-hours-list">
-                  <li>Monday : 10.00am - 05.00pm</li>
-                  <li>Tuesday : 10.20am - 05.30pm</li>
-                  <li>Wednesday : 10.30am - 05.50pm</li>
-                  <li>Thursday : 11.00am - 07.10pm</li>
-                  <li>Friday : <span>Closed</span></li>
-                </ul>
-              </div>
-            </div>
-            <div className="col-xl-3 ps-xl-5 col-lg-4 col-md-6 col-sm-6">
-              <div className="footer-widget-items">
-                <div className="widget-head">
-                  <span className="widget-title">Our Products</span>
-                  <div className="dashed" />
-                </div>
-                <ul className="list-items">
-                  {[
-                    "BBQ Pizza TinTin",
-                    "Burger Kingo",
-                    "Chicken Sandwich",
-                    "Chocolate Donuts",
-                    "BBQ Pizza TinTin",
-                    "French Fries",
-                  ].map((product, index) => (
-                    <li key={`${product}-${index}`}>
-                      <Link href="/shop">
-                        <i className="fa-solid fa-chevron-right" /> {product}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="col-xl-3 col-lg-4 col-md-6">
-              <div className="footer-widget-items">
-                <div className="widget-head">
-                  <span className="widget-title">Recent Posts</span>
-                  <div className="dashed" />
-                </div>
-                <ul className="recent-items">
-                  {[
-                    ["recent-image1.jpg", "Top Fast Food Items Everyone Loves to Eat"],
-                    ["recent-image2.jpg", "Best Street Should Try This Weekend"],
-                    ["recent-image3.jpg", "Why Fast Food Is Around the World"],
-                  ].map(([image, title]) => (
-                    <li key={image}>
-                      <div className="thumb">
-                        <img src={`/assets/img/home-1/${image}`} alt="" />
-                      </div>
-                      <div className="content">
-                        <span>12 June, 2026</span>
-                        <Link href="/news-details" className="recent-title">{title}</Link>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="col-xl-3 ps-xl-5 col-lg-4 col-md-6">
-              <div className="footer-widget-items">
-                <div className="widget-head">
-                  <span className="widget-title">Contact Us</span>
-                  <div className="dashed" />
-                </div>
-                <div className="footer-content">
-                  <p className="text">
-                    At KhalilBiriyani, we serve freshly prepared meals with care. Contact us for your order.
-                  </p>
-                  <div className="contact-items">
-                    <Link href="mailto:yordomain@gmial.com">
-                      <i className="fa-regular fa-envelope" /> yordomain@gmial.com
+
+          {/* Dynamic Footer Sections from API */}
+          {footerSections.slice(0, 2).map((section) => (
+            <div className="col-xl-2 col-lg-3 col-sm-6" key={section.title}>
+              <h3 className="text-base font-bold text-white mb-4">
+                {section.title}
+              </h3>
+              <ul className="list-unstyled space-y-2 m-0 p-0">
+                {section.links.map((link) => (
+                  <li key={`${section.title}-${link.url}-${link.title}`}>
+                    <Link
+                      href={link.url}
+                      className="text-sm text-white/75 hover:text-[#ffc222] no-underline transition-colors"
+                    >
+                      {link.title}
                     </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* Contact Column (Title + Value) */}
+          <div className="col-xl-4 col-lg-6">
+            <h3 className="text-lg font-bold text-white mb-4">Contact</h3>
+            <div className="space-y-4">
+              {phones.map((item, index) => {
+                if (!item?.phone) return null;
+                const href = item.phone.replace(/[^+\d]/g, "");
+                return (
+                  <a
+                    key={`phone-${index}`}
+                    href={`tel:${href}`}
+                    className="flex items-start gap-3 text-white no-underline group"
+                  >
+                    <span className="w-10 h-10 rounded-full border border-[#E64103] text-[#E64103] flex items-center justify-center shrink-0">
+                      <i className="fa-solid fa-phone" aria-hidden="true" />
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-semibold text-white">
+                        {item.title || "Phone"}
+                      </span>
+                      <span className="text-sm text-gray-300 group-hover:text-[#ffc222]">
+                        {formatPhoneDisplay(item.phone)}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
+
+              {emails.map((item, index) => {
+                if (!item?.email) return null;
+                return (
+                  <a
+                    key={`email-${index}`}
+                    href={`mailto:${item.email}`}
+                    className="flex items-start gap-3 text-white no-underline group"
+                  >
+                    <span className="w-10 h-10 rounded-full border border-[#E64103] text-[#E64103] flex items-center justify-center shrink-0">
+                      <i className="fa-solid fa-envelope" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-sm font-semibold text-white">
+                        {item.title || "Email"}
+                      </span>
+                      <span className="text-sm text-white/80 group-hover:text-[#ffc222] mt-1 break-all">
+                        {item.email}
+                      </span>
+                    </span>
+                  </a>
+                );
+              })}
+
+              {addresses.map((item, index) => {
+                if (!item?.address) return null;
+                return (
+                  <div
+                    key={`address-${index}`}
+                    className="flex items-start gap-3 text-white"
+                  >
+                    <span className="w-10 h-10 rounded-full border border-[#E64103] text-[#E64103] flex items-center justify-center shrink-0">
+                      <i
+                        className="fa-solid fa-location-dot"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-sm font-semibold text-white">
+                        {item.title || "Address"}
+                      </span>
+                      <span className="text-sm text-white/80 mt-1">
+                        {item.address}
+                      </span>
+                    </span>
                   </div>
-                  <div className="contact-items">
-                    <p>
-                      <i className="fa-sharp fa-regular fa-location-dot" />
-                      2702 Memory Lane Chicago, IL 60605 New York, USA
-                    </p>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <div className="container">
-          <div className="footer-bottom-wrapper">
-            <p>Copyright © 2026 All Rights Reserved.</p>
-            <div className="social-icon d-flex align-items-center">
-              <Link href="#" aria-label="Facebook"><i className="fab fa-facebook-f" /></Link>
-              <Link href="#" aria-label="Twitter"><i className="fab fa-twitter" /></Link>
-              <Link href="#" aria-label="Vimeo"><i className="fab fa-vimeo-v" /></Link>
-              <Link href="#" aria-label="Pinterest"><i className="fab fa-pinterest-p" /></Link>
-            </div>
+
+        {/* Bottom Bar */}
+        <div className="py-5 flex flex-wrap items-center justify-between gap-4 text-sm text-white/75">
+          <p className="m-0">{copyrightText}</p>
+
+          <div className="flex items-center gap-4">
+            {footerSections
+              .flatMap((section) => section.links)
+              .filter(
+                (link) =>
+                  link.url.includes("privacy") || link.url.includes("contact"),
+              )
+              .slice(0, 2)
+              .map((link) => (
+                <Link
+                  key={`bottom-${link.url}`}
+                  href={link.url}
+                  className="text-white/80 hover:text-[#ffc222] no-underline"
+                >
+                  {link.title}
+                </Link>
+              ))}
+
+            {socialLinks.map((social) => (
+              <a
+                key={social.url}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.url}
+                className="text-white/80 hover:text-[#ffc222]"
+              >
+                <i
+                  className={getSocialIconClass(social.icon_class, social.url)}
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>

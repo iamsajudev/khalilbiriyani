@@ -2,9 +2,53 @@
 
 import Link from "next/link";
 import ContactForm from "../ContactForm";
-import mockData from "@/data/mock-data.json";
+import { SiteInformationResponse } from "@/lib/site-information";
 
-export function ContactLocationsSection() {
+type SiteSettings = SiteInformationResponse["settings"];
+
+function formatPhoneDisplay(rawPhone?: string | null): string {
+  if (!rawPhone) return "";
+  const digits = rawPhone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+  }
+  return rawPhone;
+}
+
+function resolveSiteUrl(settings: SiteSettings | null | undefined, path: string): string {
+  const baseUrl = settings?.seo?.site_url?.replace(/\/+$/, "");
+  return baseUrl ? `${baseUrl}${path}` : path;
+}
+
+function getCateringUrl(settings?: SiteSettings | null): string {
+  const allLinks = [
+    ...(settings?.footer_links ?? []),
+    ...(settings?.footer_sections?.flatMap((section) => section.links) ?? []),
+  ];
+
+  const cateringLink = allLinks.find((link) =>
+    link.url.toLowerCase().includes("catering")
+  )?.url;
+
+  if (!cateringLink) return "/catering";
+  if (cateringLink.startsWith("http")) return cateringLink;
+
+  return resolveSiteUrl(settings, cateringLink);
+}
+
+export function ContactLocationsSection({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
+  const phoneHref = rawPhone.replace(/[^+\d]/g, "");
+  const phoneDisplay = formatPhoneDisplay(rawPhone);
+  const companyName = settings?.website_name || "Khalil Biryani House";
+
+  const orderUrl = resolveSiteUrl(settings, "/shop");
+  const cateringUrl = getCateringUrl(settings);
+
   return (
     <section className="kbh-contact-cards-section section-padding fix">
       <div className="container">
@@ -23,12 +67,13 @@ export function ContactLocationsSection() {
               </p>
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Phone</span>
-                <Link
-                  href={`tel:${mockData.company.phone}`}
-                  className="kbh-contact-link"
-                >
-                  {mockData.company.phoneDisplay}
-                </Link>
+                {phoneHref ? (
+                  <Link href={`tel:${phoneHref}`} className="kbh-contact-link">
+                    {phoneDisplay}
+                  </Link>
+                ) : (
+                  <span className="kbh-contact-link">Contact via form</span>
+                )}
               </div>
             </div>
           </div>
@@ -48,12 +93,12 @@ export function ContactLocationsSection() {
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Official ordering</span>
                 <Link
-                  href={mockData.company.orderUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={orderUrl}
+                  target={orderUrl.startsWith("http") ? "_blank" : undefined}
+                  rel={orderUrl.startsWith("http") ? "noreferrer" : undefined}
                   className="kbh-contact-link"
                 >
-                  <span>Visit Khalil Biryani House</span>
+                  <span>Visit {companyName}</span>
                   <i
                     className="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
@@ -78,9 +123,9 @@ export function ContactLocationsSection() {
               <div className="kbh-contact-action-box">
                 <span className="kbh-contact-label">Ask about your event</span>
                 <Link
-                  href={mockData.company.cateringUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={cateringUrl}
+                  target={cateringUrl.startsWith("http") ? "_blank" : undefined}
+                  rel={cateringUrl.startsWith("http") ? "noreferrer" : undefined}
                   className="kbh-contact-link"
                 >
                   <span>View catering information</span>
@@ -202,7 +247,22 @@ export function ContactLocationsSection() {
   );
 }
 
-export function ContactMapFormSection() {
+export function ContactMapFormSection({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const companyName = settings?.website_name || "Khalil Biryani House";
+  const description =
+    settings?.footer_description ||
+    "Authentic Bangladeshi cuisine prepared with fresh ingredients and signature spices.";
+
+  const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
+  const phoneHref = rawPhone.replace(/[^+\d]/g, "");
+  const phoneDisplay = formatPhoneDisplay(rawPhone);
+  const address = settings?.contact?.addresses?.[0]?.address ?? "";
+  const orderUrl = resolveSiteUrl(settings, "/shop");
+
   return (
     <section className="kbh-contact-main-section section-padding fix pt-0">
       <div className="container">
@@ -222,40 +282,46 @@ export function ContactMapFormSection() {
               <div className="position-relative" style={{ zIndex: 1 }}>
                 <span className="kbh-dark-badge">
                   <i className="fa-solid fa-crown me-2" aria-hidden="true" />
-                  {mockData.company.name}
+                  {companyName}
                 </span>
 
                 <h2 className="kbh-dark-heading">Get in touch</h2>
                 <div className="kbh-gold-bar" aria-hidden="true" />
 
-                <p className="kbh-dark-copy">{mockData.company.description}</p>
+                <p className="kbh-dark-copy">{description}</p>
                 <p className="kbh-dark-copy-muted">
                   Contact the restaurant directly for current hours,
                   availability, and catering questions.
+                  {address ? ` Location: ${address}.` : ""}
                 </p>
 
                 <div className="kbh-dark-highlights">
-                  <Link
-                    href={`tel:${mockData.company.phone}`}
-                    className="kbh-dark-highlight-item"
-                  >
-                    <span className="kbh-dark-highlight-icon" aria-hidden="true">
-                      <i className="fa-solid fa-phone-volume" />
-                    </span>
-                    <div className="kbh-dark-highlight-text">
-                      <span className="kbh-dark-highlight-label">
-                        Call Us Directly
+                  {phoneHref && (
+                    <Link
+                      href={`tel:${phoneHref}`}
+                      className="kbh-dark-highlight-item"
+                    >
+                      <span
+                        className="kbh-dark-highlight-icon"
+                        aria-hidden="true"
+                      >
+                        <i className="fa-solid fa-phone-volume" />
                       </span>
-                      <strong className="kbh-dark-highlight-value">
-                        {mockData.company.phoneDisplay}
-                      </strong>
-                    </div>
-                  </Link>
+                      <div className="kbh-dark-highlight-text">
+                        <span className="kbh-dark-highlight-label">
+                          Call Us Directly
+                        </span>
+                        <strong className="kbh-dark-highlight-value">
+                          {phoneDisplay}
+                        </strong>
+                      </div>
+                    </Link>
+                  )}
 
                   <Link
-                    href={mockData.company.orderUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={orderUrl}
+                    target={orderUrl.startsWith("http") ? "_blank" : undefined}
+                    rel={orderUrl.startsWith("http") ? "noreferrer" : undefined}
                     className="kbh-dark-highlight-item"
                   >
                     <span className="kbh-dark-highlight-icon" aria-hidden="true">

@@ -49,6 +49,18 @@ export interface SiteInformationResponse {
         };
         seo: {
             site_url: string | null;
+            meta_title?: string | null;
+            meta_keyword?: string | null;
+            meta_tags?: string | null;
+            meta_description?: string | null;
+            og_title?: string | null;
+            og_description?: string | null;
+            canonical_url?: string | null;
+            google_site_verification?: string | null;
+            bing_site_verification?: string | null;
+            ga4_measurement_id?: string | null;
+            google_tag_id?: string | null;
+            meta_pixel_id?: string | null;
             og_image: string | null;
         };
         social_links: SocialLinkItem[];

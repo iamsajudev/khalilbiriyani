@@ -1,10 +1,190 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { SiteInformationResponse } from "@/lib/siteinformation";
 
-export default function BookingSection() {
+type SiteSettings = SiteInformationResponse["settings"];
+
+type BusinessHourDay = {
+  start?: string | null;
+  end?: string | null;
+  closed?: string | number | boolean | null;
+};
+
+type GroupedHourRow = {
+  label: string;
+  time: string;
+  closed: boolean;
+};
+
+const SITE_INFO_ENDPOINT =
+  "https://admin.khalilbiryanijamaica.com/api/v1/site-information";
+
+const DAY_ORDER = [
+  { key: "saturday", short: "Sat", full: "Saturday" },
+  { key: "sunday", short: "Sun", full: "Sunday" },
+  { key: "monday", short: "Mon", full: "Monday" },
+  { key: "tuesday", short: "Tue", full: "Tuesday" },
+  { key: "wednesday", short: "Wed", full: "Wednesday" },
+  { key: "thursday", short: "Thu", full: "Thursday" },
+  { key: "friday", short: "Fri", full: "Friday" },
+] as const;
+
+const FALLBACK_HOURS: GroupedHourRow[] = [
+  { label: "Sat - Thu", time: "09:30 AM - 08:30 PM", closed: false },
+  { label: "Friday", time: "02:30 PM - 07:00 PM", closed: false },
+];
+
+function isClosedFlag(value: BusinessHourDay["closed"]): boolean {
+  return value === "1" || value === 1 || value === true;
+}
+
+function formatTime12h(raw?: string | null): string {
+  if (!raw) return "";
+  const [hStr, mStr = "00"] = raw.split(":");
+  const hour = Number(hStr);
+  const minute = Number(mStr);
+  if (Number.isNaN(hour) || Number.isNaN(minute)) return raw;
+
+  const period = hour >= 12 ? "PM" : "AM";
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${String(hour12).padStart(2, "0")}:${String(minute).padStart(2, "0")} ${period}`;
+}
+
+function extractBusinessHours(
+  settings?: SiteSettings | null,
+): Record<string, BusinessHourDay> | undefined {
+  if (!settings || typeof settings !== "object") return undefined;
+
+  const raw = settings as Record<string, unknown>;
+  const direct = raw.business_hours;
+  if (direct && typeof direct === "object") {
+    return direct as Record<string, BusinessHourDay>;
+  }
+
+  const nestedData = raw.data;
+  if (nestedData && typeof nestedData === "object") {
+    const nestedHours = (nestedData as Record<string, unknown>).business_hours;
+    if (nestedHours && typeof nestedHours === "object") {
+      return nestedHours as Record<string, BusinessHourDay>;
+    }
+  }
+
+  return undefined;
+}
+
+function buildServiceHours(
+  businessHours?: Record<string, BusinessHourDay> | null,
+): GroupedHourRow[] {
+  if (!businessHours || typeof businessHours !== "object") {
+    return FALLBACK_HOURS;
+  }
+
+  const normalized = DAY_ORDER.map((day) => {
+    const entry = businessHours[day.key];
+    if (!entry) {
+      return { ...day, closed: true, time: "Hours Might Differ", signature: "closed" };
+    }
+    const closed = isClosedFlag(entry.closed);
+    const start = formatTime12h(entry.start);
+    const end = formatTime12h(entry.end);
+    const time = closed || !start || !end ? "Hours Might Differ" : `${start} - ${end}`;
+    return {
+      ...day,
+      closed,
+      time,
+      signature: closed ? "closed" : `${entry.start ?? ""}|${entry.end ?? ""}`,
+    };
+  });
+
+  const hasAnyEntry = DAY_ORDER.some((d) => Boolean(businessHours[d.key]));
+  if (!hasAnyEntry) return FALLBACK_HOURS;
+
+  const groups: {
+    startIdx: number;
+    endIdx: number;
+    time: string;
+    closed: boolean;
+    signature: string;
+  }[] = [];
+
+  for (let i = 0; i < normalized.length; i += 1) {
+    const current = normalized[i];
+    const prev = groups[groups.length - 1];
+    if (prev && prev.signature === current.signature && prev.endIdx === i - 1) {
+      prev.endIdx = i;
+    } else {
+      groups.push({
+        startIdx: i,
+        endIdx: i,
+        time: current.time,
+        closed: current.closed,
+        signature: current.signature,
+      });
+    }
+  }
+
+  return groups.map((g) => {
+    const startDay = normalized[g.startIdx];
+    const endDay = normalized[g.endIdx];
+    const label =
+      g.startIdx === g.endIdx
+        ? startDay.full
+        : `${startDay.short} - ${endDay.short}`;
+
+    return {
+      label,
+      time: g.time,
+      closed: g.closed,
+    };
+  });
+}
+
+export default function BookingSection({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
   const [submitted, setSubmitted] = useState(false);
+  const [fetchedHours, setFetchedHours] = useState<
+    Record<string, BusinessHourDay> | undefined
+  >(undefined);
+
+  const propHours = useMemo(() => extractBusinessHours(settings), [settings]);
+
+  useEffect(() => {
+    if (propHours) return;
+    let active = true;
+
+    fetch(SITE_INFO_ENDPOINT, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload: unknown) => {
+        if (!active || !payload || typeof payload !== "object") return;
+        const record = payload as Record<string, unknown>;
+        const candidateSettings = (record.settings ??
+          (record.data && typeof record.data === "object"
+            ? (record.data as Record<string, unknown>).settings
+            : null)) as SiteSettings | null;
+
+        const hours = extractBusinessHours(candidateSettings);
+        if (hours) {
+          setFetchedHours(hours);
+        }
+      })
+      .catch(() => { });
+
+    return () => {
+      active = false;
+    };
+  }, [propHours]);
+
+  const effectiveHours = propHours ?? fetchedHours;
+
+  const serviceHours = useMemo(
+    () => buildServiceHours(effectiveHours),
+    [effectiveHours],
+  );
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -130,6 +310,12 @@ export default function BookingSection() {
         .kbh-hours-time {
           color: #ffffff;
           font-weight: 600;
+          text-align: right;
+        }
+
+        .kbh-hours-closed {
+          color: #fca5a5;
+          font-weight: 700;
           text-align: right;
         }
 
@@ -288,19 +474,28 @@ export default function BookingSection() {
               <h2 className="kbh-left-title">Service Hours</h2>
 
               <ul className="kbh-hours-list">
-                <li className="kbh-hours-item">
-                  <span className="kbh-hours-day">Sat - Thu</span>
-                  <span className="kbh-hours-time">09:30 AM - 08:30 PM</span>
-                </li>
-                <li className="kbh-hours-item">
-                  <span className="kbh-hours-day">Friday</span>
-                  <span className="kbh-hours-time">02:30 PM - 07:00 PM</span>
-                </li>
+                {serviceHours.map((row) => (
+                  <li key={row.label} className="kbh-hours-item">
+                    <span className="kbh-hours-day">{row.label}</span>
+                    <span
+                      className={
+                        row.closed ? "kbh-hours-closed" : "kbh-hours-time"
+                      }
+                    >
+                      {row.time}
+                    </span>
+                  </li>
+                ))}
               </ul>
 
-              <Link href="/contact" className="kbh-direction-btn">
+              <Link
+                target="_blank"
+                rel="noreferrer"
+                href="https://share.google/S6IPs5evk4Os2BFmf"
+                className="kbh-direction-btn text-danger"
+              >
                 Get Directions
-                <i className="fa-regular fa-arrow-up-right" />
+                <i className="fa-regular fa-arrow-up-right ps-1" />
               </Link>
             </div>
           </div>
@@ -316,9 +511,19 @@ export default function BookingSection() {
               <div className="kbh-success-box">
                 <i
                   className="fa-regular fa-circle-check"
-                  style={{ fontSize: "44px", marginBottom: "14px", color: "#22c55e" }}
+                  style={{
+                    fontSize: "44px",
+                    marginBottom: "14px",
+                    color: "#22c55e",
+                  }}
                 />
-                <h3 style={{ fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>
+                <h3
+                  style={{
+                    fontSize: "20px",
+                    fontWeight: 700,
+                    margin: "0 0 8px",
+                  }}
+                >
                   Booking Received!
                 </h3>
                 <p style={{ margin: 0 }}>

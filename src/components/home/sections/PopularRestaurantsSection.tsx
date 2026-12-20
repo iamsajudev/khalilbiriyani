@@ -1,10 +1,31 @@
 import Link from "next/link";
-import mockData from "@/data/mock-data.json";
 import { catalogProducts } from "@/components/shop/products";
+import { SiteInformationResponse } from "@/lib/site-information";
+
+type SiteSettings = SiteInformationResponse["settings"];
 
 const featuredDish = catalogProducts.find((product) => product.featured);
 
-export default function PopularRestaurantsSection() {
+export default function PopularRestaurantsSection({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const companyName = settings?.website_name || "Khalil Biryani House";
+  const tagline = settings?.site_motto || "Authentic Bangladeshi Cuisine";
+  const description =
+    settings?.footer_description ||
+    "Authentic Bangladeshi biryani and traditional Mughlai dishes prepared with fresh ingredients and signature spices.";
+
+  const siteUrl = settings?.seo?.site_url?.replace(/\/+$/, "") || "";
+  const orderUrl = siteUrl ? `${siteUrl}/shop` : "/shop";
+  const isExternal = orderUrl.startsWith("http");
+
+  const fallbackLogo =
+    settings?.branding?.site_logo_white ||
+    settings?.branding?.site_logo_black ||
+    "/assets/img/logo/logo-main.svg";
+
   return (
     <section className="popular-shop-section-9 section-padding fix">
       <div className="container">
@@ -13,40 +34,35 @@ export default function PopularRestaurantsSection() {
             <span>Featured</span> restaurant
           </span>
           <h2 className="tx-title">
-            Meet <span>{mockData.company.name}</span>
+            Meet <span>{companyName}</span>
           </h2>
-          <p className="mt-3">{mockData.company.description}</p>
+          <p className="mt-3">{description}</p>
         </div>
         <div className="row justify-content-center">
           <div className="col-xl-6 col-lg-8">
             <article className="popular-shop-card-items-9">
               <div className="thumb">
                 <img
-                  src={
-                    featuredDish?.image ??
-                    "/assets/img/logo/logo-main.svg"
-                  }
+                  src={featuredDish?.image ?? fallbackLogo}
                   alt={
                     featuredDish
-                      ? `${featuredDish.name} from ${mockData.company.name}`
-                      : mockData.company.name
+                      ? `${featuredDish.name} from ${companyName}`
+                      : companyName
                   }
                 />
-                <span className="popular-tag">
-                  {mockData.company.tagline}
-                </span>
+                <span className="popular-tag">{tagline}</span>
               </div>
               <div className="content">
-                <h3 className="title">{mockData.company.name}</h3>
-                <p className="text">{mockData.company.description}</p>
+                <h3 className="title">{companyName}</h3>
+                <p className="text">{description}</p>
                 <div className="price-items">
                   <Link href="/menu" className="theme-btn">
                     Browse menu
                   </Link>
                   <Link
-                    href={mockData.company.orderUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={orderUrl}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noreferrer" : undefined}
                     className="theme-btn"
                   >
                     Order online

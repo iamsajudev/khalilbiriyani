@@ -6,17 +6,12 @@ import { usePathname } from "next/navigation";
 import Offcanvas from "@/components/layout/Offcanvas";
 import { useShop } from "@/components/shop/ShopProvider";
 import { useAuthStore } from "@/stores/auth-store";
-import mockData from "@/data/mock-data.json";
+import {
+  getSiteInformation,
+  type SiteInformationResponse,
+} from "@/lib/site-information";
 
-export interface SiteHeaderSettings {
-  websiteName?: string;
-  siteMotto?: string;
-  logoBlack?: string;
-  logoWhite?: string;
-  phone?: string;
-  email?: string;
-  siteUrl?: string;
-}
+type SiteSettings = SiteInformationResponse["settings"];
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -34,8 +29,6 @@ const accountNavItems = [
   { href: "/my-account/profile", label: "Account Details", icon: "fa-user-pen" },
 ];
 
-const DEFAULT_LOGO_SRC = "/assets/img/logo/mainlogo.svg";
-
 function NavigationLinks() {
   const pathname = usePathname();
 
@@ -52,20 +45,18 @@ function NavigationLinks() {
             <li key={item.href} className="relative group">
               <Link
                 href={item.href}
-                className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${
-                  isActive
+                className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${isActive
                     ? "text-[#E64103]"
                     : "text-gray-800 hover:text-[#E64103]"
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>
               <span
-                className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${
-                  isActive
+                className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${isActive
                     ? "scale-x-100"
                     : "scale-x-0 group-hover:scale-x-100"
-                }`}
+                  }`}
               />
             </li>
           );
@@ -78,11 +69,16 @@ function NavigationLinks() {
 export default function SiteHeader({
   siteSettings,
 }: {
-  siteSettings?: SiteHeaderSettings;
+  siteSettings?: SiteSettings | SiteInformationResponse | null;
 }) {
+  const [fetchedSettings, setFetchedSettings] = useState<SiteSettings | null>(
+    null
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [authError, setAuthError] = useState("");
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { cartCount, wishlistCount } = useShop();
@@ -90,14 +86,42 @@ export default function SiteHeader({
   const signOut = useAuthStore((state) => state.signOut);
   const isHome = pathname === "/";
 
-  const brandName = siteSettings?.websiteName || mockData.company.name;
-  const siteMotto = siteSettings?.siteMotto || "Authentic Bangladeshi Cuisine";
-  const phone = siteSettings?.phone || mockData.company.phone;
-  const phoneDisplay = phone || mockData.company.phoneDisplay;
-  const menuUrl = siteSettings?.siteUrl || mockData.company.menuUrl;
-  const orderUrl = mockData.company.orderUrl;
-  const logoSrc =
-    siteSettings?.logoBlack || siteSettings?.logoWhite || DEFAULT_LOGO_SRC;
+  const propSettings: SiteSettings | null =
+    siteSettings && "settings" in siteSettings
+      ? (siteSettings as SiteInformationResponse).settings
+      : (siteSettings as SiteSettings | null | undefined) ?? null;
+
+  useEffect(() => {
+    if (propSettings?.branding) return;
+    let active = true;
+    getSiteInformation().then((res) => {
+      if (active && res?.settings) {
+        setFetchedSettings(res.settings);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [propSettings]);
+
+  const settings = propSettings ?? fetchedSettings;
+
+  const brandName = settings?.website_name ?? "";
+  const siteMotto = settings?.site_motto ?? "";
+
+  const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
+  const phoneHref = rawPhone.replace(/[^+\d]/g, "");
+
+  // ✅ BLACK LOGO FIRST for light header, fallback to white
+  const logoBlack = settings?.branding?.site_logo_black ?? "";
+  const logoWhite = settings?.branding?.site_logo_white ?? "";
+  const logoSrc = logoFailed
+    ? logoWhite || logoBlack
+    : logoBlack || logoWhite;
+
+  const siteUrl = settings?.seo?.site_url?.replace(/\/+$/, "") ?? "";
+  const menuUrl = siteUrl ? `${siteUrl}/menu` : "/menu";
+  const orderUrl = siteUrl ? `${siteUrl}/shop` : "/shop";
 
   useEffect(() => {
     const stickyHeader = document.getElementById("header-sticky");
@@ -105,7 +129,6 @@ export default function SiteHeader({
     const updateStickyHeader = () => {
       stickyHeader.classList.toggle("site-header-sticky", window.scrollY > 180);
     };
-
     updateStickyHeader();
     window.addEventListener("scroll", updateStickyHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateStickyHeader);
@@ -144,34 +167,35 @@ export default function SiteHeader({
       <Offcanvas isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <header
-        className={`site-header-root ${
-          isHome ? "site-header-home" : "site-header-inner-page"
-        }`}
+        className={`site-header-root ${isHome ? "site-header-home" : "site-header-inner-page"
+          }`}
       >
-        {/* Top Bar */}
+        {/* TOP BAR */}
         <div className="site-header-topbar">
           <div className="site-header-topbar-inner">
             <ul className="site-header-topbar-left">
-              <li className="flex items-center gap-2">
-                <i className="fa-regular fa-phone" aria-hidden="true" />
-                <Link
-                  href={`tel:${phone}`}
-                  className="hover:text-[#E64103] transition-colors"
-                >
-                  {phoneDisplay}
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <i className="fa-regular fa-utensils" aria-hidden="true" />
-                <Link
-                  href={menuUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#E64103] transition-colors"
-                >
-                  {siteMotto}
-                </Link>
-              </li>
+              {phoneHref && (
+                <li className="flex items-center gap-2">
+                  <i className="fa-regular fa-phone" aria-hidden="true" />
+                  <Link
+                    href={`tel:${phoneHref}`}
+                    className="hover:text-[#E64103] transition-colors"
+                  >
+                    {rawPhone}
+                  </Link>
+                </li>
+              )}
+              {siteMotto && (
+                <li className="flex items-center gap-2">
+                  <i className="fa-regular fa-utensils" aria-hidden="true" />
+                  <Link
+                    href={menuUrl}
+                    className="hover:text-[#E64103] transition-colors"
+                  >
+                    {siteMotto}
+                  </Link>
+                </li>
+              )}
             </ul>
 
             <div className="site-header-topbar-right">
@@ -183,8 +207,6 @@ export default function SiteHeader({
               </Link>
               <Link
                 href={orderUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="hover:text-[#E64103] transition-colors"
               >
                 Order Online
@@ -193,12 +215,11 @@ export default function SiteHeader({
           </div>
         </div>
 
-        {/* Main Header */}
+        {/* MAIN HEADER */}
         <div
           id="header-sticky"
-          className={`site-header-main ${
-            isHome ? "site-header-main-home" : "site-header-main-inner"
-          }`}
+          className={`site-header-main ${isHome ? "site-header-main-home" : "site-header-main-inner"
+            }`}
         >
           <div className="site-header-container">
             {authError && (
@@ -211,22 +232,36 @@ export default function SiteHeader({
             )}
 
             <div className="site-header-row">
-              {/* Left: Logo & Nav */}
+              {/* LOGO */}
               <div className="site-header-brand-nav">
-                <Link href="/" aria-label={brandName} className="site-header-logo">
-                  <img
-                    src={logoSrc}
-                    alt={brandName}
-                    className="site-header-logo-image"
-                  />
+                <Link
+                  href="/"
+                  aria-label={brandName}
+                  className="site-header-logo"
+                >
+                  {logoSrc ? (
+                    <img
+                      src={logoSrc}
+                      alt={brandName}
+                      className="site-header-logo-image"
+                      style={{
+                        height: "120px",
+                        width: "auto",
+                        objectFit: "contain",
+                        display: "block",
+                      }}
+                      onError={() => setLogoFailed(true)}
+                    />
+                  ) : null}
                 </Link>
               </div>
 
+              {/* NAVIGATION */}
               <div className="site-header-desktop-nav">
                 <NavigationLinks />
               </div>
 
-              {/* Right: Actions */}
+              {/* RIGHT ACTIONS */}
               <div className="site-header-right-actions">
                 <div className="site-header-action-icons">
                   {user ? (
@@ -361,16 +396,6 @@ export default function SiteHeader({
                                   lineHeight: 1.4,
                                   backgroundColor: "#ffffff",
                                 }}
-                                onMouseEnter={(e) => {
-                                  e.currentTarget.style.backgroundColor =
-                                    "#fff7ed";
-                                  e.currentTarget.style.color = "#E64103";
-                                }}
-                                onMouseLeave={(e) => {
-                                  e.currentTarget.style.backgroundColor =
-                                    "#ffffff";
-                                  e.currentTarget.style.color = "#1f2937";
-                                }}
                               >
                                 <i
                                   className={`fa-solid ${item.icon}`}
@@ -382,7 +407,7 @@ export default function SiteHeader({
                                     flexShrink: 0,
                                   }}
                                 />
-                                <div style={{ lineHeight: 1.4 }}>{item.label}</div>
+                                <div>{item.label}</div>
                               </Link>
                             ))}
                           </div>
@@ -412,13 +437,6 @@ export default function SiteHeader({
                               border: "none",
                               textAlign: "left",
                               cursor: "pointer",
-                              lineHeight: 1.4,
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = "#fef2f2";
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = "#ffffff";
                             }}
                             onClick={async () => {
                               setAuthError("");
@@ -429,7 +447,7 @@ export default function SiteHeader({
                                 setAuthError(
                                   error instanceof Error
                                     ? error.message
-                                    : "Sign-out failed.",
+                                    : "Sign-out failed."
                                 );
                               }
                             }}
@@ -444,7 +462,7 @@ export default function SiteHeader({
                                 flexShrink: 0,
                               }}
                             />
-                            <div style={{ lineHeight: 1.4 }}>Sign out</div>
+                            <div>Sign out</div>
                           </button>
                         </div>
                       )}
@@ -493,17 +511,10 @@ export default function SiteHeader({
                   </Link>
                 </div>
 
-                {/* CTA Button */}
-                <Link
-                  href="/contact"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="site-header-cta"
-                >
+                <Link href="/contact" className="site-header-cta">
                   Contact Us
                 </Link>
 
-                {/* Mobile Hamburger */}
                 <button
                   type="button"
                   className="site-header-menu-button"

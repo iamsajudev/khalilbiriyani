@@ -1,8 +1,35 @@
 import SiteFooter from "@/components/layout/SiteFooter";
-import mockData from "@/data/mock-data.json";
+import { getSiteInformation, SiteInformationResponse } from "@/lib/site-information";
+
 import Link from "next/link";
 
-export function NewsletterSection() {
+type SiteSettings = SiteInformationResponse["settings"];
+
+function getCateringUrl(settings?: SiteSettings | null): string {
+  const allLinks = [
+    ...(settings?.footer_links ?? []),
+    ...(settings?.footer_sections?.flatMap((section) => section.links) ?? []),
+  ];
+
+  const cateringLink = allLinks.find((link) =>
+    link.url.toLowerCase().includes("catering")
+  )?.url;
+
+  if (!cateringLink) return "/catering";
+  if (cateringLink.startsWith("http")) return cateringLink;
+
+  const baseUrl = settings?.seo?.site_url?.replace(/\/+$/, "");
+  return baseUrl ? `${baseUrl}${cateringLink}` : cateringLink;
+}
+
+export function NewsletterSection({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const cateringUrl = getCateringUrl(settings);
+  const isExternal = cateringUrl.startsWith("http");
+
   return (
     <section className="cta-section-4 section-padding pb-0 bg-white">
       <div className="container">
@@ -21,14 +48,14 @@ export function NewsletterSection() {
             </div>
             <div className="content">
               <Link
-                href={mockData.company.cateringUrl}
-                target="_blank"
-                rel="noreferrer"
+                href={cateringUrl}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noreferrer" : undefined}
                 className="theme-btn"
               >
                 View catering information
                 <i className="fa-regular fa-arrow-right" />
-              </Link>Link
+              </Link>
             </div>
           </div>
         </div>
@@ -37,10 +64,13 @@ export function NewsletterSection() {
   );
 }
 
-export default function InnerPageFooter() {
+export default async function InnerPageFooter() {
+  const siteInfo = await getSiteInformation();
+  const settings = siteInfo?.settings ?? null;
+
   return (
     <>
-      <NewsletterSection />
+      <NewsletterSection settings={settings} />
       <SiteFooter />
     </>
   );

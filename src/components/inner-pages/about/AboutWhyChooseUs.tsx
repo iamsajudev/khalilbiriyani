@@ -2,13 +2,38 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import mockData from "@/data/mock-data.json";
 import { apiRequest, unwrapData } from "@/lib/api";
 import { mapApiProduct, type CatalogProduct } from "@/components/shop/products";
+import { SiteInformationResponse } from "@/lib/site-information";
 
-export default function AboutWhyChooseUs() {
+type SiteSettings = SiteInformationResponse["settings"];
+
+function formatPhoneDisplay(rawPhone?: string | null): string {
+  if (!rawPhone) return "";
+  const digits = rawPhone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+  }
+  return rawPhone;
+}
+
+export default function AboutWhyChooseUs({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
   const [signatureDish, setSignatureDish] = useState<CatalogProduct>();
   const [error, setError] = useState("");
+
+  const companyName = settings?.website_name || "Khalil Biryani House";
+  const description =
+    settings?.footer_description ||
+    settings?.seo?.meta_description ||
+    `${companyName} serves authentic, rich, and aromatic Bangladeshi biryani and traditional Mughlai dishes prepared with fresh ingredients and signature spices.`;
+
+  const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
+  const phoneHref = rawPhone.replace(/[^+\d]/g, "");
+  const phoneDisplay = formatPhoneDisplay(rawPhone);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,7 +87,7 @@ export default function AboutWhyChooseUs() {
               <div className="choose-us-content">
                 <div className="section-title mb-0">
                   <span className="sub-title tz-sub-tilte tz-sub-anim tx-subTitle">
-                    About {mockData.company.name}
+                    About {companyName}
                   </span>
                   <h2 className="tx-title sec_title tz-itm-title tz-itm-anim">
                     Authentic Bangladeshi flavors, made with tradition
@@ -72,9 +97,8 @@ export default function AboutWhyChooseUs() {
                   </div>
                 </div>
                 <p className="text">
-                  {mockData.company.description} From fragrant biryani to
-                  traditional favorites, the menu brings familiar flavors to
-                  your table.
+                  {description} From fragrant biryani to traditional favorites,
+                  the menu brings familiar flavors to your table.
                 </p>
                 {error && <p role="alert">{error}</p>}
                 <div className="choose-button">
@@ -82,14 +106,14 @@ export default function AboutWhyChooseUs() {
                     Explore our menu
                     <i className="fa-regular fa-arrow-up-right" />
                   </Link>
-                  <div className="content">
-                    <span>Call about catering</span>
-                    <h3>
-                      <Link href={`tel:${mockData.company.phone}`}>
-                        {mockData.company.phoneDisplay}
-                      </Link>
-                    </h3>
-                  </div>
+                  {phoneHref && (
+                    <div className="content">
+                      <span>Call about catering</span>
+                      <h3>
+                        <Link href={`tel:${phoneHref}`}>{phoneDisplay}</Link>
+                      </h3>
+                    </div>
+                  )}
                 </div>
                 <ul className="list mt-4">
                   <li>
@@ -106,22 +130,6 @@ export default function AboutWhyChooseUs() {
           </div>
         </div>
       </div>
-      {/* <div className="marquee-section fix">
-        <div className="mycustom-marque">
-          <div className="scrolling-wrap">
-            <div className="comm">
-              <div />
-              <div className="cmn-textslide">Traditional Bangladeshi cuisine</div>
-              <div className="cmn-textslide">Warm hospitality</div>
-            </div>
-            <div className="comm">
-              <div />
-              <div className="cmn-textslide">Traditional Bangladeshi cuisine</div>
-              <div className="cmn-textslide">Warm hospitality</div>
-            </div>
-          </div>
-        </div>
-      </div> */}
     </section>
   );
 }

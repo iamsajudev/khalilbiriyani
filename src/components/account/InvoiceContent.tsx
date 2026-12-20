@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import mockData from "@/data/mock-data.json";
 import { ApiError, apiRequest, unwrapData } from "@/lib/api";
 import { formatPrice } from "@/components/shop/products";
+import { SiteInformationResponse } from "@/lib/site-information";
+
+type SiteSettings = SiteInformationResponse["settings"];
 
 type InvoiceItem = Record<string, unknown> & {
   id?: number | string;
@@ -50,16 +52,25 @@ function firstNumber(record: Record<string, unknown>, keys: string[]) {
   return undefined;
 }
 
+function formatPhoneDisplay(rawPhone?: string | null): string {
+  if (!rawPhone) return "";
+  const digits = rawPhone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+  }
+  return rawPhone;
+}
+
 function displayDate(value: unknown) {
   if (typeof value !== "string") return "—";
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? value
     : new Intl.DateTimeFormat("en-US", {
-        month: "2-digit",
-        day: "2-digit",
-        year: "numeric",
-      }).format(date);
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+    }).format(date);
 }
 
 function addressLines(value: unknown) {
@@ -81,13 +92,28 @@ function addressLines(value: unknown) {
     .map(String);
 }
 
-export default function InvoiceContent() {
+export default function InvoiceContent({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("order") ?? "";
   const [order, setOrder] = useState<InvoiceOrder>();
   const [loading, setLoading] = useState(Boolean(orderId));
   const [error, setError] = useState("");
   const [logoError, setLogoError] = useState(false);
+
+  const companyName = settings?.website_name || "Khalil Biryani House";
+  const companyTagline = settings?.site_motto || companyName;
+  const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
+  const phoneDisplay = formatPhoneDisplay(rawPhone) || rawPhone;
+  const websiteUrl =
+    settings?.seo?.site_url || "https://khalilbiryanijamaica.com";
+  const logoSrc =
+    settings?.branding?.site_logo_black ||
+    settings?.branding?.site_logo_white ||
+    "/logo-main.svg";
 
   useEffect(() => {
     if (!orderId) return;
@@ -159,10 +185,10 @@ export default function InvoiceContent() {
     : undefined;
   const shipping = order
     ? firstNumber(order, [
-        "shipping_total_minor",
-        "delivery_fee_minor",
-        "shipping_minor",
-      ])
+      "shipping_total_minor",
+      "delivery_fee_minor",
+      "shipping_minor",
+    ])
     : undefined;
   const discount = order
     ? firstNumber(order, ["discount_total_minor", "discount_minor"])
@@ -234,23 +260,21 @@ export default function InvoiceContent() {
               <div className="kbh-inv-brand-box">
                 {!logoError ? (
                   <img
-                    src="/logo-main.svg"
-                    alt={mockData.company.name}
+                    src={logoSrc}
+                    alt={companyName}
                     className="kbh-inv-logo-img"
                     onError={() => setLogoError(true)}
                   />
                 ) : (
                   <span className="kbh-inv-logo-fallback">
-                    {mockData.company.name}
+                    {companyName}
                   </span>
                 )}
               </div>
               <div className="kbh-inv-hero-divider" aria-hidden="true" />
               <div className="kbh-inv-title-block">
                 <span className="kbh-inv-title">INVOICE</span>
-                <span className="kbh-inv-subtitle">
-                  {mockData.company.tagline || mockData.company.name}
-                </span>
+                <span className="kbh-inv-subtitle">{companyTagline}</span>
               </div>
             </div>
 
@@ -384,9 +408,9 @@ export default function InvoiceContent() {
                 <div className="kbh-inv-note-box">
                   <div className="kbh-inv-note-title">Terms &amp; Conditions</div>
                   <p className="kbh-inv-note-text">
-                    Freshly prepared by {mockData.company.name}. For delivery
-                    assistance or catering inquiries, please contact us with
-                    your invoice number.
+                    Freshly prepared by {companyName}. For delivery assistance
+                    or catering inquiries, please contact us with your invoice
+                    number.
                   </p>
                 </div>
               </div>
@@ -433,16 +457,20 @@ export default function InvoiceContent() {
 
           {/* 3. Bottom Dark Contact Bar */}
           <footer className="kbh-inv-footer-bar">
-            <span>
-              <i className="fa-solid fa-phone me-2" aria-hidden="true" />
-              {mockData.company.phoneDisplay || mockData.company.phone}
-            </span>
-            <span className="kbh-inv-dot" aria-hidden="true">
-              |
-            </span>
+            {phoneDisplay && (
+              <>
+                <span>
+                  <i className="fa-solid fa-phone me-2" aria-hidden="true" />
+                  {phoneDisplay}
+                </span>
+                <span className="kbh-inv-dot" aria-hidden="true">
+                  |
+                </span>
+              </>
+            )}
             <span>
               <i className="fa-solid fa-globe me-2" aria-hidden="true" />
-              {mockData.company.website}
+              {websiteUrl}
             </span>
           </footer>
         </article>

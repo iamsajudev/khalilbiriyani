@@ -1,4 +1,7 @@
-import mockData from "@/data/mock-data.json";
+import { SiteInformationResponse } from "@/lib/site-information";
+
+
+type SiteSettings = SiteInformationResponse["settings"];
 
 const promises = [
   {
@@ -54,7 +57,13 @@ function PromiseColumn({
   );
 }
 
-export default function AboutSpecialDelivery() {
+export default function AboutSpecialDelivery({
+  settings,
+}: {
+  settings?: SiteSettings | null;
+}) {
+  const tagline = settings?.site_motto || "Authentic Bangladeshi Cuisine";
+
   return (
     <section className="special-delivery-section-3 section-padding fix">
       <div className="bg-shape">
@@ -84,7 +93,7 @@ export default function AboutSpecialDelivery() {
             Our cooking
           </span>
           <h2 className="tx-title sec_title tz-itm-title tz-itm-anim">
-            {mockData.company.tagline}
+            {tagline}
           </h2>
           <div className="sec-line mt-3">
             <img src="/assets/img/home-1/sec-line.png" alt="" />

@@ -48,76 +48,79 @@ function MenuProductCard({ product, index = 0 }: CardProps) {
       data-wow-delay={delayClass}
       style={{ visibility: "visible" }}
     >
-      <Link href={productHref} className="d-block w-100 h-100">
-        <div className="popular-shop-card-items-9 kbh-popular-card h-100">
-          <div className="thumb">
+      <div className="popular-shop-card-items-9 kbh-popular-card h-100">
+        <div className="thumb">
+          <Link href={productHref} className="d-block w-100 h-100">
             <img src={imageSrc} alt={name} className="w-100 d-block" />
+          </Link>
 
-
-            <div className="popular-tag">
-              <i className="fa-solid fa-bolt" /> {categoryLabel}
-            </div>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                setLiked((prev) => !prev);
-              }}
-              aria-label={`Save ${name} to wishlist`}
-              className="heart-tag"
-            >
-              <i className={liked ? "fa-solid fa-heart" : "fa-regular fa-heart"} />
-            </button>
+          <div className="popular-tag">
+            <i className="fa-solid fa-bolt" /> {categoryLabel}
           </div>
 
-          <div className="content">
-            <h3 className="title text-truncate" title={name}>
-              <Link href={productHref} className="d-block text-truncate">
-                {name}
-              </Link>
-            </h3>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              setLiked((prev) => !prev);
+            }}
+            aria-label={`Save ${name} to wishlist`}
+            className="heart-tag"
+          >
+            <i
+              className={
+                liked ? "fa-solid fa-heart" : "fa-regular fa-heart"
+              }
+            />
+          </button>
+        </div>
 
-            <p className="text">
-              <img src="/assets/img/home-9/location.png" alt="img" /> 167-20
-              Hillside Ave, NY
-            </p>
+        <div className="content">
+          <h3 className="title text-truncate" title={name}>
+            <Link href={productHref} className="d-block text-truncate">
+              {name}
+            </Link>
+          </h3>
 
-            <ul>
-              <li>
-                <img src="/assets/img/home-9/icon-2.png" alt="" />
-                Fresh Daily
-              </li>
-              <li>
-                <i className="fa-solid fa-star" />
-                4.8 <span>(1.5K)</span>
-              </li>
-            </ul>
+          <p className="text">
+            <img src="/assets/img/home-9/location.png" alt="img" /> 167-20
+            Hillside Ave, NY
+          </p>
 
-            <div className="price-items">
-              <div className="cont">
-                <p>PRICE</p>
-                <div className="price">${formattedPrice}</div>
-              </div>
-              <Link href={productHref} className="theme-btn">
-                Order Now
-              </Link>
+          <ul>
+            <li>
+              <img src="/assets/img/home-9/icon-2.png" alt="" />
+              Fresh Daily
+            </li>
+            <li>
+              <i className="fa-solid fa-star" />
+              4.8 <span>(1.5K)</span>
+            </li>
+          </ul>
+
+          <div className="price-items">
+            <div className="cont">
+              <p>PRICE</p>
+              <div className="price">${formattedPrice}</div>
             </div>
-
-            <Link
-              href="/cart"
-              className="cart-icon"
-              aria-label={`Add ${name} to cart`}
-            >
-              <i className="fa-sharp fa-regular fa-cart-shopping" />
+            <Link href={productHref} className="theme-btn">
+              Order Now
             </Link>
           </div>
 
-          <div className="line-1">
-            <img src="/assets/img/home-9/line-bottom.png" alt="img" />
-          </div>
+          <Link
+            href="/cart"
+            className="cart-icon"
+            aria-label={`Add ${name} to cart`}
+          >
+            <i className="fa-sharp fa-regular fa-cart-shopping" />
+          </Link>
         </div>
-      </Link>
+
+        <div className="line-1">
+          <img src="/assets/img/home-9/line-bottom.png" alt="img" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -232,7 +235,10 @@ export default function MenuHighlightsSection() {
         }
       `}</style>
 
-      <div className="container container-9 position-relative" style={{ zIndex: 2 }}>
+      <div
+        className="container container-9 position-relative"
+        style={{ zIndex: 2 }}
+      >
         <div className="text-center mb-5">
           <span className="kbh-menu-eyebrow">Storefront menu</span>
           <h2 className="kbh-menu-heading">Featured products</h2>

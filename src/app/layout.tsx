@@ -4,40 +4,52 @@ import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import AuthHydrator from "@/components/auth/AuthHydrator";
 import { ShopProvider } from "@/components/shop/ShopProvider";
-import mockData from "@/data/mock-data.json";
 import "./globals.css";
 import Script from "next/script";
+import { getSiteInformation } from "@/lib/site-information";
 
-export const metadata: Metadata = {
-  title: `${mockData.company.name} | ${mockData.company.tagline}`,
-  description: mockData.company.seoDescription,
-  keywords: [
-    "Khalil Biryani House",
-    "Bangladeshi cuisine",
-    "Biryani",
-    "Catering",
-  ],
-  openGraph: {
-    title: `${mockData.company.name} | ${mockData.company.tagline}`,
-    description: mockData.company.seoDescription,
-    type: "website",
-  },
-  icons: {
-    icon: "/assets/img/logo/favicon.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteInfo = await getSiteInformation();
+  const settings = siteInfo?.settings;
+  const seo = settings?.seo;
 
-const restaurantStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: mockData.company.name,
-  url: mockData.company.website,
-  description: mockData.company.description,
-  telephone: mockData.company.phone,
-  servesCuisine: "Bangladeshi",
-  sameAs: mockData.company.socialLinks.map((socialLink) => socialLink.url),
-  hasMenu: mockData.company.menuUrl,
-};
+  const siteName = settings?.website_name || "Khalil Biryani House";
+  const siteMotto = settings?.site_motto || "Authentic Bangladeshi Cuisine";
+  const title = seo?.meta_title || `${siteName} | ${siteMotto}`;
+  const description =
+    seo?.meta_description ||
+    settings?.footer_description ||
+    "Authentic Bangladeshi Biryani and traditional Mughlai cuisine.";
+
+  const keywords = seo?.meta_keyword
+    ? seo.meta_keyword
+      .split(",")
+      .map((k) => k.trim())
+      .filter(Boolean)
+    : ["Khalil Biryani House", "Bangladeshi cuisine", "Biryani", "Catering"];
+
+  const iconUrl =
+    settings?.branding?.site_favicon || "/assets/img/logo/favicon.svg";
+
+  return {
+    title,
+    description,
+    keywords,
+    alternates: seo?.canonical_url
+      ? { canonical: seo.canonical_url }
+      : undefined,
+    openGraph: {
+      title: seo?.og_title || title,
+      description: seo?.og_description || description,
+      type: "website",
+      url: seo?.site_url || undefined,
+      images: seo?.og_image ? [{ url: seo.og_image }] : undefined,
+    },
+    icons: {
+      icon: iconUrl,
+    },
+  };
+}
 
 const stylesheets = [
   "bootstrap.min.css",
@@ -77,19 +89,40 @@ const extensionAttributeCleanupScript = `
       subtree: true,
       attributeFilter: ATTRS,
     });
-    // Stop observing once hydration should be complete so we don't
-    // interfere with normal app behavior.
     setTimeout(function () {
       observer.disconnect();
     }, 5000);
   })();
 `;
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  const siteInfo = await getSiteInformation();
+  const settings = siteInfo?.settings;
+
+  const siteUrl = settings?.seo?.site_url?.replace(/\/+$/, "") || "";
+  const restaurantStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: settings?.website_name || "Khalil Biryani House",
+    url: siteUrl || undefined,
+    description:
+      settings?.footer_description || settings?.seo?.meta_description || undefined,
+    telephone: settings?.contact?.phones?.[0]?.phone || undefined,
+    email: settings?.contact?.emails?.[0]?.email || undefined,
+    address: settings?.contact?.addresses?.[0]?.address || undefined,
+    servesCuisine: "Bangladeshi",
+    sameAs: settings?.social_links?.map((socialLink) => socialLink.url) ?? [],
+    hasMenu: siteUrl ? `${siteUrl}/menu` : undefined,
+  };
+
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <Script
+          id="extension-attribute-cleanup"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: extensionAttributeCleanupScript }}
         />
         {stylesheets.map((stylesheet) => (
@@ -114,7 +147,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(restaurantStructuredData).replace(
                 /</g,
-                "\\u003c",
+                "\\u003c"
               ),
             }}
           />
