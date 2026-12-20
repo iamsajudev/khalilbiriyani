@@ -46,16 +46,16 @@ function NavigationLinks() {
               <Link
                 href={item.href}
                 className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${isActive
-                    ? "text-[#E64103]"
-                    : "text-gray-800 hover:text-[#E64103]"
+                  ? "text-[#E64103]"
+                  : "text-gray-800 hover:text-[#E64103]"
                   }`}
               >
                 {item.label}
               </Link>
               <span
                 className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${isActive
-                    ? "scale-x-100"
-                    : "scale-x-0 group-hover:scale-x-100"
+                  ? "scale-x-100"
+                  : "scale-x-0 group-hover:scale-x-100"
                   }`}
               />
             </li>
@@ -470,14 +470,14 @@ export default function SiteHeader({
                   ) : (
                     <Link
                       href="/sign-in"
-                      className="btn d-inline-flex align-items-center justify-content-center rounded-circle border bg-white text-dark text-decoration-none p-0 shadow-sm"
+                      className="btn d-inline-flex align-items-center justify-content-center rounded-circle   text-dark text-decoration-none p-0 "
                       style={{ width: "44px", height: "44px" }}
                       aria-label="Sign in"
                     >
                       <i
                         className="fa-regular fa-user"
                         aria-hidden="true"
-                        style={{ fontSize: "16px" }}
+                        style={{ fontSize: "18px" }}
                       />
                     </Link>
                   )}
