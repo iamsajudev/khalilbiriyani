@@ -1,4 +1,5 @@
 import mockData from "@/data/mock-data.json";
+import Link from "next/link";
 
 const features = [
   "Traditional Bangladeshi recipes",
