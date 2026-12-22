@@ -228,7 +228,7 @@ export default function SiteHeader({
       >
         {/* TOP BAR */}
         <div className="site-header-topbar">
-          <div className="site-header-topbar-inner">
+          <div className="site-header-topbar-inner container">
             <ul className="site-header-topbar-left">
               <li className="flex items-center gap-2">
                 <i className="fa-regular fa-phone" aria-hidden="true" />
@@ -239,6 +239,7 @@ export default function SiteHeader({
                   {rawPhone || "+17183743225"}
                 </Link>
               </li>
+              <span>|</span>
               <li className="flex items-center gap-2">
                 <i className="fa-regular fa-utensils" aria-hidden="true" />
                 <Link
@@ -281,7 +282,7 @@ export default function SiteHeader({
           className={`site-header-main ${isHome ? "site-header-main-home" : "site-header-main-inner"
             }`}
         >
-          <div className="site-header-container py-3">
+          <div className="site-header-container py-3 container">
             {authError && (
               <div
                 role="alert"
