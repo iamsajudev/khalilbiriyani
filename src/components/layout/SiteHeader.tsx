@@ -168,7 +168,8 @@ export default function SiteHeader({
         <div className="site-header-topbar">
           <div className="site-header-topbar-inner">
             <ul className="site-header-topbar-left">
-              {phoneHref && (
+              {/* {phoneHref && (
+              )} */}
                 <li className="flex items-center gap-2">
                   <i className="fa-regular fa-phone" aria-hidden="true" />
                   <Link
@@ -179,8 +180,6 @@ export default function SiteHeader({
                     +17183743225
                   </Link>
                 </li>
-              )}
-              {siteMotto && (
                 <li className="flex items-center gap-2">
                   <i className="fa-regular fa-utensils" aria-hidden="true" />
                   <Link
@@ -191,7 +190,8 @@ export default function SiteHeader({
                     Authentic Bangladeshi Cuisine
                   </Link>
                 </li>
-              )}
+              {/* {siteMotto && (
+              )} */}
             </ul>
 
             <div className="site-header-topbar-right">
