@@ -26,7 +26,7 @@ const cardShape = (
     />
   </svg>
 );
-const FALLBACK_IMAGE = "/catering/asdasd.jpg";
+const FALLBACK_IMAGE = "/catering/Beef Bhuna.webp";
 
 function applyImageFallback(img: HTMLImageElement) {
   if (img.dataset.fallbackApplied) return;

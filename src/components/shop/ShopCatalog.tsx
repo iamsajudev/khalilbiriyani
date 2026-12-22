@@ -16,6 +16,7 @@ import { apiRequest, unwrapData } from "@/lib/api";
 
 const ITEMS_PER_LOAD = 10;
 const API_PER_PAGE = 50;
+const DEFAULT_SORT = "price-high";
 
 const sortOptions: NiceSelectOption[] = [
   { label: "Default sorting", value: "default" },
@@ -163,7 +164,7 @@ export default function ShopCatalog({
   const [view, setView] = useState<"grid" | "list">(initialView);
   const [searchText, setSearchText] = useState("");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("default");
+  const [sort, setSort] = useState(DEFAULT_SORT);
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     initialCategory ? [initialCategory] : [],
   );
@@ -401,7 +402,7 @@ export default function ShopCatalog({
     setSelectedBrands([]);
     setPriceFilterApplied(false);
     setPriceMin(0);
-    setSort("default");
+    setSort(DEFAULT_SORT);
   };
 
   const totalMatchingCount = filteredProducts.length;
@@ -643,6 +644,7 @@ export default function ShopCatalog({
 
             <div style={{ minWidth: "160px" }}>
               <NiceSelect
+                key={sort}
                 name="shop-sort"
                 options={sortOptions}
                 defaultValue={sort}

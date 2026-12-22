@@ -35,6 +35,10 @@ export default function ProductCard({
 
   const productHref = href ?? `/shop/${encodeURIComponent(product.id)}`;
   const wishlisted = isWishlisted(product.id);
+  const imageSrc = list ? product.listImage || product.gridImage : product.gridImage;
+  const [loadedImageSrc, setLoadedImageSrc] = useState<string | null>(null);
+  const imageReady = loadedImageSrc === imageSrc;
+  const markImageLoaded = () => setLoadedImageSrc(imageSrc);
 
   const handleAdd = (amount = 1) => {
     void addToCart(
@@ -80,11 +84,32 @@ export default function ProductCard({
             overflow: hidden;
           }
           .kbh-pcard-list-thumb img {
+            position: relative;
+            z-index: 2;
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.2s ease;
+          }
+          .kbh-pcard-image-placeholder {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            background: linear-gradient(
+              100deg,
+              #eeece7 25%,
+              #f8f7f4 45%,
+              #eeece7 65%
+            );
+            background-size: 220% 100%;
+            animation: kbh-pcard-image-shimmer 1.5s ease-in-out infinite;
+          }
+          @keyframes kbh-pcard-image-shimmer {
+            to {
+              background-position: -220% 0;
+            }
           }
           .kbh-pcard-list:hover .kbh-pcard-list-thumb img {
             transform: scale(1.05);
@@ -214,10 +239,26 @@ export default function ProductCard({
         `}</style>
 
         <div className="kbh-pcard-list-thumb">
-          <Link href={productHref} style={{ display: "block", width: "100%", height: "100%" }}>
+          <span
+            className="kbh-pcard-image-placeholder"
+            aria-hidden="true"
+          />
+          <Link
+            href={productHref}
+            style={{
+              position: "relative",
+              zIndex: 2,
+              display: "block",
+              width: "100%",
+              height: "100%",
+            }}
+          >
             <img
-              src={product.listImage || product.gridImage}
+              src={imageSrc}
               alt={product.name}
+              onLoad={markImageLoaded}
+              onError={markImageLoaded}
+              style={{ opacity: imageReady ? 1 : 0 }}
             />
           </Link>
         </div>
@@ -412,11 +453,34 @@ export default function ProductCard({
         }
 
         .kbh-pcard-thumb img {
+          position: relative;
+          z-index: 2;
           width: 100%;
           height: 100%;
           object-fit: contain;
           display: block;
-          transition: transform 0.4s ease;
+          transition: transform 0.4s ease, opacity 0.2s ease;
+        }
+
+        .kbh-pcard-image-placeholder {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          border-radius: inherit;
+          background: linear-gradient(
+            100deg,
+            #eeece7 25%,
+            #f8f7f4 45%,
+            #eeece7 65%
+          );
+          background-size: 220% 100%;
+          animation: kbh-pcard-image-shimmer 1.5s ease-in-out infinite;
+        }
+
+        @keyframes kbh-pcard-image-shimmer {
+          to {
+            background-position: -220% 0;
+          }
         }
 
         .kbh-pcard-grid:hover .kbh-pcard-thumb img {
@@ -516,15 +580,22 @@ export default function ProductCard({
         }}
       >
         <div className="kbh-pcard-thumb">
+          <span
+            className="kbh-pcard-image-placeholder"
+            aria-hidden="true"
+          />
           <img
-            src={product.gridImage}
+            src={imageSrc}
             alt={product.name}
+            onLoad={markImageLoaded}
+            onError={markImageLoaded}
             className="kbh-pcard-img"
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
               borderRadius: "10px",
+              opacity: imageReady ? 1 : 0,
             }}
           />
         </div>

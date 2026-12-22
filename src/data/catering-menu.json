@@ -78,7 +78,7 @@
                         "white-rice",
                         "beef-jali-kabab"
                     ],
-                    "image_url": "/catering/asdasd.jpg",
+                    "image_url": "/catering/Beef-Curry.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-001-FT",
@@ -133,7 +133,7 @@
                         "white-rice",
                         "beef-khichuri"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Beef-Bhuna.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-002-FT",
@@ -188,7 +188,7 @@
                         "white-rice",
                         "chana-dall"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Goat-Curry.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-003-FT",
@@ -242,7 +242,7 @@
                         "polao-rice",
                         "white-rice"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Baby-Goat-Bhuna.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-004-FT",
@@ -299,7 +299,7 @@
                         "polao-rice",
                         "chicken-roast-whole-leg"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Baby-Goat-Korma.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-005-FT",
@@ -356,7 +356,7 @@
                         "polao-rice",
                         "beef-jali-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Goat-Rezala.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-006-FT",
@@ -411,7 +411,7 @@
                         "polao-rice",
                         "moog-dall"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Curry.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-007-FT",
@@ -468,7 +468,7 @@
                         "polao-rice",
                         "chicken-shami-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Korma.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-008-FT",
@@ -526,7 +526,7 @@
                         "white-rice",
                         "chicken-samosa"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Tikka-Masala.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-009-FT",
@@ -583,7 +583,7 @@
                         "polao-rice",
                         "white-rice"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Butter-Chicken.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-010-FT",
@@ -639,7 +639,7 @@
                         "polao-rice",
                         "vegetables-singara"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Mixed-Vegetables.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-011-FT",
@@ -695,7 +695,7 @@
                         "polao-rice",
                         "beef-curry"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chana-Dall.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-012-FT",
@@ -751,7 +751,7 @@
                         "polao-rice",
                         "hilsha-polao"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Moog-Dall.webp",
                     "variants": [
                         {
                             "sku": "KBJ-CUR-013-FT",
@@ -819,7 +819,7 @@
                         "chicken-roast-whole-leg",
                         "beef-bhuna"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Polao-Rice.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-001-FT",
@@ -878,7 +878,7 @@
                         "chicken-curry",
                         "chana-dall"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/White-Rice.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-002-FT",
@@ -932,7 +932,7 @@
                         "beef-jali-kabab",
                         "chicken-shami-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Goat-Biriyani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-003-FT",
@@ -988,7 +988,7 @@
                         "beef-jali-kabab",
                         "chicken-roast-whole-leg"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Baby-Goat-Kachchi-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-004-FT",
@@ -1044,7 +1044,7 @@
                         "beef-jali-kabab",
                         "chicken-shami-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Special-Beef-Kachchi-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-005-FT",
@@ -1098,7 +1098,7 @@
                         "chicken-shami-kabab",
                         "vegetables-singara"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Beef-Tehari.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-006-FT",
@@ -1152,7 +1152,7 @@
                         "chicken-shami-kabab",
                         "beef-jali-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Beef-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-007-FT",
@@ -1206,7 +1206,7 @@
                         "chicken-samosa",
                         "chicken-shami-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-008-FT",
@@ -1262,7 +1262,7 @@
                         "beef-jali-kabab",
                         "mixed-vegetables"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Roast-Polao.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-009-FT",
@@ -1318,7 +1318,7 @@
                         "chicken-roll",
                         "chicken-shis-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Tikka-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-010-FT",
@@ -1372,7 +1372,7 @@
                         "vegetables-roll",
                         "chicken-shami-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Chili-Chicken-Biryani.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-011-FT",
@@ -1429,7 +1429,7 @@
                         "moog-dall",
                         "mixed-vegetables"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Hilsha-Polao.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-012-FT",
@@ -1483,7 +1483,7 @@
                         "beef-bhuna",
                         "tuna-fish-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Beef-Khichuri.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-013-FT",
@@ -1539,7 +1539,7 @@
                         "chicken-roast-half-cut",
                         "beef-jali-kabab"
                     ],
-                    "image_url": null,
+                    "image_url": "/catering/Morog-Polao.webp",
                     "variants": [
                         {
                             "sku": "KBJ-BIR-014-FT",
@@ -1603,7 +1603,7 @@
                     "is_signature": false,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Shami-Kabab.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-001-EA",
@@ -1634,7 +1634,7 @@
                     "is_signature": false,
                     "is_popular": false,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Chapli-Kabab.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-002-EA",
@@ -1663,7 +1663,7 @@
                     "is_signature": false,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Shis-Kabab.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-003-EA",
@@ -1695,7 +1695,7 @@
                     "is_signature": true,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Beef-Jali-Kabab.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-004-EA",
@@ -1728,7 +1728,7 @@
                     "is_signature": false,
                     "is_popular": false,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Tuna-Fish-Kabab.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-005-EA",
@@ -1759,7 +1759,7 @@
                     "is_signature": true,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Roast-Whole-Leg-Live-Chicken.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-006-EA",
@@ -1790,7 +1790,7 @@
                     "is_signature": false,
                     "is_popular": false,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Roast-Half-Cut-Live-Chicken.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-007-EA",
@@ -1822,7 +1822,7 @@
                     "is_signature": false,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Vegetables-Singara.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-008-EA",
@@ -1853,7 +1853,7 @@
                     "is_signature": false,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Samosa.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-009-EA",
@@ -1885,7 +1885,7 @@
                     "is_signature": false,
                     "is_popular": false,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Vegetables-Roll.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-010-EA",
@@ -1916,7 +1916,7 @@
                     "is_signature": false,
                     "is_popular": true,
                     "available": true,
-                    "image_url": null,
+                    "image_url": "/catering/Chicken-Roll.webp",
                     "variants": [
                         {
                             "sku": "KBJ-KAB-011-EA",
