@@ -1,190 +1,24 @@
 "use client";
 
-import { SiteInformationResponse } from "@/lib/site-information";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
-type SiteSettings = SiteInformationResponse["settings"];
-
-type BusinessHourDay = {
-  start?: string | null;
-  end?: string | null;
-  closed?: string | number | boolean | null;
-};
-
-type GroupedHourRow = {
+type ServiceHourRow = {
   label: string;
   time: string;
-  closed: boolean;
+  note?: string;
+  closed?: boolean;
 };
 
-const SITE_INFO_ENDPOINT =
-  "https://admin.khalilbiryanijamaica.com/api/v1/site-information";
-
-const DAY_ORDER = [
-  { key: "saturday", short: "Sat", full: "Saturday" },
-  { key: "sunday", short: "Sun", full: "Sunday" },
-  { key: "monday", short: "Mon", full: "Monday" },
-  { key: "tuesday", short: "Tue", full: "Tuesday" },
-  { key: "wednesday", short: "Wed", full: "Wednesday" },
-  { key: "thursday", short: "Thu", full: "Thursday" },
-  { key: "friday", short: "Fri", full: "Friday" },
-] as const;
-
-const FALLBACK_HOURS: GroupedHourRow[] = [
-  { label: "Sat - Thu", time: "09:30 AM - 08:30 PM", closed: false },
-  { label: "Friday", time: "02:30 PM - 07:00 PM", closed: false },
+const SERVICE_HOURS: ServiceHourRow[] = [
+  { label: "Mon - Wed", time: "8 AM - 1 AM" },
+  { label: "Thu (Christmas Eve)", time: "8 AM - 1 AM", note: "Hours might differ" },
+  { label: "Fri (Christmas)", time: "8 AM - 1 AM", note: "Hours might differ" },
+  { label: "Sat - Sun", time: "8 AM - 1 AM" },
 ];
 
-function isClosedFlag(value: BusinessHourDay["closed"]): boolean {
-  return value === "1" || value === 1 || value === true;
-}
-
-function formatTime12h(raw?: string | null): string {
-  if (!raw) return "";
-  const [hStr, mStr = "00"] = raw.split(":");
-  const hour = Number(hStr);
-  const minute = Number(mStr);
-  if (Number.isNaN(hour) || Number.isNaN(minute)) return raw;
-
-  const period = hour >= 12 ? "PM" : "AM";
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${String(hour12).padStart(2, "0")}:${String(minute).padStart(2, "0")} ${period}`;
-}
-
-function extractBusinessHours(
-  settings?: SiteSettings | null,
-): Record<string, BusinessHourDay> | undefined {
-  if (!settings || typeof settings !== "object") return undefined;
-
-  const raw = settings as Record<string, unknown>;
-  const direct = raw.business_hours;
-  if (direct && typeof direct === "object") {
-    return direct as Record<string, BusinessHourDay>;
-  }
-
-  const nestedData = raw.data;
-  if (nestedData && typeof nestedData === "object") {
-    const nestedHours = (nestedData as Record<string, unknown>).business_hours;
-    if (nestedHours && typeof nestedHours === "object") {
-      return nestedHours as Record<string, BusinessHourDay>;
-    }
-  }
-
-  return undefined;
-}
-
-function buildServiceHours(
-  businessHours?: Record<string, BusinessHourDay> | null,
-): GroupedHourRow[] {
-  if (!businessHours || typeof businessHours !== "object") {
-    return FALLBACK_HOURS;
-  }
-
-  const normalized = DAY_ORDER.map((day) => {
-    const entry = businessHours[day.key];
-    if (!entry) {
-      return { ...day, closed: true, time: "Hours Might Differ", signature: "closed" };
-    }
-    const closed = isClosedFlag(entry.closed);
-    const start = formatTime12h(entry.start);
-    const end = formatTime12h(entry.end);
-    const time = closed || !start || !end ? "Hours Might Differ" : `${start} - ${end}`;
-    return {
-      ...day,
-      closed,
-      time,
-      signature: closed ? "closed" : `${entry.start ?? ""}|${entry.end ?? ""}`,
-    };
-  });
-
-  const hasAnyEntry = DAY_ORDER.some((d) => Boolean(businessHours[d.key]));
-  if (!hasAnyEntry) return FALLBACK_HOURS;
-
-  const groups: {
-    startIdx: number;
-    endIdx: number;
-    time: string;
-    closed: boolean;
-    signature: string;
-  }[] = [];
-
-  for (let i = 0; i < normalized.length; i += 1) {
-    const current = normalized[i];
-    const prev = groups[groups.length - 1];
-    if (prev && prev.signature === current.signature && prev.endIdx === i - 1) {
-      prev.endIdx = i;
-    } else {
-      groups.push({
-        startIdx: i,
-        endIdx: i,
-        time: current.time,
-        closed: current.closed,
-        signature: current.signature,
-      });
-    }
-  }
-
-  return groups.map((g) => {
-    const startDay = normalized[g.startIdx];
-    const endDay = normalized[g.endIdx];
-    const label =
-      g.startIdx === g.endIdx
-        ? startDay.full
-        : `${startDay.short} - ${endDay.short}`;
-
-    return {
-      label,
-      time: g.time,
-      closed: g.closed,
-    };
-  });
-}
-
-export default function BookingSection({
-  settings,
-}: {
-  settings?: SiteSettings | null;
-}) {
+export default function BookingSection() {
   const [submitted, setSubmitted] = useState(false);
-  const [fetchedHours, setFetchedHours] = useState<
-    Record<string, BusinessHourDay> | undefined
-  >(undefined);
-
-  const propHours = useMemo(() => extractBusinessHours(settings), [settings]);
-
-  useEffect(() => {
-    if (propHours) return;
-    let active = true;
-
-    fetch(SITE_INFO_ENDPOINT, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload: unknown) => {
-        if (!active || !payload || typeof payload !== "object") return;
-        const record = payload as Record<string, unknown>;
-        const candidateSettings = (record.settings ??
-          (record.data && typeof record.data === "object"
-            ? (record.data as Record<string, unknown>).settings
-            : null)) as SiteSettings | null;
-
-        const hours = extractBusinessHours(candidateSettings);
-        if (hours) {
-          setFetchedHours(hours);
-        }
-      })
-      .catch(() => { });
-
-    return () => {
-      active = false;
-    };
-  }, [propHours]);
-
-  const effectiveHours = propHours ?? fetchedHours;
-
-  const serviceHours = useMemo(
-    () => buildServiceHours(effectiveHours),
-    [effectiveHours],
-  );
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -296,7 +130,7 @@ export default function BookingSection({
         .kbh-hours-item {
           display: flex;
           justify-content: space-between;
-          align-items: center;
+          align-items: flex-start;
           gap: 12px;
           padding: 12px 0;
           border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -307,16 +141,23 @@ export default function BookingSection({
           color: #d1d5db;
         }
 
+        .kbh-hours-right {
+          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 2px;
+        }
+
         .kbh-hours-time {
           color: #ffffff;
           font-weight: 600;
-          text-align: right;
         }
 
-        .kbh-hours-closed {
-          color: #fca5a5;
-          font-weight: 700;
-          text-align: right;
+        .kbh-hours-note {
+          color: #fbbf24;
+          font-size: 12px;
+          font-weight: 600;
         }
 
         .kbh-direction-btn {
@@ -474,16 +315,15 @@ export default function BookingSection({
               <h2 className="kbh-left-title">Service Hours</h2>
 
               <ul className="kbh-hours-list">
-                {serviceHours.map((row) => (
+                {SERVICE_HOURS.map((row) => (
                   <li key={row.label} className="kbh-hours-item">
                     <span className="kbh-hours-day">{row.label}</span>
-                    <span
-                      className={
-                        row.closed ? "kbh-hours-closed" : "kbh-hours-time"
-                      }
-                    >
-                      {row.time}
-                    </span>
+                    <div className="kbh-hours-right">
+                      <span className="kbh-hours-time">{row.time}</span>
+                      {row.note && (
+                        <span className="kbh-hours-note">{row.note}</span>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

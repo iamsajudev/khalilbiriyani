@@ -253,15 +253,23 @@ export default function SiteHeader({
             <div className="site-header-topbar-right">
               <Link
                 href="/order-tracking"
-                className="hover:text-[#E64103] transition-colors"
+                className=" transition-colors"
               >
                 Track Orders
               </Link>
+              <span>|</span>
               <Link
                 href={orderUrl}
-                className="hover:text-[#E64103] transition-colors"
+                className=" transition-colors"
               >
                 Order Online
+              </Link>
+              <span>|</span>
+              <Link
+                href="/catering"
+                className=" transition-colors"
+              >
+                Catering Menu
               </Link>
             </div>
           </div>

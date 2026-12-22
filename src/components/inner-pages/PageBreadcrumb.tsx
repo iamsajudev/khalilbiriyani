@@ -10,7 +10,7 @@ export default function PageBreadcrumb({
   return (
     <div
       className="breadcrumb-wrapper hero-ptb image-distortion p-relative z-index-1 bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/breadcrumb-page.jpeg')" }}
+      style={{ backgroundImage: "url('/breadcrumb-page.jpeg')", backgroundRepeat: "no-repeat", backgroundSize: "cover" }}
     >
       {/* টেক্সট ফুটিয়ে তোলার জন্য কালো ওভারলে */}
       <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none" />
@@ -18,7 +18,7 @@ export default function PageBreadcrumb({
       <div className="shape-1 d-none d-xl-block relative z-10">
         <img src="/category/Family-Platters-Photoroom.png" alt="" />
       </div>
-      
+
       {/* মেয়ের ছবি বাদ দেওয়া হলো, কারণ এটি রেস্টুরেন্টের সাথে যায় না */}
       {/* <div className="girl-shape d-none d-xl-block">
         <img src="/assets/img/girl-image.png" alt="img" />
