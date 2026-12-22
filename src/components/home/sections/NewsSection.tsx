@@ -2,25 +2,12 @@ import Link from "next/link";
 
 const newsData = [
   {
-    id: 1,
-    category: "Biryani Specials",
-    title: "The Secret Behind Our Authentic Kacchi Biryani",
-    author: "Chef Khalil",
-    role: "Head Chef",
-    image: "/assets/img/home-9/news-01.png",
-    authorImg: "/assets/img/home-9/client-1.png",
-    day: "15",
-    month: "AUG",
-    year: "2026",
-    comments: "120",
-  },
-  {
     id: 2,
     category: "Healthy Choices",
     title: "5 Reasons Why Our Tandoori Chicken is a Must-Try",
     author: "Rahim Ahmed",
     role: "Food Critic",
-    image: "/assets/img/home-9/news-02.png",
+    image: "/assets/img/home-9/news-01.png",
     authorImg: "/assets/img/home-9/client-2.png",
     day: "12",
     month: "SEP",
@@ -33,25 +20,12 @@ const newsData = [
     title: "Perfecting the Art of Seekh Kebab at Home",
     author: "Sarah Khan",
     role: "Guest Blogger",
-    image: "/assets/img/home-9/news-03.png", // নিশ্চিত করুন এই ছবিটি আপনার public ফোল্ডারে আছে
+    image: "/assets/img/home-9/news-02.png", // নিশ্চিত করুন এই ছবিটি আপনার public ফোল্ডারে আছে
     authorImg: "/assets/img/home-9/client-3.png",
     day: "05",
     month: "OCT",
     year: "2026",
     comments: "64",
-  },
-  {
-    id: 4,
-    category: "Desserts",
-    title: "Traditional Sweets: The Story of Our Shahi Firni",
-    author: "Nusrat Jahan",
-    role: "Content Writer",
-    image: "/assets/img/home-9/news-04.png", // নিশ্চিত করুন এই ছবিটি আপনার public ফোল্ডারে আছে
-    authorImg: "/assets/img/home-9/client-4.png",
-    day: "20",
-    month: "OCT",
-    year: "2026",
-    comments: "92",
   },
 ];
 

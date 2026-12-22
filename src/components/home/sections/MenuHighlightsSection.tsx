@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { apiRequest, unwrapData } from "@/lib/api";
 import { mapApiProduct, type CatalogProduct } from "@/components/shop/products";
 
@@ -9,6 +9,37 @@ type CardProps = {
   product?: CatalogProduct | null;
   index?: number;
 };
+
+function getVisitSeed(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const key = "kbh_menu_visit_seed";
+    const existing = window.sessionStorage.getItem(key);
+    if (existing) {
+      const parsed = Number(existing);
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    }
+
+    const nextSeed = Math.floor(Math.random() * 1_000_000) + 1;
+    window.sessionStorage.setItem(key, String(nextSeed));
+    return nextSeed;
+  } catch {
+    return Math.floor(Math.random() * 1_000_000) + 1;
+  }
+}
+
+function seededShuffle<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  let state = seed % 2147483647;
+  if (state <= 0) state += 2147483646;
+
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    state = (state * 16807) % 2147483647;
+    const j = state % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 function MenuProductCard({ product, index = 0 }: CardProps) {
   const [liked, setLiked] = useState(false);
@@ -21,17 +52,17 @@ function MenuProductCard({ product, index = 0 }: CardProps) {
   const name = String(p.name ?? p.title ?? "Signature Dish");
   const imageSrc = String(
     p.image_url ??
-    p.image ??
-    p.thumbnail_url ??
-    "/assets/img/home-9/shop-3.jpg",
+      p.image ??
+      p.thumbnail_url ??
+      "/assets/img/home-9/shop-3.jpg",
   );
   const categoryLabel = String(
     p.category_name ??
-    p.categoryName ??
-    (typeof p.category === "object" && p.category !== null
-      ? (p.category as Record<string, unknown>).name
-      : p.category) ??
-    "Special",
+      p.categoryName ??
+      (typeof p.category === "object" && p.category !== null
+        ? (p.category as Record<string, unknown>).name
+        : p.category) ??
+      "Special",
   );
   const rawPrice = Number(p.price ?? p.base_price ?? p.sale_price ?? 12.99);
   const formattedPrice = Number.isFinite(rawPrice)
@@ -68,9 +99,7 @@ function MenuProductCard({ product, index = 0 }: CardProps) {
             className="heart-tag"
           >
             <i
-              className={
-                liked ? "fa-solid fa-heart" : "fa-regular fa-heart"
-              }
+              className={liked ? "fa-solid fa-heart" : "fa-regular fa-heart"}
             />
           </button>
         </div>
@@ -125,25 +154,41 @@ function MenuProductCard({ product, index = 0 }: CardProps) {
   );
 }
 
+function extractProductsList(payload: unknown): unknown[] {
+  const unwrapped = unwrapData<unknown>(payload);
+  if (Array.isArray(unwrapped)) return unwrapped;
+  if (unwrapped && typeof unwrapped === "object") {
+    const rec = unwrapped as Record<string, unknown>;
+    if (Array.isArray(rec.data)) return rec.data;
+    if (Array.isArray(rec.products)) return rec.products;
+    if (Array.isArray(rec.items)) return rec.items;
+  }
+  return [];
+}
+
 export default function MenuHighlightsSection() {
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [visitSeed, setVisitSeed] = useState<number>(0);
+
+  useEffect(() => {
+    setVisitSeed(getVisitSeed());
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
-    void apiRequest<unknown>("products?per_page=8&include=variants")
+
+    void apiRequest<unknown>("products?per_page=50&include=variants")
       .then((payload) => {
         if (cancelled) return;
-        const rows = unwrapData<unknown[]>(payload);
-        setProducts(
-          Array.isArray(rows)
-            ? rows
-              .filter((row) => row !== null && row !== undefined)
-              .map((row) => mapApiProduct(row))
-              .filter((item): item is CatalogProduct => Boolean(item))
-            : [],
-        );
+        const rows = extractProductsList(payload);
+        const mapped = rows
+          .filter((row) => row !== null && row !== undefined)
+          .map((row) => mapApiProduct(row))
+          .filter((item): item is CatalogProduct => Boolean(item));
+
+        setProducts(mapped);
       })
       .catch((apiError: unknown) => {
         if (!cancelled) {
@@ -157,17 +202,32 @@ export default function MenuHighlightsSection() {
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
+
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const featuredProducts = products.filter((product) => product?.featured);
-  const visibleProducts = (
-    featuredProducts.length ? featuredProducts : products
-  )
-    .filter(Boolean)
-    .slice(0, 8);
+  const visibleProducts = useMemo(() => {
+    if (!products.length) return [];
+
+    const featuredProducts = products.filter((product) =>
+      Boolean(product?.featured),
+    );
+    const nonFeaturedProducts = products.filter(
+      (product) => !product?.featured,
+    );
+
+    const shuffledFeatured = seededShuffle(featuredProducts, visitSeed);
+    const shuffledOthers = seededShuffle(nonFeaturedProducts, visitSeed + 97);
+
+    const pool =
+      shuffledFeatured.length >= 8
+        ? shuffledFeatured
+        : [...shuffledFeatured, ...shuffledOthers];
+
+    return pool.slice(0, 8);
+  }, [products, visitSeed]);
 
   return (
     <section className="menu-highlight-section section-padding kbh-menu-section">
