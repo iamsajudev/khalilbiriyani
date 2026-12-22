@@ -529,7 +529,7 @@ export default function ProductCard({
           />
         </div>
 
-        <div className="kbh-pcard-content mt-5">
+        <div className="kbh-pcard-content ">
           <h2 className="kbh-pcard-title" title={product.name}>
             {product.name}
           </h2>

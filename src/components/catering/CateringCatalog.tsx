@@ -25,7 +25,7 @@ import ProductCardCatering from "../shop/ProductCardCatering";
 const ITEMS_PER_LOAD = 12;
 
 function subscribeToHydration() {
-    return () => {};
+    return () => { };
 }
 
 function getClientHydrationSnapshot() {
@@ -542,6 +542,7 @@ export default function CateringCatalog({
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 7px;
+          margin-top: -10px;
         }
         .kbh-variant-option {
           position: relative;
