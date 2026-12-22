@@ -110,7 +110,7 @@ export default function Header() {
           <div className="head-line" />
           <div className="header-middle-wrap">
             <Link href="/" className="main-logo">
-              <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" />
+              {/* <img src="/assets/img/logo/mainlogo.svg" alt="KhalilBiriyani" /> */}
             </Link>
             <div className="header-middle-items">
               <div className="middle-list-items">

@@ -181,7 +181,7 @@ export default function SiteHeader({
                     href={`tel:${phoneHref}`}
                     className="hover:text-[#E64103] transition-colors"
                   >
-                    {rawPhone}
+                    {rawPhone || "+17183743225"}
                   </Link>
                 </li>
               )}
@@ -192,7 +192,7 @@ export default function SiteHeader({
                     href={menuUrl}
                     className="hover:text-[#E64103] transition-colors"
                   >
-                    {siteMotto}
+                    {siteMotto || "Authentic Bangladeshi Cuisine"}
                   </Link>
                 </li>
               )}
@@ -221,7 +221,7 @@ export default function SiteHeader({
           className={`site-header-main ${isHome ? "site-header-main-home" : "site-header-main-inner"
             }`}
         >
-          <div className="site-header-container">
+          <div className="site-header-container py-3">
             {authError && (
               <div
                 role="alert"
@@ -233,7 +233,7 @@ export default function SiteHeader({
 
             <div className="site-header-row">
               {/* LOGO */}
-              <div className="site-header-brand-nav">
+              <div className="site-header-brand-nav ">
                 <Link
                   href="/"
                   aria-label={brandName}
@@ -241,7 +241,7 @@ export default function SiteHeader({
                 >
                   {logoSrc ? (
                     <img
-                      src={logoSrc}
+                      src="/Khalil-Biryani Jamaica-Logo.png"
                       alt={brandName}
                       className="site-header-logo-image"
                       style={{

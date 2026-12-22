@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : ["Khalil Biryani House", "Bangladeshi cuisine", "Biryani", "Catering"];
 
   const iconUrl =
-    settings?.branding?.site_favicon || "/assets/img/logo/favicon.svg";
+    settings?.branding?.site_favicon || "/favicon.ico";
 
   return {
     title,
