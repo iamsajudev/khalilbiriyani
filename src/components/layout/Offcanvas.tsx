@@ -27,6 +27,7 @@ export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
   return (
     <>
       <div
+        id="site-menu-panel"
         className={`offcanvas__info${isOpen ? " info-open" : ""}`}
         role="dialog"
         aria-modal="true"

@@ -1,0 +1,1935 @@
+{
+    "schema_version": "2.0.0",
+    "restaurant": {
+        "id": "khalil-biryani-jamaica",
+        "name": "Khalil Biryani Jamaica",
+        "menu_type": "catering",
+        "menu_title": "Catering Menu",
+        "cuisine": [
+            "Bangladeshi",
+            "South Asian",
+            "Mughlai"
+        ],
+        "currency": "USD",
+        "currency_symbol": "$",
+        "total_pages": 3,
+        "total_categories": 3,
+        "total_items": 38
+    },
+    "tray_definitions": {
+        "full_tray": {
+            "label": "Full Tray",
+            "unit_type": "tray",
+            "default_serves_min": 25,
+            "default_serves_max": 35,
+            "note": "Approximate guest count; update to match kitchen pan dimensions."
+        },
+        "medium_tray": {
+            "label": "Medium Tray",
+            "unit_type": "tray",
+            "default_serves_min": 15,
+            "default_serves_max": 20,
+            "note": "Approximate guest count; update to match kitchen pan dimensions."
+        },
+        "small_tray": {
+            "label": "Small Tray",
+            "unit_type": "tray",
+            "default_serves_min": 8,
+            "default_serves_max": 12,
+            "note": "Approximate guest count; update to match kitchen pan dimensions."
+        },
+        "each": {
+            "label": "Each",
+            "unit_type": "piece",
+            "default_serves_min": 1,
+            "default_serves_max": 1,
+            "recommended_min_qty": 10
+        }
+    },
+    "categories": [
+        {
+            "id": "curry",
+            "slug": "curry",
+            "name": "Curry",
+            "page": 1,
+            "description": "Slow-simmered traditional curries, bhunas, kormas, and lentil dishes prepared in full, medium, and small catering trays.",
+            "display_order": 1,
+            "pricing_model": "tray_variants",
+            "item_count": 13,
+            "items": [
+                {
+                    "id": "beef-curry",
+                    "sku": "KBJ-CUR-001",
+                    "slug": "beef-curry",
+                    "name": "Beef Curry",
+                    "short_description": "Classic slow-simmered spiced beef curry.",
+                    "description": "Tender chunks of beef slow-cooked in a savory Bangladeshi-style gravy of caramelized onions, ginger, garlic, turmeric, cumin, coriander, and whole garam masala.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice",
+                        "beef-jali-kabab"
+                    ],
+                    "image_url": "/catering/asdasd.jpg",
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-001-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 170.00,
+                            "formatted_price": "$170.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-001-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-001-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 85.00,
+                            "formatted_price": "$85.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "beef-bhuna",
+                    "sku": "KBJ-CUR-002",
+                    "slug": "beef-bhuna",
+                    "name": "Beef Bhuna",
+                    "short_description": "Thick, richly spiced braised beef bhuna.",
+                    "description": "Beef braised low and slow in a thick, deeply caramelized onion and tomato masala with roasted whole spices until the gravy clings richly to every piece.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice",
+                        "beef-khichuri"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-002-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 170.00,
+                            "formatted_price": "$170.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-002-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-002-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 85.00,
+                            "formatted_price": "$85.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "goat-curry",
+                    "sku": "KBJ-CUR-003",
+                    "slug": "goat-curry",
+                    "name": "Goat Curry",
+                    "short_description": "Traditional bone-in spiced goat curry.",
+                    "description": "Bone-in goat simmered gently in an aromatic blend of onions, garlic, ginger, and traditional South Asian spices for a deep, hearty flavor.",
+                    "protein_type": "goat",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice",
+                        "chana-dall"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-003-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 200.00,
+                            "formatted_price": "$200.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-003-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 170.00,
+                            "formatted_price": "$170.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-003-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 100.00,
+                            "formatted_price": "$100.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "baby-goat-bhuna",
+                    "sku": "KBJ-CUR-004",
+                    "slug": "baby-goat-bhuna",
+                    "name": "Baby Goat Bhuna",
+                    "short_description": "Tender baby goat in a reduced spiced masala.",
+                    "description": "Premium tender baby goat slow-braised in a concentrated onion, ginger, and whole-spice masala until rich, glossy, and aromatic.",
+                    "protein_type": "goat",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": true,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-004-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 210.00,
+                            "formatted_price": "$210.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-004-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 180.00,
+                            "formatted_price": "$180.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-004-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 110.00,
+                            "formatted_price": "$110.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "baby-goat-korma",
+                    "sku": "KBJ-CUR-005",
+                    "slug": "baby-goat-korma",
+                    "name": "Baby Goat Korma",
+                    "short_description": "Mild, creamy Mughlai baby goat korma.",
+                    "description": "Delicate baby goat cooked in a silky, mildly spiced korma sauce accented with yogurt, fried onions, and fragrant cardamom and cinnamon.",
+                    "protein_type": "goat",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal",
+                        "contains_dairy"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "chicken-roast-whole-leg"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-005-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 300.00,
+                            "formatted_price": "$300.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-005-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 220.00,
+                            "formatted_price": "$220.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-005-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 110.00,
+                            "formatted_price": "$110.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "goat-rezala",
+                    "sku": "KBJ-CUR-006",
+                    "slug": "goat-rezala",
+                    "name": "Goat Rezala",
+                    "short_description": "Royal Bengali-Mughlai creamy white goat curry.",
+                    "description": "Traditional celebratory goat dish prepared in a velvety yogurt-and-spice gravy finished with delicate aromatic notes.",
+                    "protein_type": "goat",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal",
+                        "contains_dairy"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "beef-jali-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-006-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 300.00,
+                            "formatted_price": "$300.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-006-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 220.00,
+                            "formatted_price": "$220.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-006-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 150.00,
+                            "formatted_price": "$150.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-curry",
+                    "sku": "KBJ-CUR-007",
+                    "slug": "chicken-curry",
+                    "name": "Chicken Curry",
+                    "short_description": "Everyday classic homestyle chicken curry.",
+                    "description": "Tender chicken pieces simmered in a flavorful, well-balanced spiced onion, garlic, and ginger curry gravy.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "white-rice",
+                        "polao-rice",
+                        "moog-dall"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-007-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 130.00,
+                            "formatted_price": "$130.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-007-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 100.00,
+                            "formatted_price": "$100.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-007-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-korma",
+                    "sku": "KBJ-CUR-008",
+                    "slug": "chicken-korma",
+                    "name": "Chicken Korma",
+                    "short_description": "Rich, mild, creamy chicken korma.",
+                    "description": "Succulent chicken slow-cooked in a lightly spiced, aromatic yogurt and fried-onion sauce, perfect for festive catering spreads.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal",
+                        "contains_dairy"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "chicken-shami-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-008-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-008-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 110.00,
+                            "formatted_price": "$110.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-008-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 75.00,
+                            "formatted_price": "$75.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-tikka-masala",
+                    "sku": "KBJ-CUR-009",
+                    "slug": "chicken-tikka-masala",
+                    "name": "Chicken Tikka Masala",
+                    "short_description": "Char-spiced chicken in rich tomato-cream masala.",
+                    "description": "Marinated, roasted-style chicken tikka folded into a vibrant, velvety spiced tomato and cream masala sauce.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild_medium",
+                    "dietary_tags": [
+                        "halal",
+                        "contains_dairy"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice",
+                        "chicken-samosa"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-009-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-009-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 100.00,
+                            "formatted_price": "$100.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-009-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "butter-chicken",
+                    "sku": "KBJ-CUR-010",
+                    "slug": "butter-chicken",
+                    "name": "Butter Chicken",
+                    "short_description": "Smooth, buttery tomato-cream chicken curry.",
+                    "description": "Tender chicken simmered in a mildly spiced, rich tomato gravy finished with butter and cream for a crowd-pleasing finish.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal",
+                        "contains_dairy"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "polao-rice",
+                        "white-rice"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-010-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-010-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 100.00,
+                            "formatted_price": "$100.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-010-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "mixed-vegetables",
+                    "sku": "KBJ-CUR-011",
+                    "slug": "mixed-vegetables",
+                    "name": "Mixed Vegetables",
+                    "short_description": "Savory spiced medley of seasonal vegetables.",
+                    "description": "Fresh assortment of seasonal vegetables sautéed and simmered in light aromatic spices to balance rich meat entrees.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "white-rice",
+                        "polao-rice",
+                        "vegetables-singara"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-011-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-011-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-011-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 50.00,
+                            "formatted_price": "$50.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chana-dall",
+                    "sku": "KBJ-CUR-012",
+                    "slug": "chana-dall",
+                    "name": "Chana Dall",
+                    "short_description": "Spiced split chickpea lentils.",
+                    "description": "Hearty split Bengal gram lentils cooked until tender and tempered with fried onions, garlic, cumin, and warming spices.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "white-rice",
+                        "polao-rice",
+                        "beef-curry"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-012-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 80.00,
+                            "formatted_price": "$80.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-012-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 60.00,
+                            "formatted_price": "$60.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-012-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 45.00,
+                            "formatted_price": "$45.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "moog-dall",
+                    "sku": "KBJ-CUR-013",
+                    "slug": "moog-dall",
+                    "name": "Moog Dall",
+                    "short_description": "Fragrant yellow mung bean lentils.",
+                    "description": "Lightly roasted yellow mung lentils simmered with turmeric, ginger, and aromatic tempering spices for a comforting side.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "white-rice",
+                        "polao-rice",
+                        "hilsha-polao"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-CUR-013-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-CUR-013-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-CUR-013-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 50.00,
+                            "formatted_price": "$50.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "biryani-and-rice",
+            "slug": "biryani-and-rice",
+            "name": "Biryani & Rice",
+            "page": 2,
+            "description": "Fragrant polao, steamed rice, and signature dum-cooked kachchi and classic biryanis in catering tray sizes.",
+            "display_order": 2,
+            "pricing_model": "tray_variants",
+            "item_count": 14,
+            "items": [
+                {
+                    "id": "polao-rice",
+                    "sku": "KBJ-BIR-001",
+                    "slug": "polao-rice",
+                    "name": "Polao Rice",
+                    "short_description": "Fragrant, lightly spiced celebratory rice pilaf.",
+                    "description": "Long-grain aromatic rice cooked with whole cardamom, cloves, cinnamon, and bay leaf, finished with golden fried onions.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "baby-goat-korma",
+                        "chicken-roast-whole-leg",
+                        "beef-bhuna"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-001-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 60.00,
+                            "formatted_price": "$60.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-001-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 45.00,
+                            "formatted_price": "$45.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-001-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 30.00,
+                            "formatted_price": "$30.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "white-rice",
+                    "sku": "KBJ-BIR-002",
+                    "slug": "white-rice",
+                    "name": "White Rice",
+                    "short_description": "Steamed plain white rice.",
+                    "description": "Fluffy, perfectly steamed plain white rice designed to pair seamlessly with any curry, bhuna, or dall tray.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "none",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "vegan",
+                        "halal",
+                        "gluten_free"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-curry",
+                        "goat-curry",
+                        "chicken-curry",
+                        "chana-dall"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-002-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 50.00,
+                            "formatted_price": "$50.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-002-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 35.00,
+                            "formatted_price": "$35.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-002-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 25.00,
+                            "formatted_price": "$25.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "goat-biryani",
+                    "sku": "KBJ-BIR-003",
+                    "slug": "goat-biryani",
+                    "name": "Goat Biryani",
+                    "short_description": "Aromatic spiced rice layered with tender goat.",
+                    "description": "Fragrant rice cooked with spiced goat, caramelized onions, and warm biryani seasonings for a balanced, festive main dish.",
+                    "protein_type": "goat",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-jali-kabab",
+                        "chicken-shami-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-003-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 180.00,
+                            "formatted_price": "$180.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-003-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 145.00,
+                            "formatted_price": "$145.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-003-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "baby-goat-kachchi-biryani",
+                    "sku": "KBJ-BIR-004",
+                    "slug": "baby-goat-kachchi-biryani",
+                    "name": "Baby Goat Kachchi Biryani",
+                    "short_description": "Signature dum-cooked baby goat kachchi biryani.",
+                    "description": "Flagship dish made with raw-marinated baby goat, spiced potatoes, and fragrant rice sealed and slow-steamed together in the traditional kachchi style.",
+                    "protein_type": "goat",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-jali-kabab",
+                        "chicken-roast-whole-leg"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-004-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 280.00,
+                            "formatted_price": "$280.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-004-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 190.00,
+                            "formatted_price": "$190.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-004-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 115.00,
+                            "formatted_price": "$115.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "special-beef-kachchi-biryani",
+                    "sku": "KBJ-BIR-005",
+                    "slug": "special-beef-kachchi-biryani",
+                    "name": "Special Beef Kachchi Biryani",
+                    "short_description": "House-special dum-cooked beef kachchi biryani.",
+                    "description": "Marinated beef and aromatic rice layered with saffron-scented spices and slow-steamed together for deep, unmistakable kachchi flavor.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-jali-kabab",
+                        "chicken-shami-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-005-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 200.00,
+                            "formatted_price": "$200.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-005-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 160.00,
+                            "formatted_price": "$160.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-005-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 95.00,
+                            "formatted_price": "$95.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "beef-tehari",
+                    "sku": "KBJ-BIR-006",
+                    "slug": "beef-tehari",
+                    "name": "Beef Tehari",
+                    "short_description": "Old Dhaka-style beef and aromatic mustard-oil rice.",
+                    "description": "Small tender cuts of beef cooked with green chilies, whole spices, and fragrant mustard oil folded into flavorful short-grain rice.",
+                    "protein_type": "beef",
+                    "spice_level": "medium_hot",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "chicken-shami-kabab",
+                        "vegetables-singara"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-006-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 150.00,
+                            "formatted_price": "$150.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-006-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 110.00,
+                            "formatted_price": "$110.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-006-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 75.00,
+                            "formatted_price": "$75.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "beef-biryani",
+                    "sku": "KBJ-BIR-007",
+                    "slug": "beef-biryani",
+                    "name": "Beef Biryani",
+                    "short_description": "Classic spiced beef biryani.",
+                    "description": "Savory beef braised with traditional biryani spices and layered with fragrant rice for a hearty catering centerpiece.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "chicken-shami-kabab",
+                        "beef-jali-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-007-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 160.00,
+                            "formatted_price": "$160.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-007-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 115.00,
+                            "formatted_price": "$115.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-007-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 80.00,
+                            "formatted_price": "$80.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-biryani",
+                    "sku": "KBJ-BIR-008",
+                    "slug": "chicken-biryani",
+                    "name": "Chicken Biryani",
+                    "short_description": "Aromatic spiced chicken biryani.",
+                    "description": "Tender chicken cooked with golden onions, ginger, garlic, and aromatic biryani spices layered with fluffy rice.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "chicken-samosa",
+                        "chicken-shami-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-008-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 110.00,
+                            "formatted_price": "$110.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-008-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 85.00,
+                            "formatted_price": "$85.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-008-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 60.00,
+                            "formatted_price": "$60.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "roast-polao",
+                    "sku": "KBJ-BIR-009",
+                    "slug": "roast-polao",
+                    "name": "Roast Polao",
+                    "short_description": "Festive polao paired with Bangladeshi chicken roast.",
+                    "description": "Fragrant celebratory polao rice served alongside richly spiced, mildly sweet Bangladeshi-style roasted chicken.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-jali-kabab",
+                        "mixed-vegetables"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-009-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 140.00,
+                            "formatted_price": "$140.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-009-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 100.00,
+                            "formatted_price": "$100.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-009-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-tikka-biryani",
+                    "sku": "KBJ-BIR-010",
+                    "slug": "chicken-tikka-biryani",
+                    "name": "Chicken Tikka Biryani",
+                    "short_description": "Spiced biryani topped with smoky chicken tikka.",
+                    "description": "Flavorful, char-spiced chicken tikka folded into fragrant biryani rice for a bold fusion twist.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "chicken-roll",
+                        "chicken-shis-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-010-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 130.00,
+                            "formatted_price": "$130.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-010-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-010-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 60.00,
+                            "formatted_price": "$60.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "chili-chicken-biryani",
+                    "sku": "KBJ-BIR-011",
+                    "slug": "chili-chicken-biryani",
+                    "name": "Chili Chicken Biryani",
+                    "short_description": "Fiery chili chicken paired with aromatic biryani rice.",
+                    "description": "Bold, tangy chili-spiced chicken combined with fragrant biryani rice for guests who enjoy extra heat.",
+                    "protein_type": "chicken",
+                    "spice_level": "hot",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "vegetables-roll",
+                        "chicken-shami-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-011-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 130.00,
+                            "formatted_price": "$130.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-011-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-011-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 60.00,
+                            "formatted_price": "$60.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "hilsha-polao",
+                    "sku": "KBJ-BIR-012",
+                    "slug": "hilsha-polao",
+                    "name": "Hilsha Polao",
+                    "short_description": "Traditional Bengali polao with prized hilsha fish.",
+                    "description": "Delicate, richly flavored hilsha fish gently cooked with aromatic polao rice and light traditional spices—a true Bengali delicacy.",
+                    "protein_type": "fish",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal",
+                        "pescatarian"
+                    ],
+                    "allergens": [
+                        "fish"
+                    ],
+                    "is_signature": true,
+                    "is_popular": false,
+                    "available": true,
+                    "recommended_pairings": [
+                        "moog-dall",
+                        "mixed-vegetables"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-012-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 200.00,
+                            "formatted_price": "$200.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-012-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 150.00,
+                            "formatted_price": "$150.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-012-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "beef-khichuri",
+                    "sku": "KBJ-BIR-013",
+                    "slug": "beef-khichuri",
+                    "name": "Beef Khichuri",
+                    "short_description": "Hearty spiced rice and lentil khichuri with beef.",
+                    "description": "Comforting blend of fragrant rice and golden lentils slow-cooked with tender spiced beef, ginger, and whole aromatics.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "beef-bhuna",
+                        "tuna-fish-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-013-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 130.00,
+                            "formatted_price": "$130.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-013-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 90.00,
+                            "formatted_price": "$90.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-013-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 70.00,
+                            "formatted_price": "$70.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                },
+                {
+                    "id": "morog-polao",
+                    "sku": "KBJ-BIR-014",
+                    "slug": "morog-polao",
+                    "name": "Morog Polao",
+                    "short_description": "Classic Bangladeshi wedding-style chicken polao.",
+                    "description": "Tender chicken pieces cooked directly with fragrant polao rice, yogurt, and delicate whole spices for a mild, aromatic favorite.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "recommended_pairings": [
+                        "chicken-roast-half-cut",
+                        "beef-jali-kabab"
+                    ],
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-BIR-014-FT",
+                            "key": "full_tray",
+                            "label": "Full Tray",
+                            "price": 150.00,
+                            "formatted_price": "$150.00",
+                            "unit_type": "tray",
+                            "serves_min": 25,
+                            "serves_max": 35
+                        },
+                        {
+                            "sku": "KBJ-BIR-014-MT",
+                            "key": "medium_tray",
+                            "label": "Medium Tray",
+                            "price": 130.00,
+                            "formatted_price": "$130.00",
+                            "unit_type": "tray",
+                            "serves_min": 15,
+                            "serves_max": 20
+                        },
+                        {
+                            "sku": "KBJ-BIR-014-ST",
+                            "key": "small_tray",
+                            "label": "Small Tray",
+                            "price": 75.00,
+                            "formatted_price": "$75.00",
+                            "unit_type": "tray",
+                            "serves_min": 8,
+                            "serves_max": 12
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "kababs-and-sides",
+            "slug": "kababs-and-sides",
+            "name": "Kababs & Sides",
+            "page": 3,
+            "description": "Hand-crafted kababs, live chicken roasts, and crisp savory pastries priced per piece for easy custom platters.",
+            "display_order": 3,
+            "pricing_model": "per_piece",
+            "item_count": 11,
+            "items": [
+                {
+                    "id": "chicken-shami-kabab",
+                    "sku": "KBJ-KAB-001",
+                    "slug": "chicken-shami-kabab",
+                    "name": "Chicken Shami Kabab",
+                    "short_description": "Pan-seared spiced minced chicken and lentil patty.",
+                    "description": "Tender minced chicken blended with split chickpeas, ginger, garlic, and warm spices, shaped and shallow-fried until golden brown.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "egg"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-001-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.00,
+                            "formatted_price": "$2.00",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-chapli-kabab",
+                    "sku": "KBJ-KAB-002",
+                    "slug": "chicken-chapli-kabab",
+                    "name": "Chicken Chapli Kabab",
+                    "short_description": "Flat, herb-seasoned spiced chicken kabab.",
+                    "description": "Juicy flattened minced chicken patty studded with onions, cilantro, crushed coriander seeds, and aromatic spices.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "egg"
+                    ],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-002-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.00,
+                            "formatted_price": "$2.00",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-shis-kabab",
+                    "sku": "KBJ-KAB-003",
+                    "slug": "chicken-shis-kabab",
+                    "name": "Chicken Shis Kabab",
+                    "short_description": "Skewered, seasoned grilled chicken kabab.",
+                    "description": "Flavorful minced chicken hand-molded onto skewers with herbs and spices and cooked until smoky and tender.",
+                    "protein_type": "chicken",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-003-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.50,
+                            "formatted_price": "$2.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "beef-jali-kabab",
+                    "sku": "KBJ-KAB-004",
+                    "slug": "beef-jali-kabab",
+                    "name": "Beef Jali Kabab",
+                    "short_description": "Netted Bangladeshi beef kabab with egg-lace coating.",
+                    "description": "Signature Dhaka-style spiced beef patty dipped in seasoned egg to create a delicate lacy crust when fried.",
+                    "protein_type": "beef",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "egg",
+                        "gluten"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-004-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 3.50,
+                            "formatted_price": "$3.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "tuna-fish-kabab",
+                    "sku": "KBJ-KAB-005",
+                    "slug": "tuna-fish-kabab",
+                    "name": "Tuna Fish Kabab",
+                    "short_description": "Savory spiced tuna kabab patty.",
+                    "description": "Flaked tuna combined with mashed potato, fresh herbs, green chili, and warm spices, crisped to golden perfection.",
+                    "protein_type": "fish",
+                    "spice_level": "medium",
+                    "dietary_tags": [
+                        "halal",
+                        "pescatarian"
+                    ],
+                    "allergens": [
+                        "fish",
+                        "egg"
+                    ],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-005-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.50,
+                            "formatted_price": "$2.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-roast-whole-leg-live-chicken",
+                    "sku": "KBJ-KAB-006",
+                    "slug": "chicken-roast-whole-leg-live-chicken",
+                    "name": "Chicken Roast (Whole Leg) Live Chicken",
+                    "short_description": "Whole leg quarter roast prepared from live chicken.",
+                    "description": "Generous whole leg quarter marinated and cooked in a rich, aromatic Bangladeshi wedding-style roast gravy using fresh live chicken.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": true,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-006-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 5.00,
+                            "formatted_price": "$5.00",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-roast-half-cut-live-chicken",
+                    "sku": "KBJ-KAB-007",
+                    "slug": "chicken-roast-half-cut-live-chicken",
+                    "name": "Chicken Roast (Half Cut) Live Chicken",
+                    "short_description": "Half-cut roast prepared from live chicken.",
+                    "description": "Half-cut portion of fresh live chicken prepared in our signature mild, creamy, spiced Bangladeshi roast sauce.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "dairy"
+                    ],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-007-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 3.00,
+                            "formatted_price": "$3.00",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "vegetables-singara",
+                    "sku": "KBJ-KAB-008",
+                    "slug": "vegetables-singara",
+                    "name": "Vegetables Singara",
+                    "short_description": "Crispy pastry stuffed with spiced mixed vegetables.",
+                    "description": "Flaky, pyramid-shaped Bengali singara filled with seasoned potatoes and mixed vegetables, fried crisp to order.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild_medium",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [
+                        "gluten"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-008-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 1.50,
+                            "formatted_price": "$1.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-samosa",
+                    "sku": "KBJ-KAB-009",
+                    "slug": "chicken-samosa",
+                    "name": "Chicken Samosa",
+                    "short_description": "Crisp triangular pastry filled with spiced chicken.",
+                    "description": "Golden, thin-wrapped triangular samosa generously stuffed with savory minced chicken, onions, and aromatic herbs.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild_medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "gluten"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-009-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.00,
+                            "formatted_price": "$2.00",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "vegetables-roll",
+                    "sku": "KBJ-KAB-010",
+                    "slug": "vegetables-roll",
+                    "name": "Vegetables Roll",
+                    "short_description": "Golden crispy roll with savory vegetable filling.",
+                    "description": "Crunchy, lightly spiced pastry roll packed with sautéed seasonal vegetables—ideal for appetizer platters.",
+                    "protein_type": "vegetarian",
+                    "spice_level": "mild",
+                    "dietary_tags": [
+                        "vegetarian",
+                        "halal"
+                    ],
+                    "allergens": [
+                        "gluten"
+                    ],
+                    "is_signature": false,
+                    "is_popular": false,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-010-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 1.50,
+                            "formatted_price": "$1.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "chicken-roll",
+                    "sku": "KBJ-KAB-011",
+                    "slug": "chicken-roll",
+                    "name": "Chicken Roll",
+                    "short_description": "Crispy roll filled with seasoned chicken.",
+                    "description": "Golden fried appetizer roll generously stuffed with spiced shredded chicken and fresh aromatics.",
+                    "protein_type": "chicken",
+                    "spice_level": "mild_medium",
+                    "dietary_tags": [
+                        "halal"
+                    ],
+                    "allergens": [
+                        "gluten"
+                    ],
+                    "is_signature": false,
+                    "is_popular": true,
+                    "available": true,
+                    "image_url": null,
+                    "variants": [
+                        {
+                            "sku": "KBJ-KAB-011-EA",
+                            "key": "each",
+                            "label": "Each",
+                            "price": 2.50,
+                            "formatted_price": "$2.50",
+                            "unit_type": "piece",
+                            "min_order_qty": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

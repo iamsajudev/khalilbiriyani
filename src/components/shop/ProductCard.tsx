@@ -24,14 +24,16 @@ const cardShape = (
 export default function ProductCard({
   product,
   list = false,
+  href,
 }: {
   product: CatalogProduct;
   list?: boolean;
+  href?: string;
 }) {
   const { addToCart, toggleWishlist, isWishlisted } = useShop();
   const [quantity, setQuantity] = useState(1);
 
-  const productHref = `/shop/${encodeURIComponent(product.id)}`;
+  const productHref = href ?? `/shop/${encodeURIComponent(product.id)}`;
   const wishlisted = isWishlisted(product.id);
 
   const handleAdd = (amount = 1) => {

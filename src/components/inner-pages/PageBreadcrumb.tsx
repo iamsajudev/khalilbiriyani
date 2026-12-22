@@ -16,7 +16,7 @@ export default function PageBreadcrumb({
       <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none" />
 
       <div className="shape-1 d-none d-xl-block relative z-10">
-        <img src="/category/Family-Platters.png" alt="img" />
+        <img src="/category/Family-Platters-Photoroom.png" alt="" />
       </div>
       
       {/* মেয়ের ছবি বাদ দেওয়া হলো, কারণ এটি রেস্টুরেন্টের সাথে যায় না */}
@@ -36,7 +36,7 @@ export default function PageBreadcrumb({
               {title}
             </h1>
           </div>
-          <ul className="breadcrumb-items flex items-center justify-center gap-3 text-white/80 font-medium wow fadeInUp mt-4" data-wow-delay=".5s">
+          <ul className="breadcrumb-items flex items-center justify-center gap-3 text-white/80 font-medium wow fadeInUp mt-4" data-wow-delay=".5s" suppressHydrationWarning>
             <li>
               <Link href="/" className="hover:text-white transition-colors">Home Page</Link>
             </li>

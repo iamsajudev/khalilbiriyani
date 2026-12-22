@@ -1,23 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
-
-type NavItem = {
-  label: string;
-  href?: string;
-  reload?: boolean;
-  children?: NavItem[];
-};
-
-const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Menu", href: "/menu" },
-  { label: "About", href: "/about" },
-  { label: "Shop", href: "/shop" },
-  { label: "Blog", href: "/news" },
-  { label: "Contact", href: "/contact" },
-];
+import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import {
+  isNavigationItemActive,
+  navItems,
+  type NavItem,
+} from "@/components/layout/nav-items";
 
 function MobileNavItem({
   item,
@@ -26,60 +16,61 @@ function MobileNavItem({
   item: NavItem;
   onNavigate: () => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const hasChildren = Boolean(item.children?.length);
-  const appRoute = item.href?.startsWith("/") ? item.href : undefined;
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (hasChildren) {
-      event.preventDefault();
-      setExpanded((value) => !value);
-    } else {
-      onNavigate();
-    }
-  };
+  const isActive = isNavigationItemActive(item.href, pathname, searchParams);
+  const [expandedOverride, setExpandedOverride] = useState<boolean | null>(null);
+  const expanded = expandedOverride ?? (isActive && hasChildren);
+  const submenuId = `mobile-submenu-${item.label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
-    <li className={hasChildren ? "has-dropdown" : undefined}>
-      {appRoute && !item.reload ? (
+    <li className={`mobile-nav-item${hasChildren ? " has-children" : ""}`}>
+      <div className="mobile-nav-link-row">
         <Link
-          href={appRoute}
-          aria-haspopup={hasChildren ? "true" : undefined}
-          aria-expanded={hasChildren ? expanded : undefined}
-          onClick={handleClick}
+          href={item.href}
+          className={`mobile-nav-link${isActive ? " active" : ""}`}
+          aria-current={isActive ? "page" : undefined}
+          onClick={onNavigate}
         >
           {item.label}
         </Link>
-      ) : (
-        <Link
-          href={item.href ?? "#"}
-          aria-haspopup={hasChildren ? "true" : undefined}
-          aria-expanded={hasChildren ? expanded : undefined}
-          onClick={handleClick}
-        >
-          {item.label}
-        </Link>
-      )}
-      {hasChildren && (
-        <>
+        {hasChildren && (
           <button
-            className="mean-expand"
+            className="mobile-nav-expand"
             type="button"
             aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
             aria-expanded={expanded}
-            onClick={() => setExpanded((value) => !value)}
+            aria-controls={submenuId}
+            onClick={() =>
+              setExpandedOverride((value) =>
+                !(value ?? (isActive && hasChildren)),
+              )
+            }
           >
-            <i className={`fa-regular ${expanded ? "fa-minus" : "fa-plus"}`} />
+            <i
+              className="fa-solid fa-chevron-down"
+              aria-hidden="true"
+            />
           </button>
-          <ul className="submenu" hidden={!expanded}>
-            {item.children?.map((child) => (
-              <MobileNavItem
-                key={child.label}
-                item={child}
-                onNavigate={onNavigate}
-              />
-            ))}
-          </ul>
-        </>
+        )}
+      </div>
+      {hasChildren && (
+        <ul
+          id={submenuId}
+          className="mobile-nav-submenu"
+          hidden={!expanded}
+        >
+          {item.children?.map((child) => (
+            <MobileNavItem
+              key={child.href}
+              item={child}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </ul>
       )}
     </li>
   );
@@ -87,18 +78,16 @@ function MobileNavItem({
 
 export default function MobileNav({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <div className="mobile-menu fix mean-container">
-      <nav className="mean-nav" aria-label="Mobile navigation">
-        <ul>
-          {navItems.map((item) => (
-            <MobileNavItem
-              key={item.label}
-              item={item}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <nav className="mobile-nav" aria-label="Mobile navigation">
+      <ul className="mobile-nav-list">
+        {navItems.map((item) => (
+          <MobileNavItem
+            key={item.href}
+            item={item}
+            onNavigate={onNavigate}
+          />
+        ))}
+      </ul>
+    </nav>
   );
 }

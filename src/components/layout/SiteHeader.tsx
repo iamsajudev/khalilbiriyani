@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Offcanvas from "@/components/layout/Offcanvas";
+import { isNavigationItemActive, navItems } from "@/components/layout/nav-items";
 import { useShop } from "@/components/shop/ShopProvider";
 import { useAuthStore } from "@/stores/auth-store";
 import {
@@ -15,15 +16,6 @@ type SiteSettings = SiteInformationResponse["settings"];
 
 const LOGO_SRC = "/Khalil-Biryani Jamaica-Logo.png";
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Menu" },
-  { href: "/about", label: "About" },
-  { href: "/shop", label: "Shop" },
-  { href: "/news", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
-
 const accountNavItems = [
   { href: "/my-account", label: "Dashboard", icon: "fa-gauge-high" },
   { href: "/my-orders", label: "My Orders", icon: "fa-box" },
@@ -33,33 +25,103 @@ const accountNavItems = [
 
 function NavigationLinks() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!openDropdown) return;
+    const handleOutsideClick = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenDropdown(null);
+    };
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [openDropdown]);
 
   return (
-    <nav aria-label="Main navigation">
+    <nav ref={navRef} aria-label="Main navigation" className="site-header-nav">
       <ul className="site-header-nav-links">
         {navItems.map((item) => {
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : Boolean(pathname?.startsWith(item.href));
+          const isActive = isNavigationItemActive(item.href, pathname, searchParams);
+          const hasChildren = Boolean(item.children?.length);
+          const isOpen = openDropdown === item.href;
+          const submenuId = `site-header-submenu-${item.label
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")}`;
 
           return (
-            <li key={item.href} className="relative group">
-              <Link
-                href={item.href}
-                className={`text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 py-2 inline-block whitespace-nowrap ${isActive
-                  ? "text-[#E64103]"
-                  : "text-gray-800 hover:text-[#E64103]"
-                  }`}
-              >
-                {item.label}
-              </Link>
-              <span
-                className={`absolute bottom-0 left-0 w-full h-[2.5px] rounded-full bg-[#E64103] transition-transform duration-200 origin-left ${isActive
-                  ? "scale-x-100"
-                  : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-              />
+            <li key={item.href} className="site-header-nav-item">
+              <div className="site-header-nav-item-row">
+                <Link
+                  href={item.href}
+                  className={`site-header-nav-link${isActive ? " active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+
+                {hasChildren && (
+                  <button
+                    type="button"
+                    className="site-header-dropdown-toggle"
+                    aria-label={`${isOpen ? "Close" : "Open"} ${item.label} menu`}
+                    aria-expanded={isOpen}
+                    aria-controls={submenuId}
+                    onClick={() => {
+                      setOpenDropdown((current) =>
+                        current === item.href ? null : item.href,
+                      );
+                    }}
+                  >
+                    <i
+                      className="fa-solid fa-chevron-down"
+                      aria-hidden="true"
+                    />
+                  </button>
+                )}
+              </div>
+
+              {hasChildren && item.children && (
+                <ul
+                  id={submenuId}
+                  className="site-header-dropdown"
+                  hidden={!isOpen}
+                >
+                  {item.children.map((child) => {
+                    const childIsActive = isNavigationItemActive(
+                      child.href,
+                      pathname,
+                      searchParams,
+                    );
+
+                    return (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          className={
+                            childIsActive
+                              ? "site-header-dropdown-link active"
+                              : "site-header-dropdown-link"
+                          }
+                          aria-current={childIsActive ? "page" : undefined}
+                          onClick={() => setOpenDropdown(null)}
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </li>
           );
         })}
@@ -168,30 +230,24 @@ export default function SiteHeader({
         <div className="site-header-topbar">
           <div className="site-header-topbar-inner">
             <ul className="site-header-topbar-left">
-              {/* {phoneHref && (
-              )} */}
-                <li className="flex items-center gap-2">
-                  <i className="fa-regular fa-phone" aria-hidden="true" />
-                  <Link
-                    href={`tel:${phoneHref}`}
-                    className="hover:text-[#E64103] transition-colors"
-                  >
-                    {/* {rawPhone || "+17183743225"} */}
-                    +17183743225
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <i className="fa-regular fa-utensils" aria-hidden="true" />
-                  <Link
-                    href={menuUrl}
-                    className="hover:text-[#E64103] transition-colors"
-                  >
-                    {/* {siteMotto || "Authentic Bangladeshi Cuisine"} */}
-                    Authentic Bangladeshi Cuisine
-                  </Link>
-                </li>
-              {/* {siteMotto && (
-              )} */}
+              <li className="flex items-center gap-2">
+                <i className="fa-regular fa-phone" aria-hidden="true" />
+                <Link
+                  href={`tel:${phoneHref || "+17183743225"}`}
+                  className="hover:text-[#E64103] transition-colors"
+                >
+                  {rawPhone || "+17183743225"}
+                </Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <i className="fa-regular fa-utensils" aria-hidden="true" />
+                <Link
+                  href={menuUrl}
+                  className="hover:text-[#E64103] transition-colors"
+                >
+                  {siteMotto || "Authentic Bangladeshi Cuisine"}
+                </Link>
+              </li>
             </ul>
 
             <div className="site-header-topbar-right">
@@ -239,12 +295,6 @@ export default function SiteHeader({
                     src={LOGO_SRC}
                     alt={brandName}
                     className="site-header-logo-image"
-                    style={{
-                      height: "120px",
-                      width: "auto",
-                      objectFit: "contain",
-                      display: "block",
-                    }}
                   />
                 </Link>
               </div>
@@ -513,10 +563,11 @@ export default function SiteHeader({
                   className="site-header-menu-button"
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={menuOpen}
+                  aria-controls="site-menu-panel"
                   onClick={() => setMenuOpen((open) => !open)}
                 >
                   <i
-                    className="fa-solid fa-bars-staggered text-lg"
+                    className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars-staggered"} text-lg`}
                     aria-hidden="true"
                   />
                 </button>
