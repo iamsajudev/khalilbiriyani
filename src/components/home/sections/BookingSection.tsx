@@ -1,5 +1,6 @@
 "use client";
 
+import BookingForm from "@/components/booking/BookingForm";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -27,7 +28,7 @@ export default function BookingSection() {
 
   return (
     <section className="book-appointment-section-9 section-padding pt-0 fix kbh-booking-section">
-      <style jsx>{`
+      <style jsx global>{`
         .kbh-booking-section {
           position: relative;
           overflow: hidden;
@@ -340,133 +341,11 @@ export default function BookingSection() {
             </div>
           </div>
 
-          {/* Right Side: Booking Form */}
-          <div className="kbh-booking-right">
-            <div>
-              <span className="kbh-booking-eyebrow">Book An Appointment</span>
-              <h2 className="kbh-booking-heading">Reserve Your Table</h2>
-            </div>
-
-            {submitted ? (
-              <div className="kbh-success-box">
-                <i
-                  className="fa-regular fa-circle-check"
-                  style={{
-                    fontSize: "44px",
-                    marginBottom: "14px",
-                    color: "#22c55e",
-                  }}
-                />
-                <h3
-                  style={{
-                    fontSize: "20px",
-                    fontWeight: 700,
-                    margin: "0 0 8px",
-                  }}
-                >
-                  Booking Received!
-                </h3>
-                <p style={{ margin: 0 }}>
-                  We will contact you shortly to confirm your reservation.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-                <div className="kbh-form-grid">
-                  <div>
-                    <label htmlFor="name" className="kbh-field-label">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      placeholder="Enter Your Name..."
-                      className="kbh-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="phone" className="kbh-field-label">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      required
-                      placeholder="Enter Your Number..."
-                      className="kbh-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="service" className="kbh-field-label">
-                      Service Type
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      className="kbh-select"
-                      defaultValue="dine-in"
-                    >
-                      <option value="dine-in">Dine In</option>
-                      <option value="takeaway">Takeaway</option>
-                      <option value="catering">Catering</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="category" className="kbh-field-label">
-                      Food Category
-                    </label>
-                    <select
-                      id="category"
-                      name="category"
-                      className="kbh-select"
-                      defaultValue="biryani"
-                    >
-                      <option value="biryani">Biryani & Rice</option>
-                      <option value="curry">Curry & Rezala</option>
-                      <option value="tandoori">Kebab & Tandoori</option>
-                      <option value="desserts">Desserts & Drinks</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="date" className="kbh-field-label">
-                      Preferred Date
-                    </label>
-                    <input
-                      type="date"
-                      id="date"
-                      name="date"
-                      required
-                      className="kbh-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="address" className="kbh-field-label">
-                      Address / Special Request
-                    </label>
-                    <input
-                      type="text"
-                      id="address"
-                      name="address"
-                      placeholder="Enter your address..."
-                      className="kbh-input"
-                    />
-                  </div>
-                </div>
-
-                <button type="submit" className="kbh-submit-btn">
-                  Book Now
-                </button>
-              </form>
-            )}
-          </div>
+          <BookingForm
+            submitted={submitted}
+            onSubmit={handleSubmit}
+            onReset={() => setSubmitted(false)}
+          />
         </div>
       </div>
     </section>

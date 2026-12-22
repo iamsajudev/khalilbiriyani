@@ -36,9 +36,9 @@ export default function CallToActionSection() {
 
       <div className="container">
         <div className="cta-wrapper-9">
-          <div className="scan-text">
+          {/* <div className="scan-text">
             <img src="/assets/img/home-9/scan-text.png" alt="scan text" />
-          </div>
+          </div> */}
 
           <div className="row g-4 align-items-center">
             <div className="col-lg-6">
@@ -79,7 +79,7 @@ export default function CallToActionSection() {
                 </div>
 
                 {/* Coupon Code */}
-                <div className="scan-box-item wow fadeInUp" data-wow-delay=".7s">
+                {/* <div className="scan-box-item wow fadeInUp" data-wow-delay=".7s">
                   <div className="scan-box">
                     <div className="box">
                       <h2>25</h2>
@@ -97,17 +97,17 @@ export default function CallToActionSection() {
                   <div className="scan-image">
                     <img src="/assets/img/home-9/scan.png" alt="QR Code" />
                   </div>
-                </div>
+                </div> */}
 
                 {/* App Store Links */}
-                <div className="app-item wow fadeInUp" data-wow-delay=".9s">
-                  <Link href="#" aria-label="Google Play">
+                {/* <div className="app-item wow fadeInUp" data-wow-delay=".9s">
+                  <Link href="/" aria-label="Google Play">
                     <img src="/assets/img/home-9/google.png" alt="Google Play" />
                   </Link>
-                  <Link href="#" aria-label="App Store">
+                  <Link href="/" aria-label="App Store">
                     <img src="/assets/img/home-9/app.png" alt="App Store" />
                   </Link>
-                </div>
+                </div> */}
               </div>
             </div>
 

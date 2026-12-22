@@ -267,7 +267,7 @@ export default function SiteHeader({
               </Link>
               <span>|</span>
               <Link
-                href="/catering"
+                href="/catering-menu"
                 className=" transition-colors"
               >
                 Catering Menu
