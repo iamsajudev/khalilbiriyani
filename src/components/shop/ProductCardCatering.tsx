@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type MouseEvent, type SyntheticEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type SyntheticEvent,
+} from "react";
 import { useShop } from "./ShopProvider";
 import { formatPrice, type CatalogProduct } from "./products";
 
@@ -21,6 +27,13 @@ const cardShape = (
   </svg>
 );
 const FALLBACK_IMAGE = "/catering/asdasd.jpg";
+
+function applyImageFallback(img: HTMLImageElement) {
+  if (img.dataset.fallbackApplied) return;
+  img.dataset.fallbackApplied = "true";
+  img.src = FALLBACK_IMAGE;
+}
+
 export default function ProductCardCatering({
   product,
   list = false,
@@ -32,16 +45,27 @@ export default function ProductCardCatering({
 }) {
   const { addToCart, toggleWishlist, isWishlisted } = useShop();
   const [quantity, setQuantity] = useState(1);
+  const [imageReady, setImageReady] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
 
   const productHref = href ?? `/shop/${encodeURIComponent(product.id)}`;
   const wishlisted = isWishlisted(product.id);
 
   const handleImageError = (event: SyntheticEvent<HTMLImageElement>) => {
-    const img = event.currentTarget;
-    if (img.dataset.fallbackApplied) return;
-    img.dataset.fallbackApplied = "true";
-    img.src = FALLBACK_IMAGE;
+    setImageReady(false);
+    applyImageFallback(event.currentTarget);
   };
+
+  useEffect(() => {
+    const img = imageRef.current;
+    if (!img?.complete) return;
+
+    if (img.naturalWidth > 0) {
+      setImageReady(true);
+    } else {
+      applyImageFallback(img);
+    }
+  }, [list, product.gridImage, product.listImage]);
 
   const handleAdd = (amount = 1) => {
     void addToCart(
@@ -87,11 +111,32 @@ export default function ProductCardCatering({
             overflow: hidden;
           }
           .kbh-pcard-list-thumb img {
+            position: relative;
+            z-index: 2;
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.2s ease;
+          }
+          .kbh-pcard-image-placeholder {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            background: linear-gradient(
+              100deg,
+              #eeece7 25%,
+              #f8f7f4 45%,
+              #eeece7 65%
+            );
+            background-size: 220% 100%;
+            animation: kbh-pcard-image-shimmer 1.5s ease-in-out infinite;
+          }
+          @keyframes kbh-pcard-image-shimmer {
+            to {
+              background-position: -220% 0;
+            }
           }
           .kbh-pcard-list:hover .kbh-pcard-list-thumb img {
             transform: scale(1.05);
@@ -214,18 +259,34 @@ export default function ProductCardCatering({
             }
             .kbh-pcard-list-thumb {
               width: 100%;
-              height: 200px;
-              min-height: 200px;
+              height: 235px;
+              min-height: 235px;
             }
           }
         `}</style>
 
         <div className="kbh-pcard-list-thumb">
-          <Link href={productHref} style={{ display: "block", width: "100%", height: "100%" }}>
+          <span
+            className="kbh-pcard-image-placeholder"
+            aria-hidden="true"
+          />
+          <Link
+            href={productHref}
+            style={{
+              position: "relative",
+              zIndex: 2,
+              display: "block",
+              width: "100%",
+              height: "100%",
+            }}
+          >
             <img
+              ref={imageRef}
               src={product.listImage || product.gridImage || FALLBACK_IMAGE}
               alt={product.name}
               onError={handleImageError}
+              onLoad={() => setImageReady(true)}
+              style={{ opacity: imageReady ? 1 : 0 }}
             />
           </Link>
         </div>
@@ -313,6 +374,7 @@ export default function ProductCardCatering({
           box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
           height: 100%;
           overflow: hidden;
+          padding: 8px 12px 0;
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -408,20 +470,45 @@ export default function ProductCardCatering({
         .kbh-pcard-thumb {
           position: relative;
           z-index: 2;
-          width: 180px;
-          height: 150px;
-          margin: 28px auto 8px;
+          width: calc(100% - 8px);
+          max-width: none;
+          aspect-ratio: 0.9;
+          height: auto;
+          margin: 10px auto 8px;
           display: flex;
           align-items: center;
           justify-content: center;
         }
 
         .kbh-pcard-thumb img {
+          position: relative;
+          z-index: 2;
           width: 100%;
           height: 100%;
           object-fit: contain;
           display: block;
-          transition: transform 0.4s ease;
+          transition: transform 0.4s ease, opacity 0.2s ease;
+        }
+
+        .kbh-pcard-image-placeholder {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          border-radius: inherit;
+          background: linear-gradient(
+            100deg,
+            #eeece7 25%,
+            #f8f7f4 45%,
+            #eeece7 65%
+          );
+          background-size: 220% 100%;
+          animation: kbh-pcard-image-shimmer 1.5s ease-in-out infinite;
+        }
+
+        @keyframes kbh-pcard-image-shimmer {
+          to {
+            background-position: -220% 0;
+          }
         }
 
         .kbh-pcard-grid:hover .kbh-pcard-thumb img {
@@ -521,16 +608,23 @@ export default function ProductCardCatering({
         }}
       >
         <div className="kbh-pcard-thumb">
+          <span
+            className="kbh-pcard-image-placeholder"
+            aria-hidden="true"
+          />
           <img
+            ref={imageRef}
             src={product.gridImage || product.listImage || FALLBACK_IMAGE}
             alt={product.name}
             onError={handleImageError}
+            onLoad={() => setImageReady(true)}
             className="kbh-pcard-img"
             style={{
               width: "100%",
-              height: "200px",
+              height: "100%",
               objectFit: "cover",
               borderRadius: "10px",
+              opacity: imageReady ? 1 : 0,
             }}
           />
         </div>

@@ -305,6 +305,7 @@ export default function ProductCard({
           box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
           height: 100%;
           overflow: hidden;
+          padding: 8px 12px 0;
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -400,9 +401,11 @@ export default function ProductCard({
         .kbh-pcard-thumb {
           position: relative;
           z-index: 2;
-          width: 180px;
-          height: 150px;
-          margin: 28px auto 8px;
+          width: calc(100% - 8px);
+          max-width: none;
+          aspect-ratio: 0.9;
+          height: auto;
+          margin: 10px auto 8px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -519,7 +522,7 @@ export default function ProductCard({
             className="kbh-pcard-img"
             style={{
               width: "100%",
-              height: "200px",
+              height: "100%",
               objectFit: "cover",
               borderRadius: "10px",
             }}

@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type FormEvent,
+} from "react";
 import Link from "next/link";
 import NiceSelect, {
     type NiceSelectOption,
@@ -10,13 +17,24 @@ import type {
     CatalogProduct,
     ShopBrand,
     ShopCategory,
-    ShopProduct,
 } from "@/components/shop/products";
-import { useShop } from "@/components/shop/ShopProvider";
 import cateringMenu from "@/data/catering-menu.json";
+import CateringLoading from "@/components/catering/CateringLoading";
 import ProductCardCatering from "../shop/ProductCardCatering";
 
 const ITEMS_PER_LOAD = 12;
+
+function subscribeToHydration() {
+    return () => {};
+}
+
+function getClientHydrationSnapshot() {
+    return true;
+}
+
+function getServerHydrationSnapshot() {
+    return false;
+}
 
 const sortOptions: NiceSelectOption[] = [
     { label: "Default sorting", value: "default" },
@@ -179,12 +197,16 @@ export default function CateringCatalog({
     sidebar = true,
     initialCategory,
 }: CateringCatalogProps) {
+    const isHydrated = useSyncExternalStore(
+        subscribeToHydration,
+        getClientHydrationSnapshot,
+        getServerHydrationSnapshot,
+    );
+
     const { products: allProducts, categories, brands } = useMemo(
         () => buildCateringData(),
         [],
     );
-    const { addToCart } = useShop();
-
     const [view, setView] = useState<"grid" | "list">(initialView);
     const [searchText, setSearchText] = useState("");
     const [query, setQuery] = useState("");
@@ -302,6 +324,7 @@ export default function CateringCatalog({
     const hasMore = visibleLimit < filteredProducts.length;
 
     useEffect(() => {
+        if (!isHydrated) return;
         const sentinel = loadMoreRef.current;
         if (!sentinel || !hasMore) return;
 
@@ -319,7 +342,7 @@ export default function CateringCatalog({
 
         observer.observe(sentinel);
         return () => observer.disconnect();
-    }, [hasMore, visibleLimit, filterKey]);
+    }, [hasMore, visibleLimit, filterKey, isHydrated]);
 
     const handleSearch = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -344,23 +367,9 @@ export default function CateringCatalog({
         selectedBrands.length > 0 ||
         priceFilterApplied;
 
-    const handleAddVariantToCart = (product: CateringCatalogProduct) => {
-        const chosenKey =
-            selectedVariantByItem[product.id] ?? product.cateringVariants[0]?.key;
-        const variant =
-            product.cateringVariants.find((v) => v.key === chosenKey) ??
-            product.cateringVariants[0];
-        if (!variant) return;
-
-        const cartProduct: ShopProduct = {
-            id: `${product.id}-${variant.key}`,
-            name: `${product.name} (${variant.label})`,
-            price: variant.price,
-            image: product.image,
-        };
-
-        void addToCart(cartProduct, 1);
-    };
+    if (!isHydrated) {
+        return <CateringLoading />;
+    }
 
     return (
         <section className="food-category-section-4 section-padding fix kbh-shop-section">
@@ -501,15 +510,14 @@ export default function CateringCatalog({
           flex-direction: column;
           height: 100%;
           background: #ffffff;
-          border-radius: 16px;
+          border-radius: 26px;
           border: 1px solid #eceae4;
           overflow: hidden;
         }
         .kbh-variant-bar {
           padding: 14px;
-          border-top: 1px solid #efede8;
           background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
-          margin-top: auto;
+          margin-top: -15px;
           display: flex;
           flex-direction: column;
           gap: 11px;
@@ -539,7 +547,7 @@ export default function CateringCatalog({
           position: relative;
           display: flex;
           min-width: 0;
-          min-height: 70px;
+          min-height: 45px;
           flex-direction: column;
           align-items: flex-start;
           justify-content: center;
@@ -605,44 +613,30 @@ export default function CateringCatalog({
         .kbh-card-footer-row {
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          gap: 8px;
         }
-        .kbh-card-details-link {
-          display: inline-flex;
-          min-height: 36px;
-          align-items: center;
-          color: #4b5563;
-          font-size: 12px;
-          font-weight: 750;
-          text-decoration: none;
-          transition: color 150ms ease;
-        }
-        .kbh-card-details-link:hover {
-          color: #e64103;
-        }
-        .kbh-add-variant-btn {
-          display: inline-flex;
-          min-height: 38px;
+        :global(.kbh-card-details-link) {
+          display: flex;
+          width: 100%;
+          min-height: 42px;
           align-items: center;
           justify-content: center;
           gap: 7px;
-          padding: 0 13px;
-          border: 0;
+          border: 1px solid #e64103;
           border-radius: 10px;
           background: #e64103;
           box-shadow: 0 5px 12px rgba(230, 65, 3, 0.17);
           color: #ffffff;
-          font-size: 11px;
+          font-size: 12px;
           font-weight: 800;
-          cursor: pointer;
+          text-decoration: none;
           transition: transform 150ms ease, background 150ms ease,
             box-shadow 150ms ease;
         }
-        .kbh-add-variant-btn:hover {
+        :global(.kbh-card-details-link:hover) {
           transform: translateY(-1px);
           background: #c93802;
           box-shadow: 0 7px 16px rgba(230, 65, 3, 0.22);
+          color: #ffffff;
         }
         @media (max-width: 380px) {
           .kbh-variant-bar {
@@ -653,9 +647,6 @@ export default function CateringCatalog({
           }
           .kbh-variant-option {
             padding: 8px 7px;
-          }
-          .kbh-add-variant-btn {
-            padding: 0 10px;
           }
         }
         .kbh-empty-box {
@@ -841,7 +832,7 @@ export default function CateringCatalog({
 
                                             <div className="kbh-variant-bar">
                                                 <div className="kbh-variant-heading">
-                                                    <strong>Choose tray size</strong>
+                                                    <strong>Tray size</strong>
                                                     <span>{product.cateringVariants.length} options</span>
                                                 </div>
 
@@ -879,9 +870,9 @@ export default function CateringCatalog({
                                                                 <span className="kbh-variant-option-label">
                                                                     {variant.label}
                                                                 </span>
-                                                                <span className="kbh-variant-option-serves">
+                                                                {/* <span className="kbh-variant-option-serves">
                                                                     {servesLabel}
-                                                                </span>
+                                                                </span> */}
                                                                 <span className="kbh-variant-option-price">
                                                                     {formatVariantPrice(variant)}
                                                                 </span>
@@ -895,17 +886,8 @@ export default function CateringCatalog({
                                                         href={`/catering/${product.slug}`}
                                                         className="kbh-card-details-link"
                                                     >
-                                                        Details <span aria-hidden="true">→</span>
+                                                        View details <span aria-hidden="true">→</span>
                                                     </Link>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleAddVariantToCart(product)}
-                                                        className="kbh-add-variant-btn"
-                                                    >
-                                                        <i className="fa-solid fa-plus" aria-hidden="true" />
-                                                        Add {activeVariant?.label ?? "Tray"}
-                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
