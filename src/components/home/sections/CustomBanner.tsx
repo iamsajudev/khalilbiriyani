@@ -18,21 +18,21 @@ const CATERING_PDF_NAME = "Khalil_Biryani_Catering_Menu.pdf";
 
 const banners: BannerItem[] = [
   {
-    src: "/1.png",
+    src: "/1.webp",
     alt: "Khalil Biryani Jamaica",
     href: "/shop?category=kacchi-biriani",
     ariaLabel: "Shop Biryani",
     ctaLabel: "Shop Biryani",
   },
   {
-    src: "/2.png",
+    src: "/2.webp",
     alt: "Khalil Biryani Mango Lacchi",
     href: "/shop?category=mango-lacchi",
     ariaLabel: "Shop Mango Lacchi",
     ctaLabel: "Shop Mango Lacchi",
   },
   {
-    src: "/3.png",
+    src: "/3.webp",
     alt: "Khalil Biryani Borhani",
     href: "/shop?category=borhani",
     ariaLabel: "Shop Borhani",
