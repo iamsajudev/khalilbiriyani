@@ -13,6 +13,8 @@ import {
 
 type SiteSettings = SiteInformationResponse["settings"];
 
+const LOGO_SRC = "/Khalil-Biryani Jamaica-Logo.png";
+
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
@@ -77,7 +79,6 @@ export default function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [authError, setAuthError] = useState("");
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [logoFailed, setLogoFailed] = useState(false);
 
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -92,7 +93,7 @@ export default function SiteHeader({
       : (siteSettings as SiteSettings | null | undefined) ?? null;
 
   useEffect(() => {
-    if (propSettings?.branding) return;
+    if (propSettings) return;
     let active = true;
     getSiteInformation().then((res) => {
       if (active && res?.settings) {
@@ -106,18 +107,11 @@ export default function SiteHeader({
 
   const settings = propSettings ?? fetchedSettings;
 
-  const brandName = settings?.website_name ?? "";
+  const brandName = settings?.website_name ?? "Khalil Biryani Jamaica";
   const siteMotto = settings?.site_motto ?? "";
 
   const rawPhone = settings?.contact?.phones?.[0]?.phone ?? "";
   const phoneHref = rawPhone.replace(/[^+\d]/g, "");
-
-  // ✅ BLACK LOGO FIRST for light header, fallback to white
-  const logoBlack = settings?.branding?.site_logo_black ?? "";
-  const logoWhite = settings?.branding?.site_logo_white ?? "";
-  const logoSrc = logoFailed
-    ? logoWhite || logoBlack
-    : logoBlack || logoWhite;
 
   const siteUrl = settings?.seo?.site_url?.replace(/\/+$/, "") ?? "";
   const menuUrl = siteUrl ? `${siteUrl}/menu` : "/menu";
@@ -181,7 +175,8 @@ export default function SiteHeader({
                     href={`tel:${phoneHref}`}
                     className="hover:text-[#E64103] transition-colors"
                   >
-                    {rawPhone || "+17183743225"}
+                    {/* {rawPhone || "+17183743225"} */}
+                    +17183743225
                   </Link>
                 </li>
               )}
@@ -192,7 +187,8 @@ export default function SiteHeader({
                     href={menuUrl}
                     className="hover:text-[#E64103] transition-colors"
                   >
-                    {siteMotto || "Authentic Bangladeshi Cuisine"}
+                    {/* {siteMotto || "Authentic Bangladeshi Cuisine"} */}
+                    Authentic Bangladeshi Cuisine
                   </Link>
                 </li>
               )}
@@ -233,26 +229,23 @@ export default function SiteHeader({
 
             <div className="site-header-row">
               {/* LOGO */}
-              <div className="site-header-brand-nav ">
+              <div className="site-header-brand-nav">
                 <Link
                   href="/"
                   aria-label={brandName}
                   className="site-header-logo"
                 >
-                  {logoSrc ? (
-                    <img
-                      src="/Khalil-Biryani Jamaica-Logo.png"
-                      alt={brandName}
-                      className="site-header-logo-image"
-                      style={{
-                        height: "120px",
-                        width: "auto",
-                        objectFit: "contain",
-                        display: "block",
-                      }}
-                      onError={() => setLogoFailed(true)}
-                    />
-                  ) : null}
+                  <img
+                    src={LOGO_SRC}
+                    alt={brandName}
+                    className="site-header-logo-image"
+                    style={{
+                      height: "120px",
+                      width: "auto",
+                      objectFit: "contain",
+                      display: "block",
+                    }}
+                  />
                 </Link>
               </div>
 
@@ -470,7 +463,7 @@ export default function SiteHeader({
                   ) : (
                     <Link
                       href="/sign-in"
-                      className="btn d-inline-flex align-items-center justify-content-center rounded-circle   text-dark text-decoration-none p-0 "
+                      className="btn d-inline-flex align-items-center justify-content-center rounded-circle text-dark text-decoration-none p-0"
                       style={{ width: "44px", height: "44px" }}
                       aria-label="Sign in"
                     >
