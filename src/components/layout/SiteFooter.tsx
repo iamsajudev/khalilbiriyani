@@ -102,10 +102,19 @@ export default async function SiteFooter() {
   return (
     <footer
       className="footer-section-9 bg-cover fix"
-      style={{ backgroundImage: "url('/assets/img/home-9/footer-bg.jpg')" }}
+      style={{
+        backgroundImage: "url('/assets/img/home-9/footer-bg.jpg')",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+      }}
     >
-      <div className="footer-top">
-        <img src="/assets/img/home-9/footer-top.png" alt="" />
+      <div className="footer-top" style={{ left: 0, right: 0, width: "100%" }}>
+        <img
+          src="/assets/img/home-9/footer-top.png"
+          alt=""
+          style={{ display: "block", width: "100%", height: "auto" }}
+        />
       </div>
       <div className="footer-shape-1">
         <img src="/assets/img/home-9/footer-shape-1.png" alt="" />
