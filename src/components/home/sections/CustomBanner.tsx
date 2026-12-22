@@ -15,26 +15,24 @@ type BannerItem = {
 
 const CATERING_PDF_URL = "/Khalil_Biryani_Catering_Menu.pdf";
 const CATERING_PDF_NAME = "Khalil_Biryani_Catering_Menu.pdf";
-const CATERING_DRIVE_URL =
-  "https://drive.google.com/drive/folders/1E-5Etw040b6kGVHK8zG5yInHMm7R_mM2?usp=sharing";
 
 const banners: BannerItem[] = [
   {
-    src: "/1.png",
+    src: "/1.webp",
     alt: "Khalil Biryani Jamaica",
     href: "/shop?category=kacchi-biriani",
     ariaLabel: "Shop Biryani",
     ctaLabel: "Shop Biryani",
   },
   {
-    src: "/2.png",
+    src: "/2.webp",
     alt: "Khalil Biryani Mango Lacchi",
     href: "/shop?category=mango-lacchi",
     ariaLabel: "Shop Mango Lacchi",
     ctaLabel: "Shop Mango Lacchi",
   },
   {
-    src: "/3.png",
+    src: "/3.webp",
     alt: "Khalil Biryani Borhani",
     href: "/shop?category=borhani",
     ariaLabel: "Shop Borhani",
@@ -61,6 +59,7 @@ function triggerPdfDownload(url: string, fileName: string) {
 
 export default function CustomBanner() {
   const [showCateringModal, setShowCateringModal] = useState(false);
+  const [showPdfPreview, setShowPdfPreview] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -71,7 +70,10 @@ export default function CustomBanner() {
     if (!showCateringModal) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowCateringModal(false);
+      if (e.key === "Escape") {
+        setShowCateringModal(false);
+        setShowPdfPreview(false);
+      }
     };
 
     const prevOverflow = document.body.style.overflow;
@@ -84,6 +86,11 @@ export default function CustomBanner() {
     };
   }, [showCateringModal]);
 
+  const closeModal = () => {
+    setShowCateringModal(false);
+    setShowPdfPreview(false);
+  };
+
   const modalContent =
     mounted && showCateringModal
       ? createPortal(
@@ -91,7 +98,7 @@ export default function CustomBanner() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="catering-modal-title"
-          onClick={() => setShowCateringModal(false)}
+          onClick={closeModal}
           style={{
             position: "fixed",
             inset: 0,
@@ -103,24 +110,22 @@ export default function CustomBanner() {
             alignItems: "center",
             justifyContent: "center",
             padding: "20px",
-            opacity: 1,
-            visibility: "visible",
+            overflowY: "auto",
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: "520px",
+              maxWidth: showPdfPreview ? "860px" : "520px",
+              maxHeight: "90vh",
               backgroundColor: "#ffffff",
               borderRadius: "24px",
               overflow: "hidden",
               boxShadow: "0 28px 64px rgba(0, 0, 0, 0.35)",
               position: "relative",
-              zIndex: 2147483647,
-              opacity: 1,
-              visibility: "visible",
-              transform: "none",
+              display: "flex",
+              flexDirection: "column",
             }}
           >
             <div
@@ -128,8 +133,9 @@ export default function CustomBanner() {
                 background:
                   "linear-gradient(135deg, #4a0b12 0%, #6d121c 100%)",
                 color: "#ffffff",
-                padding: "24px 26px 20px",
+                padding: "22px 26px 18px",
                 position: "relative",
+                flexShrink: 0,
               }}
             >
               <span
@@ -168,7 +174,7 @@ export default function CustomBanner() {
               <button
                 type="button"
                 aria-label="Close modal"
-                onClick={() => setShowCateringModal(false)}
+                onClick={closeModal}
                 style={{
                   position: "absolute",
                   top: "18px",
@@ -192,73 +198,126 @@ export default function CustomBanner() {
 
             <div
               style={{
-                padding: "22px 26px 26px",
+                padding: "20px 26px 26px",
                 display: "flex",
                 flexDirection: "column",
                 gap: "12px",
                 backgroundColor: "#ffffff",
+                overflowY: "auto",
               }}
             >
-              {/* 1. PDF Download */}
+              {/* 1. PDF Menu */}
               <button
                 type="button"
-                className="kbh-modal-option"
-                onClick={() => {
-                  triggerPdfDownload(CATERING_PDF_URL, CATERING_PDF_NAME);
-                  setShowCateringModal(false);
-                }}
+                className={`kbh-modal-option${showPdfPreview ? " active" : ""}`}
+                onClick={() => setShowPdfPreview((prev) => !prev)}
               >
                 <span className="kbh-option-icon pdf">
                   <i className="fa-regular fa-file-pdf" />
                 </span>
                 <span className="kbh-option-text">
-                  <span className="kbh-option-title">PDF Download</span>
+                  <span className="kbh-option-title">
+                    {showPdfPreview ? "Hide PDF Menu" : "PDF Menu"}
+                  </span>
                   <span className="kbh-option-desc">
-                    Download the complete catering menu PDF
+                    Preview the catering menu PDF right below
                   </span>
                 </span>
-                <i className="fa-regular fa-download kbh-option-arrow" />
+                <i
+                  className={`fa-regular ${showPdfPreview ? "fa-chevron-up" : "fa-eye"
+                    } kbh-option-arrow`}
+                />
               </button>
 
-              {/* 2. Images View */}
-              <a
-                href={CATERING_DRIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kbh-modal-option"
-                onClick={() => setShowCateringModal(false)}
-              >
-                <span className="kbh-option-icon images">
-                  <i className="fa-regular fa-images" />
-                </span>
-                <span className="kbh-option-text">
-                  <span className="kbh-option-title">Images View</span>
-                  <span className="kbh-option-desc">
-                    Browse catering platter photos on Google Drive
-                  </span>
-                </span>
-                <i className="fa-regular fa-arrow-up-right-from-square kbh-option-arrow" />
-              </a>
+              {/* Embedded PDF directly under PDF Menu */}
+              {showPdfPreview && (
+                <div
+                  style={{
+                    borderRadius: "16px",
+                    border: "1px solid #e5e7eb",
+                    overflow: "hidden",
+                    backgroundColor: "#f9fafb",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "10px 14px",
+                      borderBottom: "1px solid #e5e7eb",
+                      backgroundColor: "#faf9f6",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                      color: "#111827",
+                    }}
+                  >
+                    <span>{CATERING_PDF_NAME}</span>
+                    <a
+                      href={CATERING_PDF_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        color: "#e65100",
+                        textDecoration: "none",
+                        fontWeight: 700,
+                      }}
+                    >
+                      Open full tab{" "}
+                      <i className="fa-regular fa-arrow-up-right-from-square" />
+                    </a>
+                  </div>
+                  <iframe
+                    src={`${CATERING_PDF_URL}#view=FitH`}
+                    title="Khalil Biryani Catering Menu PDF"
+                    style={{
+                      width: "100%",
+                      height: "420px",
+                      border: "none",
+                      display: "block",
+                      backgroundColor: "#ffffff",
+                    }}
+                  />
+                </div>
+              )}
 
-              {/* 3. Check Catering Items */}
+              {/* 2. Catering Items */}
               <Link
                 href="/catering"
                 className="kbh-modal-option"
-                onClick={() => setShowCateringModal(false)}
+                onClick={closeModal}
               >
                 <span className="kbh-option-icon menu">
                   <i className="fa-regular fa-utensils" />
                 </span>
                 <span className="kbh-option-text">
-                  <span className="kbh-option-title">
-                    Check Catering Items
-                  </span>
+                  <span className="kbh-option-title">Catering Items</span>
                   <span className="kbh-option-desc">
                     View trays, pricing &amp; order online
                   </span>
                 </span>
                 <i className="fa-regular fa-arrow-right kbh-option-arrow" />
               </Link>
+
+              {/* 3. Download PDF */}
+              <button
+                type="button"
+                className="kbh-modal-option"
+                onClick={() =>
+                  triggerPdfDownload(CATERING_PDF_URL, CATERING_PDF_NAME)
+                }
+              >
+                <span className="kbh-option-icon download">
+                  <i className="fa-regular fa-download" />
+                </span>
+                <span className="kbh-option-text">
+                  <span className="kbh-option-title">Download PDF</span>
+                  <span className="kbh-option-desc">
+                    Save {CATERING_PDF_NAME} to your device
+                  </span>
+                </span>
+                <i className="fa-regular fa-arrow-down-to-line kbh-option-arrow" />
+              </button>
             </div>
           </div>
         </div>,
@@ -400,7 +459,8 @@ export default function CustomBanner() {
             box-shadow 0.2s ease;
         }
 
-        .kbh-modal-option:hover {
+        .kbh-modal-option:hover,
+        .kbh-modal-option.active {
           transform: translateY(-2px);
           border-color: #e65100;
           background: #fff7ed;
@@ -423,12 +483,12 @@ export default function CustomBanner() {
           background: linear-gradient(135deg, #dc2626, #991b1b);
         }
 
-        .kbh-option-icon.images {
-          background: linear-gradient(135deg, #2563eb, #1d4ed8);
-        }
-
         .kbh-option-icon.menu {
           background: linear-gradient(135deg, #e65100, #c2410c);
+        }
+
+        .kbh-option-icon.download {
+          background: linear-gradient(135deg, #2563eb, #1d4ed8);
         }
 
         .kbh-option-text {
@@ -456,7 +516,8 @@ export default function CustomBanner() {
           transition: transform 0.2s ease, color 0.2s ease;
         }
 
-        .kbh-modal-option:hover .kbh-option-arrow {
+        .kbh-modal-option:hover .kbh-option-arrow,
+        .kbh-modal-option.active .kbh-option-arrow {
           color: #e65100;
           transform: translateX(4px);
         }

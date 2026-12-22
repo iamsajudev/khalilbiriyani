@@ -82,7 +82,8 @@ export default function ShopFiltersSidebar({
     >
       <span className="kbh-sb-title">{title}</span>
       <i
-        className={`fa-solid fa-chevron-down kbh-sb-chevron${openSections[section] ? " open" : ""
+        style={{ fontSize: "10px", marginLeft: "8px" }}
+        className={`fa-solid fa-chevron-down text-sm kbh-sb-chevron${openSections[section] ? " open" : ""
           }`}
       />
     </button>
